@@ -86,14 +86,9 @@ public class HoldingService {
         BookCallNumber cached = holdingMapper.findCallNumber(libCode, isbn13);
 
         //있으면 바로 출력
-        if (cached != null && CachePolicy.isFresh(cached)) {
-
-            //유효성 검사
-            List<BookCallNumberItem> itemList = "OK".equals(cached.getStatus())
-                    ? holdingMapper.findCallNumberItems(cached.getLibCode(), cached.getIsbn13())
-                    : List.of();
-
-            return toResponse(cached.getStatus(), itemList);
+        List<BookCallNumberItem> hit = freshCachedItems(cached);
+        if (hit != null) {
+            return toResponse(cached.getStatus(), hit);
         }
 
         // 2. dtl_kdc 반환
@@ -125,8 +120,14 @@ public class HoldingService {
         }
     }
 
-    // 기존 3번 try 안쪽 + 4번 저장 블록을 그대로 옮긴 것
+    // 청구기호 외부 조회 후 캐시 저장
     private List<BookCallNumberItem> fetchAndSaveCallNumber(String isbn13, String libCode, String dtlKdc) {
+
+        // 이중 확인: 앞사람이 방금 저장했으면 그 값을 그대로 사용
+        List<BookCallNumberItem> hit = freshCachedItems(holdingMapper.findCallNumber(libCode, isbn13));
+        if (hit != null) {
+            return hit;
+        }
 
         List<CallNumberCandidate> candidates = client.fetchCallNumber(isbn13, libCode, dtlKdc);
 
@@ -152,6 +153,16 @@ public class HoldingService {
         });
 
         return items;
+    }
+
+    // 신선한 캐시가 있으면 아이템 목록, 없으면 null
+    private List<BookCallNumberItem> freshCachedItems(BookCallNumber cached) {
+        if (cached == null || !CachePolicy.isFresh(cached)) {
+            return null;
+        }
+        return "OK".equals(cached.getStatus())
+                ? holdingMapper.findCallNumberItems(cached.getLibCode(), cached.getIsbn13())
+                : List.of();
     }
 
     //class_no에서 앞 2자리 반환
@@ -332,11 +343,7 @@ public class HoldingService {
         if (missKeys.size() == 1) {
             BookLib key = missKeys.get(0);
             try {
-                result.put(key, singleFlight.run("loan:" + key.getIsbn13() + ":" + key.getLibCode(), () -> {
-                    LoanStatus status = fetchValidated(key);
-                    holdingMapper.upsertStatus(status);
-                    return status;
-                }));
+                result.put(key, fetchOnce(key));
             } catch (Exception e) {
                 log.warn("대출여부 조회 실패, 건너뜀 {}", key, e);
             }
@@ -346,22 +353,8 @@ public class HoldingService {
         //대출상태 여러개 호출 > 스레드풀 사용O
         Map<BookLib, CompletableFuture<LoanStatus>> misses = new LinkedHashMap<>();
 
-        for (BookLib key : keys) {
-            if (result.containsKey(key)) { continue; }
-
-            CompletableFuture<LoanStatus> future =
-                    CompletableFuture.supplyAsync(
-                            () -> singleFlight.run(
-                                    "loan:" + key.getIsbn13() + ":" + key.getLibCode(),
-                                    () -> {
-                                        LoanStatus status = fetchValidated(key);
-                                        holdingMapper.upsertStatus(status);
-                                        return status;
-                                    }
-                            ) , pool
-                    );
-
-            misses.put(key, future);
+        for (BookLib key : missKeys) {
+            misses.put(key, CompletableFuture.supplyAsync(() -> fetchOnce(key), pool));
         }
 
         // 저장 끝난 결과 수집
@@ -376,6 +369,22 @@ public class HoldingService {
         }
 
         return result;
+    }
+
+    // 같은 키는 동시에 한 번만 호출하고 저장
+    private LoanStatus fetchOnce(BookLib key) {
+        return singleFlight.run("loan:" + key.getIsbn13() + ":" + key.getLibCode(), () -> {
+
+            // 이중 확인: 앞사람이 방금 저장했으면 그 값을 그대로 사용
+            List<LoanStatus> fresh = holdingMapper.getFreshStatuses(List.of(key), CachePolicy.LOAN_STATUS.freshSince());
+            if (!fresh.isEmpty()) {
+                return fresh.get(0);
+            }
+
+            LoanStatus status = fetchValidated(key);
+            holdingMapper.upsertStatus(status);
+            return status;
+        });
     }
 
     private LoanStatus fetchValidated(BookLib key) {
@@ -409,6 +418,13 @@ public class HoldingService {
 
             singleFlight.run("holding:" + isbn13 + ":" + region.getRegionCode() + ":" + region.getDtlRegionCode(),
                     () -> {
+
+                        // 요청이 많이 들어올경우 지역 계산 등으로 요청 간 시간차 발생
+                        // 이중 확인: 앞사람이 방금 저장했으면 그 값을 그대로 사용
+                        //  db 한번더 조회하게 해서 불필요한 api 호출 줄이기
+                        if (holdingMapper.findFreshRegions(isbn13, List.of(region), CachePolicy.HOLDING.freshSince()).contains(region)) {
+                            return null;
+                        }
 
                         List<HoldingLibraryItem> items = client.fetchLibByBookInRegion(isbn13,region);
 

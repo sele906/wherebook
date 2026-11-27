@@ -46,11 +46,16 @@ public class BookService {
         //db 있으면 불러오고 없으면 api 호출
         List<BookPopularItem> all = bookMapper.getPopularBooks(startDt, endDt, CachePolicy.POPULAR_BOOK.freshSince());
 
-        // 전국 7일치 인기대출이 0건이면 정상일 수 없으므로 캐시하지 않고 다음 요청에서 재시도
-
         if (all.isEmpty()) {
             all = singleFlight.run("popular:" + startDt, () -> {
+
+                // 이중 확인: 앞사람이 방금 저장했으면 그 값을 그대로 사용
+                List<BookPopularItem> tryAgain = bookMapper.getPopularBooks(startDt, endDt, CachePolicy.POPULAR_BOOK.freshSince());
+                if (!tryAgain.isEmpty()) return tryAgain;
+
                 List<BookPopularItem> books = client.fetchPopularBooks(startDt, endDt, 1, CachePolicy.POPULAR_BOOK_CACHE_SIZE).books();
+
+                // 전국 7일치 인기대출이 0건이면 정상일 수 없으므로 캐시하지 않고 다음 요청에서 재시도
                 if (books.isEmpty()) {
                     log.warn("인기도서 0건 응답 startDt={} endDt={}", startDt, endDt);
                 } else {
@@ -90,9 +95,15 @@ public class BookService {
         Book book = bookMapper.getBookByIsbn13(isbn13);
 
         if (book == null) {
-            // 정보나루는 정상 응답했지만 그 ISBN의 책이 없음 → 404
+
             book = singleFlight.run("book:" + isbn13, () -> {
+
+                // 이중 확인: 앞사람이 방금 저장했으면 그 값을 그대로 사용
+                Book tryAgain = bookMapper.getBookByIsbn13(isbn13);
+                if (tryAgain != null) return tryAgain;
+
                 Book fetched = client.fetchBookByIsbn13(isbn13)
+                        // 정보나루는 정상 응답했지만 그 ISBN의 책이 없음 → 404
                         .orElseThrow(() -> new ResponseNotFoundException(
                                 "도서를 찾을 수 없습니다. isbn13: " + isbn13
                         ));
