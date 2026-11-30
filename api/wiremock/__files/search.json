@@ -1,0 +1,32 @@
+{
+  "response": {
+    "request": {
+      "keyword": "python",
+      "sort": "loan_count",
+      "direction": "desc",
+      "exactMatch": false,
+      "pageNo": 1,
+      "pageSize": 10,
+      "format": "json"
+    },
+    "numFound": 1,
+    "docs": [
+      {
+        "doc": {
+          "bookname": "빅데이터, 인공지능을 만나다 ",
+          "authors": "저자: 심준식,우재현",
+          "publisher": "한국금융연수원",
+          "publication_year": "2020",
+          "isbn13": "9788928726011",
+          "addition_symbol": "13320",
+          "vol": "",
+          "class_no": "005.76",
+          "class_nm": "총류 > 총류 > 프로그래밍, 프로그램, 데이터",
+          "bookImageURL": "https://image.aladin.co.kr/product/24011/79/cover/8928726018_1.jpg",
+          "bookDtlUrl": "https://data4library.kr/bookV?seq=5667830",
+          "loan_count": "196"
+        }
+      }
+    ]
+  }
+}

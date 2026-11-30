@@ -6,6 +6,8 @@
   "response": {
     "status": 200,
     "headers": { "Content-Type": "application/json" },
+    "transformers": ["response-template"],
+    "delayDistribution": { "type": "lognormal", "median": 500, "sigma": 0.4 },
     "jsonBody": { "response": {
       "detail": [
         {
@@ -17,7 +19,7 @@
             "publication_date": "2011",
             "publication_year": "2011",
             "isbn": "8956604991",
-            "isbn13": "9788956604992",
+            "isbn13": "{{request.query.isbn13}}",
             "addition_symbol": "03810",
             "vol": "",
             "class_no": "813.7",
@@ -26,8 +28,7 @@
             "bookImageURL": "http://image.aladin.co.kr/product/14712/55/cover/k202532053_1.jpg"
           }
         }
-      ],
-      "delayDistribution": { "type": "lognormal", "median": 500, "sigma": 0.4 }
+      ]
     }}
   }
 }

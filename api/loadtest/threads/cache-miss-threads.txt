@@ -1,0 +1,1442 @@
+2026-11-27 16:37:24
+Full thread dump OpenJDK 64-Bit Server VM (17.0.21.1+2 mixed mode, sharing):
+
+"Reference Handler" - Thread t@2
+   java.lang.Thread.State: RUNNABLE
+	at java.base@17.0.21.1/java.lang.ref.Reference.waitForReferencePendingList(Native Method)
+	at java.base@17.0.21.1/java.lang.ref.Reference.processPendingReferences(Unknown Source)
+	at java.base@17.0.21.1/java.lang.ref.Reference$ReferenceHandler.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"Finalizer" - Thread t@3
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/java.lang.Object.wait(Native Method)
+	- waiting on <b9e627f> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.base@17.0.21.1/java.lang.ref.ReferenceQueue.remove(Unknown Source)
+	at java.base@17.0.21.1/java.lang.ref.ReferenceQueue.remove(Unknown Source)
+	at java.base@17.0.21.1/java.lang.ref.Finalizer$FinalizerThread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"Signal Dispatcher" - Thread t@4
+   java.lang.Thread.State: RUNNABLE
+
+   Locked ownable synchronizers:
+	- None
+
+"Notification Thread" - Thread t@10
+   java.lang.Thread.State: RUNNABLE
+
+   Locked ownable synchronizers:
+	- None
+
+"Common-Cleaner" - Thread t@11
+   java.lang.Thread.State: TIMED_WAITING
+	at java.base@17.0.21.1/java.lang.Object.wait(Native Method)
+	- waiting on <57ba34b4> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.base@17.0.21.1/java.lang.ref.ReferenceQueue.remove(Unknown Source)
+	at java.base@17.0.21.1/jdk.internal.ref.CleanerImpl.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+	at java.base@17.0.21.1/jdk.internal.misc.InnocuousThread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"Cleaner-0" - Thread t@12
+   java.lang.Thread.State: TIMED_WAITING
+	at java.base@17.0.21.1/java.lang.Object.wait(Native Method)
+	- waiting on <68be0c9b> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.base@17.0.21.1/java.lang.ref.ReferenceQueue.remove(Unknown Source)
+	at java.base@17.0.21.1/jdk.internal.ref.CleanerImpl.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+	at java.base@17.0.21.1/jdk.internal.misc.InnocuousThread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"Catalina-utility-1" - Thread t@17
+   java.lang.Thread.State: TIMED_WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <64e8ae52> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.parkNanos(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"Catalina-utility-2" - Thread t@18
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <64e8ae52> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"container-0" - Thread t@19
+   java.lang.Thread.State: TIMED_WAITING
+	at java.base@17.0.21.1/java.lang.Thread.sleep(Native Method)
+	at org.apache.catalina.core.StandardServer.await(StandardServer.java:522)
+	at org.springframework.boot.tomcat.TomcatWebServer$1.run(TomcatWebServer.java:216)
+
+   Locked ownable synchronizers:
+	- None
+
+"http-nio-8080-exec-1" - Thread t@20
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <1c9db52a> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:132)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:32)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:889)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:936)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"http-nio-8080-exec-2" - Thread t@21
+   java.lang.Thread.State: RUNNABLE
+	at java.base@17.0.21.1/sun.nio.ch.Net.poll(Native Method)
+	at java.base@17.0.21.1/sun.nio.ch.NioSocketImpl.park(Unknown Source)
+	at java.base@17.0.21.1/sun.nio.ch.NioSocketImpl.timedRead(Unknown Source)
+	at java.base@17.0.21.1/sun.nio.ch.NioSocketImpl.implRead(Unknown Source)
+	at java.base@17.0.21.1/sun.nio.ch.NioSocketImpl.read(Unknown Source)
+	at java.base@17.0.21.1/sun.nio.ch.NioSocketImpl$1.read(Unknown Source)
+	at java.base@17.0.21.1/java.net.Socket$SocketInputStream.read(Unknown Source)
+	at java.base@17.0.21.1/java.io.BufferedInputStream.fill(Unknown Source)
+	at java.base@17.0.21.1/java.io.BufferedInputStream.read1(Unknown Source)
+	at java.base@17.0.21.1/java.io.BufferedInputStream.read(Unknown Source)
+	- locked <31e5c8be> (a java.io.BufferedInputStream)
+	at java.base@17.0.21.1/sun.net.www.http.HttpClient.parseHTTPHeader(Unknown Source)
+	at java.base@17.0.21.1/sun.net.www.http.HttpClient.parseHTTP(Unknown Source)
+	at java.base@17.0.21.1/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(Unknown Source)
+	at java.base@17.0.21.1/sun.net.www.protocol.http.HttpURLConnection.getInputStream(Unknown Source)
+	at java.base@17.0.21.1/java.net.HttpURLConnection.getResponseCode(Unknown Source)
+	at org.springframework.http.client.SimpleClientHttpRequest.executeInternal(SimpleClientHttpRequest.java:89)
+	at org.springframework.http.client.AbstractStreamingClientHttpRequest.executeInternal(AbstractStreamingClientHttpRequest.java:87)
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:80)
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchangeInternal(DefaultRestClient.java:614)
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchange(DefaultRestClient.java:572)
+	at org.springframework.web.client.RestClient$RequestHeadersSpec.exchange(RestClient.java:747)
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.executeAndExtract(DefaultRestClient.java:924)
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.body(DefaultRestClient.java:833)
+	at com.sele906.chaekeodi.external.data4library.Data4LibraryClient.get(Data4LibraryClient.java:342)
+	at com.sele906.chaekeodi.external.data4library.Data4LibraryClient.fetchLoanStatus(Data4LibraryClient.java:298)
+	at com.sele906.chaekeodi.holding.service.HoldingService.fetchValidated(HoldingService.java:391)
+	at com.sele906.chaekeodi.holding.service.HoldingService.lambda$fetchOnce$6(HoldingService.java:384)
+	at com.sele906.chaekeodi.holding.service.HoldingService$$Lambda$1570/0x00007fef9370ef18.get(Unknown Source)
+	at com.sele906.chaekeodi.cache.support.SingleFlight.run(SingleFlight.java:24)
+	at com.sele906.chaekeodi.holding.service.HoldingService.fetchOnce(HoldingService.java:376)
+	at com.sele906.chaekeodi.holding.service.HoldingService.getLoanStatuses(HoldingService.java:346)
+	at com.sele906.chaekeodi.holding.service.HoldingService.getLoanStatus(HoldingService.java:317)
+	at com.sele906.chaekeodi.holding.controller.HoldingController.getLoanStatus(HoldingController.java:43)
+	at jdk.internal.reflect.GeneratedMethodAccessor46.invoke(Unknown Source)
+	at java.base@17.0.21.1/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.base@17.0.21.1/java.lang.reflect.Method.invoke(Unknown Source)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:110)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:535)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:406)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1307)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2036)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:949)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- Locked <3f2230f2> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+	- Locked <3b1da3ce> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+	- Locked <7e1f3ac9> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+	- Locked <95cecc5> (a org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker)
+
+"http-nio-8080-exec-3" - Thread t@22
+   java.lang.Thread.State: RUNNABLE
+	at java.base@17.0.21.1/sun.nio.ch.Net.poll(Native Method)
+	at java.base@17.0.21.1/sun.nio.ch.NioSocketImpl.park(Unknown Source)
+	at java.base@17.0.21.1/sun.nio.ch.NioSocketImpl.timedRead(Unknown Source)
+	at java.base@17.0.21.1/sun.nio.ch.NioSocketImpl.implRead(Unknown Source)
+	at java.base@17.0.21.1/sun.nio.ch.NioSocketImpl.read(Unknown Source)
+	at java.base@17.0.21.1/sun.nio.ch.NioSocketImpl$1.read(Unknown Source)
+	at java.base@17.0.21.1/java.net.Socket$SocketInputStream.read(Unknown Source)
+	at java.base@17.0.21.1/java.io.BufferedInputStream.fill(Unknown Source)
+	at java.base@17.0.21.1/java.io.BufferedInputStream.read1(Unknown Source)
+	at java.base@17.0.21.1/java.io.BufferedInputStream.read(Unknown Source)
+	- locked <61a0bd8c> (a java.io.BufferedInputStream)
+	at java.base@17.0.21.1/sun.net.www.http.HttpClient.parseHTTPHeader(Unknown Source)
+	at java.base@17.0.21.1/sun.net.www.http.HttpClient.parseHTTP(Unknown Source)
+	at java.base@17.0.21.1/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(Unknown Source)
+	at java.base@17.0.21.1/sun.net.www.protocol.http.HttpURLConnection.getInputStream(Unknown Source)
+	at java.base@17.0.21.1/java.net.HttpURLConnection.getResponseCode(Unknown Source)
+	at org.springframework.http.client.SimpleClientHttpRequest.executeInternal(SimpleClientHttpRequest.java:89)
+	at org.springframework.http.client.AbstractStreamingClientHttpRequest.executeInternal(AbstractStreamingClientHttpRequest.java:87)
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:80)
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchangeInternal(DefaultRestClient.java:614)
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchange(DefaultRestClient.java:572)
+	at org.springframework.web.client.RestClient$RequestHeadersSpec.exchange(RestClient.java:747)
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.executeAndExtract(DefaultRestClient.java:924)
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.body(DefaultRestClient.java:833)
+	at com.sele906.chaekeodi.external.data4library.Data4LibraryClient.get(Data4LibraryClient.java:342)
+	at com.sele906.chaekeodi.external.data4library.Data4LibraryClient.fetchLoanStatus(Data4LibraryClient.java:298)
+	at com.sele906.chaekeodi.holding.service.HoldingService.fetchValidated(HoldingService.java:391)
+	at com.sele906.chaekeodi.holding.service.HoldingService.lambda$fetchOnce$6(HoldingService.java:384)
+	at com.sele906.chaekeodi.holding.service.HoldingService$$Lambda$1570/0x00007fef9370ef18.get(Unknown Source)
+	at com.sele906.chaekeodi.cache.support.SingleFlight.run(SingleFlight.java:24)
+	at com.sele906.chaekeodi.holding.service.HoldingService.fetchOnce(HoldingService.java:376)
+	at com.sele906.chaekeodi.holding.service.HoldingService.getLoanStatuses(HoldingService.java:346)
+	at com.sele906.chaekeodi.holding.service.HoldingService.getLoanStatus(HoldingService.java:317)
+	at com.sele906.chaekeodi.holding.controller.HoldingController.getLoanStatus(HoldingController.java:43)
+	at jdk.internal.reflect.GeneratedMethodAccessor46.invoke(Unknown Source)
+	at java.base@17.0.21.1/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.base@17.0.21.1/java.lang.reflect.Method.invoke(Unknown Source)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:110)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:535)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:406)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1307)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2036)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:949)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- Locked <4faba4ea> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+	- Locked <19fe7d02> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+	- Locked <1e30c586> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+	- Locked <48b3b1b8> (a org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker)
+
+"http-nio-8080-exec-4" - Thread t@23
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <1c9db52a> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:132)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:32)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:889)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:936)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"http-nio-8080-exec-5" - Thread t@24
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <1c9db52a> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:132)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:32)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:889)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:936)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"http-nio-8080-exec-6" - Thread t@25
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <1c9db52a> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:132)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:32)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:889)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:936)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"http-nio-8080-exec-7" - Thread t@26
+   java.lang.Thread.State: RUNNABLE
+	at java.base@17.0.21.1/sun.nio.ch.Net.poll(Native Method)
+	at java.base@17.0.21.1/sun.nio.ch.NioSocketImpl.park(Unknown Source)
+	at java.base@17.0.21.1/sun.nio.ch.NioSocketImpl.timedRead(Unknown Source)
+	at java.base@17.0.21.1/sun.nio.ch.NioSocketImpl.implRead(Unknown Source)
+	at java.base@17.0.21.1/sun.nio.ch.NioSocketImpl.read(Unknown Source)
+	at java.base@17.0.21.1/sun.nio.ch.NioSocketImpl$1.read(Unknown Source)
+	at java.base@17.0.21.1/java.net.Socket$SocketInputStream.read(Unknown Source)
+	at java.base@17.0.21.1/java.io.BufferedInputStream.fill(Unknown Source)
+	at java.base@17.0.21.1/java.io.BufferedInputStream.read1(Unknown Source)
+	at java.base@17.0.21.1/java.io.BufferedInputStream.read(Unknown Source)
+	- locked <7a985711> (a java.io.BufferedInputStream)
+	at java.base@17.0.21.1/sun.net.www.http.HttpClient.parseHTTPHeader(Unknown Source)
+	at java.base@17.0.21.1/sun.net.www.http.HttpClient.parseHTTP(Unknown Source)
+	at java.base@17.0.21.1/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(Unknown Source)
+	at java.base@17.0.21.1/sun.net.www.protocol.http.HttpURLConnection.getInputStream(Unknown Source)
+	at java.base@17.0.21.1/java.net.HttpURLConnection.getResponseCode(Unknown Source)
+	at org.springframework.http.client.SimpleClientHttpRequest.executeInternal(SimpleClientHttpRequest.java:89)
+	at org.springframework.http.client.AbstractStreamingClientHttpRequest.executeInternal(AbstractStreamingClientHttpRequest.java:87)
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:80)
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchangeInternal(DefaultRestClient.java:614)
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchange(DefaultRestClient.java:572)
+	at org.springframework.web.client.RestClient$RequestHeadersSpec.exchange(RestClient.java:747)
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.executeAndExtract(DefaultRestClient.java:924)
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.body(DefaultRestClient.java:833)
+	at com.sele906.chaekeodi.external.data4library.Data4LibraryClient.get(Data4LibraryClient.java:342)
+	at com.sele906.chaekeodi.external.data4library.Data4LibraryClient.fetchLoanStatus(Data4LibraryClient.java:298)
+	at com.sele906.chaekeodi.holding.service.HoldingService.fetchValidated(HoldingService.java:391)
+	at com.sele906.chaekeodi.holding.service.HoldingService.lambda$fetchOnce$6(HoldingService.java:384)
+	at com.sele906.chaekeodi.holding.service.HoldingService$$Lambda$1570/0x00007fef9370ef18.get(Unknown Source)
+	at com.sele906.chaekeodi.cache.support.SingleFlight.run(SingleFlight.java:24)
+	at com.sele906.chaekeodi.holding.service.HoldingService.fetchOnce(HoldingService.java:376)
+	at com.sele906.chaekeodi.holding.service.HoldingService.getLoanStatuses(HoldingService.java:346)
+	at com.sele906.chaekeodi.holding.service.HoldingService.getLoanStatus(HoldingService.java:317)
+	at com.sele906.chaekeodi.holding.controller.HoldingController.getLoanStatus(HoldingController.java:43)
+	at jdk.internal.reflect.GeneratedMethodAccessor46.invoke(Unknown Source)
+	at java.base@17.0.21.1/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.base@17.0.21.1/java.lang.reflect.Method.invoke(Unknown Source)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:110)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:535)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:406)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1307)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2036)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:949)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- Locked <6806305c> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+	- Locked <2fa5633> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+	- Locked <1a7ebf1f> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+	- Locked <39a3984c> (a org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker)
+
+"http-nio-8080-exec-8" - Thread t@27
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <7b3b135e> (a java.util.concurrent.CompletableFuture$Signaller)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.CompletableFuture$Signaller.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.CompletableFuture.waitingGet(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.CompletableFuture.join(Unknown Source)
+	at com.sele906.chaekeodi.holding.service.HoldingService.await(HoldingService.java:468)
+	at com.sele906.chaekeodi.holding.service.HoldingService.refreshStaleRegions(HoldingService.java:460)
+	at com.sele906.chaekeodi.holding.service.HoldingService.searchLibByBook(HoldingService.java:54)
+	at com.sele906.chaekeodi.holding.controller.HoldingController.searchLibByBook(HoldingController.java:25)
+	at jdk.internal.reflect.GeneratedMethodAccessor44.invoke(Unknown Source)
+	at java.base@17.0.21.1/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.base@17.0.21.1/java.lang.reflect.Method.invoke(Unknown Source)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:110)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:535)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:406)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1307)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2036)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:949)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- Locked <2266539e> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+	- Locked <4404a6b> (a org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker)
+
+"http-nio-8080-exec-9" - Thread t@28
+   java.lang.Thread.State: RUNNABLE
+	at java.base@17.0.21.1/sun.nio.ch.Net.poll(Native Method)
+	at java.base@17.0.21.1/sun.nio.ch.NioSocketImpl.park(Unknown Source)
+	at java.base@17.0.21.1/sun.nio.ch.NioSocketImpl.timedRead(Unknown Source)
+	at java.base@17.0.21.1/sun.nio.ch.NioSocketImpl.implRead(Unknown Source)
+	at java.base@17.0.21.1/sun.nio.ch.NioSocketImpl.read(Unknown Source)
+	at java.base@17.0.21.1/sun.nio.ch.NioSocketImpl$1.read(Unknown Source)
+	at java.base@17.0.21.1/java.net.Socket$SocketInputStream.read(Unknown Source)
+	at java.base@17.0.21.1/java.io.BufferedInputStream.fill(Unknown Source)
+	at java.base@17.0.21.1/java.io.BufferedInputStream.read1(Unknown Source)
+	at java.base@17.0.21.1/java.io.BufferedInputStream.read(Unknown Source)
+	- locked <2ba099c4> (a java.io.BufferedInputStream)
+	at java.base@17.0.21.1/sun.net.www.http.HttpClient.parseHTTPHeader(Unknown Source)
+	at java.base@17.0.21.1/sun.net.www.http.HttpClient.parseHTTP(Unknown Source)
+	at java.base@17.0.21.1/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(Unknown Source)
+	at java.base@17.0.21.1/sun.net.www.protocol.http.HttpURLConnection.getInputStream(Unknown Source)
+	at java.base@17.0.21.1/java.net.HttpURLConnection.getResponseCode(Unknown Source)
+	at org.springframework.http.client.SimpleClientHttpRequest.executeInternal(SimpleClientHttpRequest.java:89)
+	at org.springframework.http.client.AbstractStreamingClientHttpRequest.executeInternal(AbstractStreamingClientHttpRequest.java:87)
+	at org.springframework.http.client.AbstractClientHttpRequest.execute(AbstractClientHttpRequest.java:80)
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchangeInternal(DefaultRestClient.java:614)
+	at org.springframework.web.client.DefaultRestClient$DefaultRequestBodyUriSpec.exchange(DefaultRestClient.java:572)
+	at org.springframework.web.client.RestClient$RequestHeadersSpec.exchange(RestClient.java:747)
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.executeAndExtract(DefaultRestClient.java:924)
+	at org.springframework.web.client.DefaultRestClient$DefaultResponseSpec.body(DefaultRestClient.java:833)
+	at com.sele906.chaekeodi.external.data4library.Data4LibraryClient.get(Data4LibraryClient.java:342)
+	at com.sele906.chaekeodi.external.data4library.Data4LibraryClient.fetchLoanStatus(Data4LibraryClient.java:298)
+	at com.sele906.chaekeodi.holding.service.HoldingService.fetchValidated(HoldingService.java:391)
+	at com.sele906.chaekeodi.holding.service.HoldingService.lambda$fetchOnce$6(HoldingService.java:384)
+	at com.sele906.chaekeodi.holding.service.HoldingService$$Lambda$1570/0x00007fef9370ef18.get(Unknown Source)
+	at com.sele906.chaekeodi.cache.support.SingleFlight.run(SingleFlight.java:24)
+	at com.sele906.chaekeodi.holding.service.HoldingService.fetchOnce(HoldingService.java:376)
+	at com.sele906.chaekeodi.holding.service.HoldingService.getLoanStatuses(HoldingService.java:346)
+	at com.sele906.chaekeodi.holding.service.HoldingService.getLoanStatus(HoldingService.java:317)
+	at com.sele906.chaekeodi.holding.controller.HoldingController.getLoanStatus(HoldingController.java:43)
+	at jdk.internal.reflect.GeneratedMethodAccessor46.invoke(Unknown Source)
+	at java.base@17.0.21.1/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.base@17.0.21.1/java.lang.reflect.Method.invoke(Unknown Source)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:110)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:535)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:406)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1307)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2036)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:949)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- Locked <44494de8> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+	- Locked <54230c5c> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+	- Locked <77214465> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+	- Locked <671da0f9> (a org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker)
+
+"http-nio-8080-exec-10" - Thread t@29
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <1c9db52a> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:132)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:32)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:889)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:936)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"http-nio-8080-Poller" - Thread t@30
+   java.lang.Thread.State: RUNNABLE
+	at java.base@17.0.21.1/sun.nio.ch.EPoll.wait(Native Method)
+	at java.base@17.0.21.1/sun.nio.ch.EPollSelectorImpl.doSelect(Unknown Source)
+	at java.base@17.0.21.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(Unknown Source)
+	- locked <1a842d99> (a sun.nio.ch.Util$2)
+	- locked <2463086> (a sun.nio.ch.EPollSelectorImpl)
+	at java.base@17.0.21.1/sun.nio.ch.SelectorImpl.select(Unknown Source)
+	at org.apache.tomcat.util.net.NioEndpoint$Poller.run(NioEndpoint.java:912)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"http-nio-8080-Acceptor" - Thread t@31
+   java.lang.Thread.State: RUNNABLE
+	at java.base@17.0.21.1/sun.nio.ch.Net.accept(Native Method)
+	at java.base@17.0.21.1/sun.nio.ch.ServerSocketChannelImpl.implAccept(Unknown Source)
+	at java.base@17.0.21.1/sun.nio.ch.ServerSocketChannelImpl.accept(Unknown Source)
+	at org.apache.tomcat.util.net.NioEndpoint.serverSocketAccept(NioEndpoint.java:626)
+	at org.apache.tomcat.util.net.NioEndpoint.serverSocketAccept(NioEndpoint.java:71)
+	at org.apache.tomcat.util.net.Acceptor.run(Acceptor.java:145)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- Locked <23fd84a2> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+
+"Catalina-utility-1" - Thread t@32
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <52b84112> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"Catalina-utility-2" - Thread t@33
+   java.lang.Thread.State: TIMED_WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <52b84112> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.parkNanos(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"container-1" - Thread t@34
+   java.lang.Thread.State: TIMED_WAITING
+	at java.base@17.0.21.1/java.lang.Thread.sleep(Native Method)
+	at org.apache.catalina.core.StandardServer.await(StandardServer.java:522)
+	at org.springframework.boot.tomcat.TomcatWebServer$1.run(TomcatWebServer.java:216)
+
+   Locked ownable synchronizers:
+	- None
+
+"http-nio-0.0.0.0-8081-exec-1" - Thread t@35
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <5a9a9982> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:132)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:32)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:889)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:936)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"http-nio-0.0.0.0-8081-exec-2" - Thread t@36
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <5a9a9982> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:132)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:32)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:889)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:936)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"http-nio-0.0.0.0-8081-exec-3" - Thread t@37
+   java.lang.Thread.State: RUNNABLE
+	at java.management@17.0.21.1/sun.management.ThreadImpl.dumpThreads0(Native Method)
+	at java.management@17.0.21.1/sun.management.ThreadImpl.dumpAllThreads(Unknown Source)
+	at java.management@17.0.21.1/sun.management.ThreadImpl.dumpAllThreads(Unknown Source)
+	at org.springframework.boot.actuate.management.ThreadDumpEndpoint.getFormattedThreadDump(ThreadDumpEndpoint.java:52)
+	at org.springframework.boot.actuate.management.ThreadDumpEndpoint.textThreadDump(ThreadDumpEndpoint.java:48)
+	at java.base@17.0.21.1/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base@17.0.21.1/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at java.base@17.0.21.1/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.base@17.0.21.1/java.lang.reflect.Method.invoke(Unknown Source)
+	at org.springframework.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:281)
+	at org.springframework.boot.actuate.endpoint.invoke.reflect.ReflectiveOperationInvoker.invoke(ReflectiveOperationInvoker.java:76)
+	at org.springframework.boot.actuate.endpoint.annotation.AbstractDiscoveredOperation.invoke(AbstractDiscoveredOperation.java:62)
+	at org.springframework.boot.webmvc.actuate.endpoint.web.AbstractWebMvcEndpointHandlerMapping$ServletWebOperationAdapter.handle(AbstractWebMvcEndpointHandlerMapping.java:347)
+	at org.springframework.boot.webmvc.actuate.endpoint.web.AbstractWebMvcEndpointHandlerMapping$OperationHandler.handle(AbstractWebMvcEndpointHandlerMapping.java:476)
+	at java.base@17.0.21.1/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base@17.0.21.1/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(Unknown Source)
+	at java.base@17.0.21.1/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(Unknown Source)
+	at java.base@17.0.21.1/java.lang.reflect.Method.invoke(Unknown Source)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+	at org.springframework.boot.webmvc.autoconfigure.actuate.web.CompositeHandlerAdapter.handle(CompositeHandlerAdapter.java:59)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:535)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:406)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1307)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2036)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:949)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- Locked <58e08dfc> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+	- Locked <1c8f71a7> (a org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker)
+
+"http-nio-0.0.0.0-8081-exec-4" - Thread t@38
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <5a9a9982> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:132)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:32)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:889)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:936)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"http-nio-0.0.0.0-8081-exec-5" - Thread t@39
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <5a9a9982> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:132)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:32)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:889)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:936)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"http-nio-0.0.0.0-8081-exec-6" - Thread t@40
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <5a9a9982> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:132)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:32)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:889)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:936)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"http-nio-0.0.0.0-8081-exec-7" - Thread t@41
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <5a9a9982> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:132)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:32)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:889)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:936)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"http-nio-0.0.0.0-8081-exec-8" - Thread t@42
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <5a9a9982> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:132)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:32)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:889)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:936)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"http-nio-0.0.0.0-8081-exec-9" - Thread t@43
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <5a9a9982> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:132)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:32)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:889)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:936)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"http-nio-0.0.0.0-8081-exec-10" - Thread t@44
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <5a9a9982> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:132)
+	at org.apache.tomcat.util.threads.TaskQueue.take(TaskQueue.java:32)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:889)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:936)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"http-nio-0.0.0.0-8081-Poller" - Thread t@45
+   java.lang.Thread.State: RUNNABLE
+	at java.base@17.0.21.1/sun.nio.ch.EPoll.wait(Native Method)
+	at java.base@17.0.21.1/sun.nio.ch.EPollSelectorImpl.doSelect(Unknown Source)
+	at java.base@17.0.21.1/sun.nio.ch.SelectorImpl.lockAndDoSelect(Unknown Source)
+	- locked <150dcee7> (a sun.nio.ch.Util$2)
+	- locked <5adbd85> (a sun.nio.ch.EPollSelectorImpl)
+	at java.base@17.0.21.1/sun.nio.ch.SelectorImpl.select(Unknown Source)
+	at org.apache.tomcat.util.net.NioEndpoint$Poller.run(NioEndpoint.java:912)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"http-nio-0.0.0.0-8081-Acceptor" - Thread t@46
+   java.lang.Thread.State: RUNNABLE
+	at java.base@17.0.21.1/sun.nio.ch.Net.accept(Native Method)
+	at java.base@17.0.21.1/sun.nio.ch.ServerSocketChannelImpl.implAccept(Unknown Source)
+	at java.base@17.0.21.1/sun.nio.ch.ServerSocketChannelImpl.accept(Unknown Source)
+	at org.apache.tomcat.util.net.NioEndpoint.serverSocketAccept(NioEndpoint.java:626)
+	at org.apache.tomcat.util.net.NioEndpoint.serverSocketAccept(NioEndpoint.java:71)
+	at org.apache.tomcat.util.net.Acceptor.run(Acceptor.java:145)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- Locked <36c46997> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+
+"scheduling-1" - Thread t@47
+   java.lang.Thread.State: TIMED_WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <389ca044> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.parkNanos(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"DestroyJavaVM" - Thread t@48
+   java.lang.Thread.State: RUNNABLE
+
+   Locked ownable synchronizers:
+	- None
+
+"Cleaner-1" - Thread t@50
+   java.lang.Thread.State: TIMED_WAITING
+	at java.base@17.0.21.1/java.lang.Object.wait(Native Method)
+	- waiting on <431d3b46> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.base@17.0.21.1/java.lang.ref.ReferenceQueue.remove(Unknown Source)
+	at java.base@17.0.21.1/jdk.internal.ref.CleanerImpl.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+	at java.base@17.0.21.1/jdk.internal.misc.InnocuousThread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"HikariPool-1:housekeeper" - Thread t@51
+   java.lang.Thread.State: TIMED_WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <2bb4e735> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.parkNanos(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"pool-2-thread-1" - Thread t@53
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <3ea9ab05> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"CompletableFutureDelayScheduler" - Thread t@54
+   java.lang.Thread.State: TIMED_WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <636ab214> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.parkNanos(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"pool-2-thread-2" - Thread t@60
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <3ea9ab05> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"pool-2-thread-3" - Thread t@61
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <3ea9ab05> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"pool-2-thread-4" - Thread t@62
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <3ea9ab05> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"pool-2-thread-5" - Thread t@63
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <3ea9ab05> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"pool-2-thread-6" - Thread t@64
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <3ea9ab05> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"pool-2-thread-7" - Thread t@65
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <3ea9ab05> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"pool-2-thread-8" - Thread t@66
+   java.lang.Thread.State: RUNNABLE
+	at java.base@17.0.21.1/sun.nio.ch.Net.poll(Native Method)
+	at java.base@17.0.21.1/sun.nio.ch.NioSocketImpl.park(Unknown Source)
+	at java.base@17.0.21.1/sun.nio.ch.NioSocketImpl.park(Unknown Source)
+	at java.base@17.0.21.1/sun.nio.ch.NioSocketImpl.implRead(Unknown Source)
+	at java.base@17.0.21.1/sun.nio.ch.NioSocketImpl.read(Unknown Source)
+	at java.base@17.0.21.1/sun.nio.ch.NioSocketImpl$1.read(Unknown Source)
+	at java.base@17.0.21.1/java.net.Socket$SocketInputStream.read(Unknown Source)
+	at org.postgresql.core.VisibleBufferedInputStream.readMore(VisibleBufferedInputStream.java:192)
+	at org.postgresql.core.VisibleBufferedInputStream.ensureBytes(VisibleBufferedInputStream.java:159)
+	at org.postgresql.core.VisibleBufferedInputStream.ensureBytes(VisibleBufferedInputStream.java:144)
+	at org.postgresql.core.VisibleBufferedInputStream.read(VisibleBufferedInputStream.java:76)
+	at org.postgresql.core.PGStream.receiveChar(PGStream.java:480)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2383)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:403)
+	at org.postgresql.jdbc.PgConnection.executeTransactionCommand(PgConnection.java:1022)
+	at org.postgresql.jdbc.PgConnection.commit(PgConnection.java:1044)
+	at com.zaxxer.hikari.pool.ProxyConnection.commit(ProxyConnection.java:378)
+	at com.zaxxer.hikari.pool.HikariProxyConnection.commit(HikariProxyConnection.java)
+	at org.springframework.jdbc.datasource.DataSourceTransactionManager.doCommit(DataSourceTransactionManager.java:343)
+	at org.springframework.transaction.support.AbstractPlatformTransactionManager.processCommit(AbstractPlatformTransactionManager.java:794)
+	at org.springframework.transaction.support.AbstractPlatformTransactionManager.commit(AbstractPlatformTransactionManager.java:757)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:149)
+	at org.springframework.transaction.support.TransactionOperations.executeWithoutResult(TransactionOperations.java:67)
+	at com.sele906.chaekeodi.holding.service.HoldingService.lambda$refreshStaleRegions$8(HoldingService.java:436)
+	at com.sele906.chaekeodi.holding.service.HoldingService$$Lambda$1553/0x00007fef93704b30.get(Unknown Source)
+	at com.sele906.chaekeodi.cache.support.SingleFlight.run(SingleFlight.java:24)
+	at com.sele906.chaekeodi.holding.service.HoldingService.lambda$refreshStaleRegions$9(HoldingService.java:419)
+	at com.sele906.chaekeodi.holding.service.HoldingService$$Lambda$1551/0x00007fef937046c0.run(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.CompletableFuture$AsyncRun.run(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- Locked <3faa3cb4> (a java.util.concurrent.ThreadPoolExecutor$Worker)
+	- Locked <5648ad05> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+	- Locked <1a451a7c> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+
+"pool-2-thread-9" - Thread t@67
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <3ea9ab05> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"pool-2-thread-10" - Thread t@68
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <3ea9ab05> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"pool-2-thread-11" - Thread t@69
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <3ea9ab05> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"pool-2-thread-12" - Thread t@70
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <3ea9ab05> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"pool-2-thread-13" - Thread t@72
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <3ea9ab05> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"pool-2-thread-14" - Thread t@73
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <3ea9ab05> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"pool-2-thread-15" - Thread t@74
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <3ea9ab05> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"pool-2-thread-16" - Thread t@75
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <3ea9ab05> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"pool-2-thread-17" - Thread t@76
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <3ea9ab05> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"pool-2-thread-18" - Thread t@77
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <3ea9ab05> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"pool-2-thread-19" - Thread t@78
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <3ea9ab05> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"pool-2-thread-20" - Thread t@79
+   java.lang.Thread.State: WAITING
+	at java.base@17.0.21.1/jdk.internal.misc.Unsafe.park(Native Method)
+	- parking to wait for <3ea9ab05> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.base@17.0.21.1/java.util.concurrent.locks.LockSupport.park(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.unmanagedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ForkJoinPool.managedBlock(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base@17.0.21.1/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
+"Keep-Alive-Timer" - Thread t@83
+   java.lang.Thread.State: TIMED_WAITING
+	at java.base@17.0.21.1/java.lang.Thread.sleep(Native Method)
+	at java.base@17.0.21.1/sun.net.www.http.KeepAliveCache.run(Unknown Source)
+	at java.base@17.0.21.1/java.lang.Thread.run(Unknown Source)
+	at java.base@17.0.21.1/jdk.internal.misc.InnocuousThread.run(Unknown Source)
+
+   Locked ownable synchronizers:
+	- None
+
