@@ -12,7 +12,6 @@ import com.sele906.chaekeodi.holding.mapper.HoldingMapper;
 import com.sele906.chaekeodi.library.domain.LibrarySearchItem;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.binder.jvm.ExecutorServiceMetrics;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -24,21 +23,30 @@ import java.util.*;
 
 @Slf4j
 @Service
-@RequiredArgsConstructor
 public class HoldingService {
 
     private final TransactionTemplate tx;
     private final BookMapper bookMapper;
     private final HoldingMapper holdingMapper;
     private final Data4LibraryClient client;
-    private final MeterRegistry meterRegistry;
 
     // 진행 중인 대출 상태 조회 (같은 키는 하나만 실행)
     private final SingleFlight singleFlight;
 
     // 외부 API 동시 호출 최대 20개
-    private final ExecutorService pool = ExecutorServiceMetrics.monitor(
-            meterRegistry, Executors.newFixedThreadPool(20), "d4l-pool");
+    private final ExecutorService pool;
+
+    public HoldingService(TransactionTemplate tx, BookMapper bookMapper, HoldingMapper holdingMapper,
+                          Data4LibraryClient client, SingleFlight singleFlight, MeterRegistry meterRegistry) {
+        this.tx = tx;
+        this.bookMapper = bookMapper;
+        this.holdingMapper = holdingMapper;
+        this.client = client;
+        this.singleFlight = singleFlight;
+        // meterRegistry가 주입된 뒤에 풀을 감싸야 d4l-pool 지표가 등록됨 (필드 초기화에선 아직 null)
+        this.pool = ExecutorServiceMetrics.monitor(
+                meterRegistry, Executors.newFixedThreadPool(20), "d4l-pool");
+    }
 
     @PreDestroy
     public void shutdownPool() {
