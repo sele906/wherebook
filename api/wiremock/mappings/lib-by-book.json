@@ -6,6 +6,7 @@
   "response": {
     "status": 200,
     "headers": { "Content-Type": "application/json" },
+    "delayDistribution": { "type": "lognormal", "median": 500, "sigma": 0.4 },
     "jsonBody": { "response": {
       "pageNo": "1",
       "pageSize": "100",
@@ -40,8 +41,7 @@
             "operatingTime": "(평일) 어문학실, 인문사회과학실 09시~20시 / 자연과학정보실 09시~18시 / 인왕관 09시~18시 / 자율학습실 07시~22시(3~10월), 08시~22시(11~2월)  (주말) 어문학실, 인문사회과학실 09시~17시 / 자연과학정보실 09시~17시 / 자율학습실 07~22시(3~10월), 08시~22시(11~2월)  매달 2, 4번째 월요일 정기 휴관일"
           }
         }
-      ],
-      "delayDistribution": { "type": "lognormal", "median": 500, "sigma": 0.4 }
+      ]
     }}
   }
 }

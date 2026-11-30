@@ -6,6 +6,7 @@
   "response": {
     "status": 200,
     "headers": { "Content-Type": "application/json" },
+    "delayDistribution": { "type": "lognormal", "median": 500, "sigma": 0.4 },
     "jsonBody": { "response": {
       "resultNum": 50,
       "numFound": 5000,
@@ -910,8 +911,7 @@
             "loan_count": "324"
           }
         }
-      ],
-      "delayDistribution": { "type": "lognormal", "median": 500, "sigma": 0.4 }
+      ]
     }}
   }
 }

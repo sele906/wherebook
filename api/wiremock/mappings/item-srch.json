@@ -6,6 +6,7 @@
   "response": {
     "status": 200,
     "headers": { "Content-Type": "application/json" },
+    "delayDistribution": { "type": "lognormal", "median": 500, "sigma": 0.4 },
     "jsonBody": { "response": {
       "libNm": "인천광역시교육청부평도서관",
       "pageNo": 1,
@@ -97,8 +98,7 @@
             "reg_date": "2011-04-18"
           }
         }
-      ],
-      "delayDistribution": { "type": "lognormal", "median": 500, "sigma": 0.4 }
+      ]
     }}
   }
 }

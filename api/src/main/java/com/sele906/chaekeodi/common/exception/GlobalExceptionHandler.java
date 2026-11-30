@@ -37,12 +37,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ExternalApiException.class)
     public ResponseEntity<ErrorResponse> externalApiException(ExternalApiException e) {
 
-        log.debug("외부 API 오류", e);
+        log.debug("외부 API 오류", e.getMessage());
 
         return error(
                 HttpStatus.BAD_GATEWAY,
                 "EXTERNAL_API_ERROR",
-                "외부 서비스에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요."
+                e.getMessage()
         );
     }
 
@@ -50,12 +50,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ResponseNotFoundException.class)
     public ResponseEntity<ErrorResponse> responseNotFound(ResponseNotFoundException e) {
 
-        log.debug("리소스 오류", e);
+        log.debug("리소스 오류", e.getMessage());
 
         return error(
                 HttpStatus.NOT_FOUND,
                 "RESPONSE_NOT_FOUND_ERROR",
-                "요청하신 정보를 찾을 수 없습니다."
+                e.getMessage()
         );
     }
 
@@ -63,12 +63,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ConflictException.class)
     public ResponseEntity<ErrorResponse> conflict(ConflictException e) {
 
-        log.debug("상태 오류", e);
+        log.debug("상태 오류", e.getMessage());
 
         return error(
                 HttpStatus.CONFLICT,
                 "RESOURCE_CONFLICT",
-                "현재 상태에서는 요청을 처리할 수 없습니다."
+                e.getMessage()
         );
     }
 
@@ -76,12 +76,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(BadRequestException.class)
     public ResponseEntity<ErrorResponse> badRequest(BadRequestException e) {
 
-        log.debug("형식 오류", e);
+        log.debug("형식 오류", e.getMessage());
 
         return error(
                 HttpStatus.BAD_REQUEST,
                 "INVALID_REQUEST",
-                "요청한 정보가 올바르지 않습니다."
+                e.getMessage()
         );
     }
 
@@ -89,12 +89,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(BindException.class)
     public ResponseEntity<ErrorResponse> handleBind(BindException e) {
 
-        log.debug("요청 파라미터 오류", e);
+        log.debug("요청 파라미터 오류", e.getMessage());
 
         return error(
                 HttpStatus.BAD_REQUEST,
                 "VALIDATION_ERROR",
-                "입력한 내용을 확인해 주세요."
+                e.getMessage()
         );
     }
 }
