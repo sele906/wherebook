@@ -305,12 +305,12 @@ public class HoldingService {
             return Map.of();
         }
 
-        // 캐시가 없는 지역만 API 호출 후 DB 갱신
-        // 책마다 기다리지 않고 모든 책×지역 작업을 먼저 올린 뒤 한 번만 대기
+        // 캐시가 없는 지역만 시도 단위로 API 호출 후 DB 갱신
+        // 책마다 기다리지 않고 모든 책×시도 작업을 먼저 올린 뒤 한 번만 대기
         List<CompletableFuture<Void>> futures = new ArrayList<>();
 
         for (String isbn : new LinkedHashSet<>(isbns)) {
-            futures.addAll(startRegionRefreshes(isbn, regions));
+            futures.addAll(startSidoRefreshes(isbn, regions));
         }
 
         await(CompletableFuture.allOf(futures.toArray(new CompletableFuture[0])));
@@ -414,6 +414,86 @@ public class HoldingService {
             throw new ExternalApiException("대출 상태 응답의 ISBN/도서관 코드 불일치: " + key);
         }
         return status;
+    }
+
+    /*
+     * 시도 단위 소장 도서관 캐시 갱신 (동선 계산 전용)
+     * - 만료된 구가 하나라도 있는 시도를 dtl_region 없이 한 번에 조회
+     * - 응답엔 구 코드가 없어서 library 테이블로 구를 찾아 저장
+     * - 시도 전체를 받았으니 그 시도의 구 전체를 조회 완료로 기록
+     * 책 상세(searchLibByBook)는 반경이 작아 구 단위(startRegionRefreshes)를 그대로 사용
+     */
+    private List<CompletableFuture<Void>> startSidoRefreshes(String isbn13, List<Region> regions) {
+
+        List<CompletableFuture<Void>> futures = new ArrayList<>();
+
+        if (regions == null || regions.isEmpty()) { return futures; }
+
+        // 최근 30일 내 확인한 구
+        Set<Region> fresh = holdingMapper.findFreshRegions(isbn13, regions, CachePolicy.HOLDING.freshSince());
+
+        // 만료된 구가 있는 시도
+        Set<String> staleSidos = new LinkedHashSet<>();
+        for (Region region : regions) {
+            if (!fresh.contains(region)) {
+                staleSidos.add(region.getRegionCode());
+            }
+        }
+
+        for (String regionCode : staleSidos) {
+
+            CompletableFuture<Void> future = CompletableFuture.runAsync(() ->
+                    singleFlight.run("holding-sido:" + isbn13 + ":" + regionCode, () -> {
+                        refreshSido(isbn13, regionCode);
+                        return null;
+                    }), pool).exceptionally(e -> {
+                log.warn("소장 조회 실패, 건너뜀 isbn={} region={}", isbn13, regionCode, e);
+                return null;
+            });
+
+            futures.add(future);
+        }
+
+        return futures;
+    }
+
+    private void refreshSido(String isbn13, String regionCode) {
+
+        // 시도에 속한 구 전체
+        List<Region> dtlRegions = holdingMapper.findDtlRegionsInSido(regionCode);
+
+        if (dtlRegions.isEmpty()) { return; }
+
+        // 이중 확인: 앞사람이 방금 시도 전체를 저장했으면 생략
+        Set<Region> fresh = holdingMapper.findFreshRegions(isbn13, dtlRegions, CachePolicy.HOLDING.freshSince());
+        if (fresh.size() == dtlRegions.size()) {
+            return;
+        }
+
+        Set<String> libCodes = client.fetchLibCodesBySido(isbn13, regionCode);
+
+        // 도서관 코드 → 시도·구 (library 테이블에 없는 도서관은 후보가 될 수 없어 버림)
+        List<HoldingLibraryItem> items = new ArrayList<>();
+
+        if (!libCodes.isEmpty()) {
+            for (HoldingLibraryItem item : holdingMapper.findLibraryRegions(libCodes)) {
+                if (!regionCode.equals(item.getRegionCode())) { continue; }
+                item.setIsbn13(isbn13);
+                items.add(item);
+            }
+        }
+
+        // 시도 하나의 캐시 교체를 트랜잭션으로 처리
+        tx.executeWithoutResult(status -> {
+            holdingMapper.deleteHoldingsInSido(isbn13, regionCode);
+
+            if (!items.isEmpty()) {
+                holdingMapper.insertHoldings(items);
+            }
+
+            // 소장 도서관이 0곳인 구도 조회 완료 기록
+            holdingMapper.upsertRegionFetches(isbn13, dtlRegions);
+        });
     }
 
     // 지역별 소장 도서관 캐시 갱신 (끝날 때까지 대기)

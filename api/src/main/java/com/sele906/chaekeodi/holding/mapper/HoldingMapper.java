@@ -61,6 +61,22 @@ public interface HoldingMapper {
             @Param("isbn13") String isbn13
     );
 
+    // 시도 단위 소장 캐시 (동선 계산 전용)
+    List<Region> findDtlRegionsInSido(
+            @Param("regionCode") String regionCode
+    );
+    List<HoldingLibraryItem> findLibraryRegions(
+            @Param("libCodes") Collection<String> libCodes
+    );
+    void deleteHoldingsInSido(
+            @Param("isbn13") String isbn13,
+            @Param("regionCode") String regionCode
+    );
+    void upsertRegionFetches(
+            @Param("isbn13") String isbn13,
+            @Param("regions") List<Region> regions
+    );
+
     List<HoldingLibraryItem> getHoldingLibCodesBulk(
             @Param("isbns") List<String> isbns,
             @Param("regions") List<Region> regions

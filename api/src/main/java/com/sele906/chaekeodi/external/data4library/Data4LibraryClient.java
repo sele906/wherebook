@@ -167,75 +167,96 @@ public class Data4LibraryClient {
 
         List<HoldingLibraryItem> result = new ArrayList<>();
 
-        // 중복 제거도 같이
-        Set<String> libCodes = new LinkedHashSet<>();
-
-        int pageSize = 100;
-        int pageNo = 1;
-        int received = 0;
-        int expected = 0;
+        Map<String, Object> params = Map.of(
+                "isbn", isbn,
+                "region", r.getRegionCode(),
+                "dtl_region", r.getDtlRegionCode()
+        );
 
         try {
-            while (true) {
-                JsonNode res = get("/libSrchByBook", Map.of(
-                        "isbn", isbn,
-                        "region", r.getRegionCode(),
-                        "dtl_region", r.getDtlRegionCode(),
-                        "pageNo", pageNo,
-                        "pageSize", pageSize
+            for (String libCode : fetchLibCodes(params, 100)) {
+                result.add(new HoldingLibraryItem(
+                        isbn,
+                        libCode,
+                        r.getRegionCode(),
+                        r.getDtlRegionCode()
                 ));
-
-                int numFound = requireNumFound(res);
-                if (pageNo == 1) expected = numFound;
-
-                JsonNode libs = res.path("libs");
-                if (!libs.isArray() || (numFound > 0 && libs.isEmpty())) {
-                    throw new ExternalApiException("정보나루 libSrchByBook 응답 형태가 올바르지 않습니다.");
-                }
-
-                // 더 이상 결과 없음
-                if (libs.isEmpty()) {
-                    break;
-                }
-
-                received += libs.size();
-
-                for (JsonNode item : libs) {
-
-                    String libCode = item.path("lib")
-                            .path("libCode")
-                            .asString();
-
-                    if (!libCode.isBlank() && libCodes.add(libCode)) {
-                        result.add(new HoldingLibraryItem(
-                                isbn,
-                                libCode,
-                                r.getRegionCode(),
-                                r.getDtlRegionCode()
-                        ));
-                    }
-                }
-
-                log.debug( "region={} page={} numFound={} 현재페이지={} 누적={}", r, pageNo, numFound, libs.size(), libCodes.size());
-
-                // 마지막 페이지
-                if (pageNo * pageSize >= expected) {
-                    break;
-                }
-
-                pageNo++;
             }
-
-            if (received < expected) {
-                throw new ExternalApiException(
-                        "정보나루 libSrchByBook 결과 누락 expected=" + expected + " received=" + received);
-            }
-
         } catch (ExternalApiException e) {
             throw new ExternalApiException("소장 도서관 조회 실패 isbn=" + isbn + " region=" + r, e);
         }
 
         return result;
+    }
+
+    // 소장 도서관 시도 단위 호출 (dtl_region 없이)
+    // 서울·경기도 도서관 수가 500곳 미만이라 대부분 한 번에 옴
+    public Set<String> fetchLibCodesBySido(String isbn, String regionCode) {
+        try {
+            return fetchLibCodes(Map.of("isbn", isbn, "region", regionCode), 500);
+        } catch (ExternalApiException e) {
+            throw new ExternalApiException("소장 도서관 조회 실패 isbn=" + isbn + " region=" + regionCode, e);
+        }
+    }
+
+    // libSrchByBook 페이지를 끝까지 받아 도서관 코드 수집 (중복 제거)
+    private Set<String> fetchLibCodes(Map<String, Object> baseParams, int pageSize) {
+
+        Set<String> libCodes = new LinkedHashSet<>();
+
+        int pageNo = 1;
+        int received = 0;
+        int expected = 0;
+
+        while (true) {
+            Map<String, Object> params = new HashMap<>(baseParams);
+            params.put("pageNo", pageNo);
+            params.put("pageSize", pageSize);
+
+            JsonNode res = get("/libSrchByBook", params);
+
+            int numFound = requireNumFound(res);
+            if (pageNo == 1) expected = numFound;
+
+            JsonNode libs = res.path("libs");
+            if (!libs.isArray() || (numFound > 0 && libs.isEmpty())) {
+                throw new ExternalApiException("정보나루 libSrchByBook 응답 형태가 올바르지 않습니다.");
+            }
+
+            // 더 이상 결과 없음
+            if (libs.isEmpty()) {
+                break;
+            }
+
+            received += libs.size();
+
+            for (JsonNode item : libs) {
+
+                String libCode = item.path("lib")
+                        .path("libCode")
+                        .asString();
+
+                if (!libCode.isBlank()) {
+                    libCodes.add(libCode);
+                }
+            }
+
+            log.debug( "params={} page={} numFound={} 현재페이지={} 누적={}", baseParams, pageNo, numFound, libs.size(), libCodes.size());
+
+            // 마지막 페이지
+            if (pageNo * pageSize >= expected) {
+                break;
+            }
+
+            pageNo++;
+        }
+
+        if (received < expected) {
+            throw new ExternalApiException(
+                    "정보나루 libSrchByBook 결과 누락 expected=" + expected + " received=" + received);
+        }
+
+        return libCodes;
     }
 
     //청구기호 호출
