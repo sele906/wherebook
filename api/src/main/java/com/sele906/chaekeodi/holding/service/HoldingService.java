@@ -306,9 +306,14 @@ public class HoldingService {
         }
 
         // 캐시가 없는 지역만 API 호출 후 DB 갱신
+        // 책마다 기다리지 않고 모든 책×지역 작업을 먼저 올린 뒤 한 번만 대기
+        List<CompletableFuture<Void>> futures = new ArrayList<>();
+
         for (String isbn : new LinkedHashSet<>(isbns)) {
-            refreshStaleRegions(isbn, regions);
+            futures.addAll(startRegionRefreshes(isbn, regions));
         }
+
+        await(CompletableFuture.allOf(futures.toArray(new CompletableFuture[0])));
 
         // ISBN 여러 개를 DB에서 한 번에 조회
         return holdingMapper
@@ -411,15 +416,23 @@ public class HoldingService {
         return status;
     }
 
-    // 지역별 소장 도서관 캐시 갱신
+    // 지역별 소장 도서관 캐시 갱신 (끝날 때까지 대기)
     public void refreshStaleRegions(String isbn13, List<Region> regions) {
+        List<CompletableFuture<Void>> futures = startRegionRefreshes(isbn13, regions);
 
-        if (regions == null || regions.isEmpty()) { return; }
+        // 모든 지역의 갱신 작업이 끝날 때까지 대기
+        await(CompletableFuture.allOf(futures.toArray(new CompletableFuture[0])));
+    }
+
+    // 지역별 소장 도서관 캐시 갱신 작업을 올리기만 하고 대기는 호출한 쪽에서
+    private List<CompletableFuture<Void>> startRegionRefreshes(String isbn13, List<Region> regions) {
+
+        List<CompletableFuture<Void>> futures = new ArrayList<>();
+
+        if (regions == null || regions.isEmpty()) { return futures; }
 
         // 최근 30일 내 확인한 지역
         Set<Region> fresh = holdingMapper.findFreshRegions(isbn13, regions, CachePolicy.HOLDING.freshSince());
-
-        List<CompletableFuture<Void>> futures =  new ArrayList<>();
 
         // 캐시가 없거나 만료된 지역만 조회
         for (Region region : new LinkedHashSet<>(regions)) {
@@ -468,10 +481,7 @@ public class HoldingService {
             futures.add(future);
         }
 
-        // 모든 지역의 갱신 작업이 끝날 때까지 대기
-        await(CompletableFuture.allOf(
-                futures.toArray(new CompletableFuture[0])
-        ));
+        return futures;
     }
 
     // 4. 비동기 작업 결과 가져오기
