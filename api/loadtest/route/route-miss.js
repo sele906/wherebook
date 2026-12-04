@@ -37,8 +37,10 @@ export default function () {
   });
 
   check(res, {
-    '200': (r) => r.status === 200,
-    'has stops': (r) => r.json('allAvailableBooksRoute.stops' || []).length > 0,
+      '200': (r) => r.status === 200,
+      '503 busy': (r) => r.status === 503,
+      'has stops': (r) => r.status !== 200 ||
+    (r.json('allAvailableBooksRoute.stops') || []).length > 0,
   });
 
   sleep(1);

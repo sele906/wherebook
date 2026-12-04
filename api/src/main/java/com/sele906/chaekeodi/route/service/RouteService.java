@@ -28,6 +28,8 @@ public class RouteService {
     // 동시에 계산하는 동선 수 제한
     // 캐시 없는 동선 1건 ≈ 외부 호출 약 94건, 외부 API 스레드풀은 초당 약 40건
     // → 3건이면 약 280건, 7초치라 대기 제한(10초) 안에 끝남
+    // 부하테스트(route-miss, 5분): 3건 → 성공 53건·평균 9.4초 / 4건 → 성공 50건·평균 13.6초
+    //   스레드풀이 이미 3건에서 거의 다 차서, 늘려도 처리량은 같고 서로 나눠 쓰느라 느려지기만 함
     // 대기열 길이는 뒤에 올라올 대출 여부 라운드를 몰라서 시작 시 판단 기준으로 쓰지 않음
     private static final int MAX_CONCURRENT_ROUTES = 3;
     private final Semaphore routeSlots = new Semaphore(MAX_CONCURRENT_ROUTES);
