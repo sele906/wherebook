@@ -1,0 +1,67 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[2-5]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11110"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 2,
+        "resultNum": 2,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "711616",
+              "libName": "초안산숲속 작은도서관",
+              "address": "서울특별시 노원구 덕릉로60길 199",
+              "tel": "02-905-3900",
+              "fax": "-",
+              "latitude": "37.6321723",
+              "longitude": "127.0443699",
+              "homepage": "https://www.nowonlib.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111131",
+              "libName": "파랑새 작은도서관",
+              "address": "서울특별시 노원구 상계로 118",
+              "tel": "02-2116-2789",
+              "fax": "-",
+              "latitude": "37.6574741",
+              "longitude": "127.0678426",
+              "homepage": "https://www.nowonlib.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00 ~ 18:00"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[6-9]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11020"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 6,
+        "resultNum": 6,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111513",
+              "libName": "다산성곽도서관",
+              "address": "서울특별시 중구 동호로17길 173",
+              "tel": "02-2230-2965",
+              "fax": "-",
+              "latitude": "37.5516036",
+              "longitude": "127.0041767",
+              "homepage": "https://www.junggulib.or.kr",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일",
+              "operatingTime": "평일 및 주말 09:00~22:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111498",
+              "libName": "손기정 어린이도서관",
+              "address": "서울특별시 중구 손기정로 101-1",
+              "tel": "02-2230-2945",
+              "fax": "02-313-2944",
+              "latitude": "37.5556652",
+              "longitude": "126.96455",
+              "homepage": "https://www.junggulib.or.kr",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일",
+              "operatingTime": "평일 09:00~22:00 / 주말 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111108",
+              "libName": "가온도서관",
+              "address": "서울특별시 중구 동호로 14길 18",
+              "tel": "02-2230-2921",
+              "fax": "02-2285-4607",
+              "latitude": "37.5563885",
+              "longitude": "127.010869",
+              "homepage": "https://www.junggulib.or.kr",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111180",
+              "libName": "남산타운 어린이도서관",
+              "address": "서울특별시 중구 다산로32",
+              "tel": "02-2230-2941",
+              "fax": "02-2285-4608",
+              "latitude": "37.5495114",
+              "longitude": "127.0119",
+              "homepage": "https://www.junggulib.or.kr",
+              "closed": "매월 첫째주, 셋째주, 다섯째주 월요일, 매월 둘째주, 넷째주 일요일 / 공휴일",
+              "operatingTime": "평일 : 09:00 ~ 22:00 / 주말 : 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111314",
+              "libName": "서울도서관",
+              "address": "서울특별시 중구 세종대로 110",
+              "tel": "02-2133-0300",
+              "fax": "02-2133-0390",
+              "latitude": "37.5663245",
+              "longitude": "126.977752",
+              "homepage": "http://lib.seoul.go.kr/",
+              "closed": "매주 월요일 / 공휴일",
+              "operatingTime": "화~금 09:00~21:00 / 토,일 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711539",
+              "libName": "장충동 작은도서관",
+              "address": "서울특별시 중구 동호로25길 33",
+              "tel": "02-2230-2970",
+              "fax": "02-2278-4676",
+              "latitude": "37.5591619",
+              "longitude": "127.0013427",
+              "homepage": "https://www.junggulib.or.kr",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일",
+              "operatingTime": "평일/주말 09:00~18:00"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

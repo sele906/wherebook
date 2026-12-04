@@ -1,0 +1,95 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[6-9]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11180"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 4,
+        "resultNum": 4,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111077",
+              "libName": "금천구립가산도서관",
+              "address": "서울특별시 금천구 가산로5길 43",
+              "tel": "02-865-6817",
+              "fax": "02-865-6820",
+              "latitude": "37.4734504",
+              "longitude": "126.8921274",
+              "homepage": "http://geumcheonlib.seoul.kr",
+              "closed": "매월 두번째, 네번재 월요일 / 법정공휴일",
+              "operatingTime": "종합자료실 09:00 ~ 22:00 / 09:00 ~ 17:00(주말) / 어린이자료실 09:00 ~ 18:00 / 09:00 ~ 17:00(주말) / 북스테이 07:00 ~ 22:00 / 07:00 ~ 22:00(주말)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111113",
+              "libName": "금천구립금나래도서관",
+              "address": "서울특별시 금천구 시흥대로73길 70",
+              "tel": "02-2627-2991",
+              "fax": "02-2627-2995",
+              "latitude": "37.4567667",
+              "longitude": "126.8954005",
+              "homepage": "http://geumcheonlib.seoul.kr",
+              "closed": "매월 마지막주 일요일 / 법정공휴일",
+              "operatingTime": "09:00 ~ 22:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111040",
+              "libName": "금천구립독산도서관",
+              "address": "서울특별시 금천구 독산로54길 114",
+              "tel": "02-863-9544",
+              "fax": "02-863-9548",
+              "latitude": "37.4674481",
+              "longitude": "126.9080502",
+              "homepage": "http://geumcheonlib.seoul.kr",
+              "closed": "매월 첫번째, 세번째 월요일 / 법정공휴일",
+              "operatingTime": "09:00 ~ 22:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111434",
+              "libName": "금천구립시흥도서관",
+              "address": "서울특별시 금천구 금하로 764",
+              "tel": "02-809-8242",
+              "fax": "02-809-8246",
+              "latitude": "37.4524516",
+              "longitude": "126.9070357",
+              "homepage": "http://geumcheonlib.seoul.kr",
+              "closed": "매월 첫번째, 세번째 금요일 / 법정공휴일",
+              "operatingTime": "09:00 ~ 22:00"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

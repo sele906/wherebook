@@ -1,0 +1,249 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[6-9]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11130"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 15,
+        "resultNum": 15,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111179",
+              "libName": "남가좌새롬어린이도서관",
+              "address": "서울특별시 서대문구 증가로10길 16-15",
+              "tel": "02-360-8639",
+              "fax": "02-304-0084",
+              "latitude": "37.5782918",
+              "longitude": "126.9240346",
+              "homepage": "http://lib.sdm.or.kr",
+              "closed": "매주 월요일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111280",
+              "libName": "꿈이있는작은도서관",
+              "address": "서울특별시 서대문구 통일로34길 27",
+              "tel": "02-330-8453",
+              "fax": "-",
+              "latitude": "37.5860669",
+              "longitude": "126.9493506",
+              "homepage": "http://lib.sdm.or.kr",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "월~금 09:00~18:00 (점심시간 12:00~13:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711468",
+              "libName": "논골작은도서관",
+              "address": "서울특별시 서대문구 연희로41가길 33",
+              "tel": "02-391-8789",
+              "fax": "-",
+              "latitude": "37.591147",
+              "longitude": "126.9337221",
+              "homepage": "https://blog.naver.com/nongollibrary",
+              "closed": "매주 일요일 / 법정공휴일",
+              "operatingTime": "월~금 09:00~18:00 (점심시간 12:00~13:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711077",
+              "libName": "늘푸른열린작은도서관",
+              "address": "서울특별시 서대문구 수색로 100-55",
+              "tel": "02-330-8554",
+              "fax": "-",
+              "latitude": "37.5742842",
+              "longitude": "126.9101562",
+              "homepage": "http://lib.sdm.or.kr",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "월~금 09:00~18:00 (점심시간 12:00~13:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111279",
+              "libName": "문화촌작은도서관",
+              "address": "서울특별시 서대문구 세검정로4길 32",
+              "tel": "02-330-8991",
+              "fax": "-",
+              "latitude": "37.5937421",
+              "longitude": "126.9496787",
+              "homepage": "http://lib.sdm.or.kr",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "월~금 09:00~18:00 (점심시간 12:00~13:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711074",
+              "libName": "북아현마을 북카페",
+              "address": "서울특별시 서대문구 북아현로 24",
+              "tel": "02-330-8672",
+              "fax": "-",
+              "latitude": "37.5594408",
+              "longitude": "126.9570091",
+              "homepage": "http://lib.sdm.or.kr",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "월~금 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111290",
+              "libName": "새싹작은도서관",
+              "address": "서울특별시 서대문구 통일로27길 19",
+              "tel": "02-330-8663",
+              "fax": "-",
+              "latitude": "37.5831264",
+              "longitude": "126.9483956",
+              "homepage": "http://lib.sdm.or.kr",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "월~금 09:00~18:00 (점심시간 12:00~13:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111273",
+              "libName": "아이누리작은도서관",
+              "address": "서울특별시 서대문구 증가로 13-10",
+              "tel": "02-330-8775",
+              "fax": "-",
+              "latitude": "37.5692972",
+              "longitude": "126.9308224",
+              "homepage": "http://lib.sdm.or.kr",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "월~금 09:00~18:00 (점심시간 12:00~13:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711076",
+              "libName": "파랑새작은도서관",
+              "address": "서울특별시 서대문구 모래내로 15길 37",
+              "tel": "02-330-8992",
+              "fax": "-",
+              "latitude": "37.5732691",
+              "longitude": "126.919663",
+              "homepage": "http://lib.sdm.or.kr",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "9:00~18:00 / 점심시간 12:00~13:00(도서관 미운영)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111252",
+              "libName": "홍은도담도서관",
+              "address": "서울특별시 서대문구 홍은중앙로 129",
+              "tel": "02-360-8640",
+              "fax": "02-395-8650",
+              "latitude": "37.6017786",
+              "longitude": "126.9489927",
+              "homepage": "http://lib.sdm.or.kr",
+              "closed": "매주 금요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~20:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711073",
+              "libName": "하늘샘작은도서관",
+              "address": "서울특별시 서대문구 독립문로 27",
+              "tel": "02-3140-8334",
+              "fax": "-",
+              "latitude": "37.5697695",
+              "longitude": "126.9613207",
+              "homepage": "http://lib.sdm.or.kr",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "월~금 09:00~18:00 (점심시간 12:00~13:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711075",
+              "libName": "햇살작은도서관",
+              "address": "서울특별시 서대문구 세검정로1길 45",
+              "tel": "02-330-8461",
+              "fax": "-",
+              "latitude": "37.5931931",
+              "longitude": "126.9438887",
+              "homepage": "http://lib.sdm.or.kr",
+              "closed": "매주 토요일, 일요일",
+              "operatingTime": "월~금 09:00~18:00 (점심시간 12:00~13:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111278",
+              "libName": "행복작은도서관",
+              "address": "서울특별시 서대문구 모래내로 334",
+              "tel": "02-330-8788",
+              "fax": "-",
+              "latitude": "37.579981",
+              "longitude": "126.9341374",
+              "homepage": "http://lib.sdm.or.kr",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "월~금 09:00~18:00 (점심시간 12:00~13:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111016",
+              "libName": "서울특별시교육청서대문도서관",
+              "address": "서울특별시 서대문구 모래내로 412",
+              "tel": "1833-6948",
+              "fax": "02-6948-2119",
+              "latitude": "37.5834154",
+              "longitude": "126.940849",
+              "homepage": "http://sdmlib.sen.go.kr/",
+              "closed": "매월 첫째주, 셋째주 화요일 / 일요일을 제외한 법정공휴일 / 도서관 사정으로 임시로 정하는 휴일",
+              "operatingTime": "평일·주말 07:00 ~ 22:00 (동절기 11월~2월 08:00 ~ 22:00 운영)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111281",
+              "libName": "알음알음작은도서관",
+              "address": "서울특별시 서대문구 경기대로 40",
+              "tel": "02-330-8164",
+              "fax": "-",
+              "latitude": "37.5628964",
+              "longitude": "126.962342",
+              "homepage": "http://lib.sdm.or.kr",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "월~금 09:00~18:00 (점심시간 12:00~13:00)"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

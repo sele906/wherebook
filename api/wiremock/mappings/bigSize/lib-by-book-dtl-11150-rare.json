@@ -1,0 +1,53 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[01]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11150"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 1,
+        "resultNum": 1,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111015",
+              "libName": "서울특별시교육청양천도서관",
+              "address": "서울특별시 양천구 목동서로 113",
+              "tel": "02-2062-3900",
+              "fax": "02-2062-3949",
+              "latitude": "37.5336544",
+              "longitude": "126.875957",
+              "homepage": "http://yclib.sen.go.kr/",
+              "closed": "매월 첫째주, 셋째주 목요일 / 일요일을 제외한 법정공휴일, 도서관 사정으로 임시로 정하는 휴일",
+              "operatingTime": "하절기 07:00~22:00, 동절기 08:00~22:00"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

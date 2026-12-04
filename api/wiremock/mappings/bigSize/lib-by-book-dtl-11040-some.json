@@ -1,0 +1,67 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[2-5]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11040"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 2,
+        "resultNum": 2,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111442",
+              "libName": "성동구립 청계도서관",
+              "address": "서울특별시 성동구 마장로 141",
+              "tel": "02-2204-7580",
+              "fax": "02-2296-7580",
+              "latitude": "37.567838",
+              "longitude": "127.02552",
+              "homepage": "https://www.sdlib.or.kr/CG/",
+              "closed": "매주 월요일 / 국가공휴일, 임시공휴일(장서 및 시설 점검 등 관장이 필요하다고 인정하는 날)",
+              "operatingTime": "평일/주말 09:00~20:00 (디지털정보실 09:00~18:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111344",
+              "libName": "성동구립 성수도서관",
+              "address": "서울특별시 성동구 뚝섬로1길 43",
+              "tel": "02-2204-7590",
+              "fax": "02-462-7590",
+              "latitude": "37.545305",
+              "longitude": "127.04703",
+              "homepage": "https://www.sdlib.or.kr/SS/",
+              "closed": "매주 월요일 / 국가공휴일, 임시공휴일(장서 및 시설 점검 등 관장이 필요하다고 인정하는 날)",
+              "operatingTime": "디지털정보실: 평일 및 주말 09:00~18:00 / 어린이열람실, 유아열람실: 평일 및 주말 09:00~20:00 / 문헌정보실: 평일 및 주말 09:00~20:00 / 일반열람실: 평일 08:00~22:00, 주말 09:00~20:00, 휴관일 09:00~18:00"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

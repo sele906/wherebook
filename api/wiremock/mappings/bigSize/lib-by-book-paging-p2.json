@@ -1,0 +1,1436 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": "^979999.*"
+      },
+      "pageNo": {
+        "equalTo": "2"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "2",
+        "pageSize": "500",
+        "numFound": 600,
+        "resultNum": 100,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "141640",
+              "libName": "김포시마산도서관",
+              "address": "경기도 김포시 김포한강7로22번길 174-6",
+              "tel": "031-5186-4890",
+              "fax": "031-5186-4899",
+              "latitude": "37.6342473",
+              "longitude": "126.7370613",
+              "homepage": "https://www.gimpo.go.kr/masan/index.do",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일",
+              "operatingTime": "평일 09:00~22:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141283",
+              "libName": "화성동탄중앙도서관",
+              "address": "경기도 화성시 동탄중앙로 120",
+              "tel": "031-5189-5873",
+              "fax": "031-5189-2171",
+              "latitude": "37.200341",
+              "longitude": "127.075396",
+              "homepage": "https://www.hscitylib.or.kr/dtlib/",
+              "closed": "매월 두 번째, 네 번째 월요일",
+              "operatingTime": "평일 09:00~22:00, 주말 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141154",
+              "libName": "양주시립남면도서관",
+              "address": "경기도 양주시 남면 개나리17길 24",
+              "tel": "031-8082-7436",
+              "fax": "031-8082-7409",
+              "latitude": "37.8980773",
+              "longitude": "126.9758804",
+              "homepage": "https://www.libyj.go.kr/nmlib/",
+              "closed": "매주 월요일(열람실은 국경일만 휴관) / 국경일",
+              "operatingTime": "09:00-18:00(자료실) 09:00-23:00(열람실)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141559",
+              "libName": "부천시립송내도서관",
+              "address": "경기도 부천시 경인로92번길 33",
+              "tel": "032-625-4515",
+              "fax": "032-625-4519",
+              "latitude": "37.4849885",
+              "longitude": "126.771038",
+              "homepage": "http://www.bcl.go.kr/",
+              "closed": "매주 금요일 / 법정공휴일",
+              "operatingTime": "종합자료실(평일) 09:00~22:00 / (주말) 09:00 ~ 17:00, 아동자료실/전자정보실 (평일) 09:00~18:00 / (주말) 09:00~17:00, 열람실 07:00~22:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141651",
+              "libName": "부천시립수주도서관",
+              "address": "경기도 부천시 고리울로8번길 77",
+              "tel": "032-625-4330",
+              "fax": "-",
+              "latitude": "37.5255334",
+              "longitude": "126.816524",
+              "homepage": "https://www.bcl.go.kr",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~22:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141043",
+              "libName": "부천시립심곡도서관",
+              "address": "경기도 부천시 성무로 24",
+              "tel": "032-625-4588",
+              "fax": "032-625-4599",
+              "latitude": "37.4803981",
+              "longitude": "126.783837",
+              "homepage": "http://www.bcl.go.kr/",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~22:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141603",
+              "libName": "부천시립역곡도서관",
+              "address": "경기도 부천시 지봉로51번길 54",
+              "tel": "032-625-4594",
+              "fax": "032-625-4579",
+              "latitude": "37.4886425",
+              "longitude": "126.8026956",
+              "homepage": "http://www.bcl.go.kr/",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "화~일 7:00~21:00 (안내데스크 평일(화~금) 9:00~18:00 / 주말(토,일) 9:00~17:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141584",
+              "libName": "부천시립오정도서관",
+              "address": "경기도 부천시 성오로 172",
+              "tel": "032-625-4106",
+              "fax": "032-625-4119",
+              "latitude": "37.528314",
+              "longitude": "126.7960717",
+              "homepage": "http://www.bcl.go.kr/",
+              "closed": "매주 금요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141190",
+              "libName": "사2동 꿈을키우는도서관",
+              "address": "경기도 안산시 상록구 영화5길 15",
+              "tel": "031-417-2707",
+              "fax": "-",
+              "latitude": "37.27974",
+              "longitude": "126.8511",
+              "homepage": "http://lib.ansan.go.kr/smalllib",
+              "closed": "매주 월요일 / 국경일(법정공휴일)",
+              "operatingTime": "09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141661",
+              "libName": "화성시립달빛나래어린이도서관",
+              "address": "경기도 화성시 영통로60번길 15",
+              "tel": "031-273-8878",
+              "fax": "031-273-8879",
+              "latitude": "37.2798429",
+              "longitude": "127.1130107",
+              "homepage": "https://www.hscitylib.or.kr/mlnarae",
+              "closed": "매월 첫번째, 세번째 월요일 / 법정공휴일",
+              "operatingTime": "평일 및 주말 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141545",
+              "libName": "양주시립덕계도서관",
+              "address": "경기도 양주시 평화로1475번길 39",
+              "tel": "031-8082-7456",
+              "fax": "031-8082-7409",
+              "latitude": "37.8224492",
+              "longitude": "127.0478443",
+              "homepage": "https://www.libyj.go.kr/dklib/",
+              "closed": "매주 금요일 / 국경일",
+              "operatingTime": "유아 ·다문화자료실(평일,주말 9:00~18:00), 종합자료실(평일 : 9:00~22:00 / 주말 : 9:00~18:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141605",
+              "libName": "양주시립옥정호수도서관",
+              "address": "경기도 양주시 옥정동로7길 110",
+              "tel": "031-8082-7477",
+              "fax": "",
+              "latitude": "37.8203009",
+              "longitude": "127.0864731",
+              "homepage": "https://www.libyj.go.kr/ojlake/index.do",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~22:00, 주말 09:00~18:00 (※어린이자료실은 평일, 주말 09:00~18:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141558",
+              "libName": "양주희망도서관",
+              "address": "경기도 양주시 삼숭로38번길 78-47",
+              "tel": "031-8082-7466",
+              "fax": "031-8082-7409",
+              "latitude": "37.7979256",
+              "longitude": "127.103811",
+              "homepage": "https://www.libyj.go.kr/hmlib/",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "일반자료실(평일 09:00~22:00, 주말 09:00~18:00), 어린이자료실/디지털자료실(평일, 주말 09:00~18:00), 학습실(평일, 주말 09:00~22:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141553",
+              "libName": "가산도서관",
+              "address": "경기도 포천시 가산면 선마로 223",
+              "tel": "031-538-3987",
+              "fax": "031-538-3985",
+              "latitude": "37.8484029",
+              "longitude": "127.186356",
+              "homepage": "https://lib.pocheon.go.kr/gasan",
+              "closed": "매주 월요일 / 근로자의날, 법정공휴일",
+              "operatingTime": "통합자료실 및 스터디 카페(평일 09:00~20:00 / 주말 09:00~18:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "741094",
+              "libName": "북내작은도서관",
+              "address": "경기도 여주시 북내면 여강로 337-38",
+              "tel": "031-887-3317",
+              "fax": "031-884-0768",
+              "latitude": "37.3275858",
+              "longitude": "127.6833952",
+              "homepage": "http://www.yjlib.go.kr",
+              "closed": "매주 월요일",
+              "operatingTime": "화~금: 10:00~ 19:00 / 토~일 : 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141286",
+              "libName": "가평군 청평도서관",
+              "address": "경기도 가평군 청평면 은고개로 31",
+              "tel": "031-580-4332",
+              "fax": "031-580-4339",
+              "latitude": "37.7395914",
+              "longitude": "127.4241821",
+              "homepage": "https://www.gaplib.go.kr",
+              "closed": "신정, 설연휴, 추석연휴",
+              "operatingTime": "평일 09:00~22:00, 주말 10:00~18:00(자료실 운영기준)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141001",
+              "libName": "가평군 한석봉도서관",
+              "address": "경기도 가평군 가평읍 문화로 187",
+              "tel": "031-580-4679",
+              "fax": "031-580-2479",
+              "latitude": "37.8248081",
+              "longitude": "127.5067831",
+              "homepage": "https://www.gaplib.go.kr",
+              "closed": "신정, 설연휴, 추석연휴",
+              "operatingTime": "평일 09:00~22:00, 주말 10:00~18:00(자료실 운영기준)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "741533",
+              "libName": "상동어울마당작은도서관",
+              "address": "경기도 부천시 석천로16번길 50, 2층",
+              "tel": "032-612-5615",
+              "fax": "032-612-5616",
+              "latitude": "37.4888402",
+              "longitude": "126.7627195",
+              "homepage": "https://www.bcl.go.kr",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "월-금 9:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "741005",
+              "libName": "상동역칙칙폭폭도서관",
+              "address": "경기도 부천시 길주로 104",
+              "tel": "032-625-4786",
+              "fax": "-",
+              "latitude": "37.5058136",
+              "longitude": "126.753162",
+              "homepage": "http://bcsl.go.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141556",
+              "libName": "상현도서관",
+              "address": "경기도 용인시 수지구 법조로 232",
+              "tel": "031-6193-1670",
+              "fax": "031-6193-1679",
+              "latitude": "37.2993199",
+              "longitude": "127.0735488",
+              "homepage": "http://lib.yongin.go.kr/sanghyeon/",
+              "closed": "-",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141611",
+              "libName": "화성시립동탄다원이음터도서관",
+              "address": "경기도 화성시 동탄순환대로 754-14",
+              "tel": "031-372-9611",
+              "fax": "031-372-9612",
+              "latitude": "37.199327",
+              "longitude": "127.0970177",
+              "homepage": "http://www.hscitylib.or.kr/dwlib/index.jsp",
+              "closed": "매월 두 번째, 네 번째 월요일",
+              "operatingTime": "평일 09:00 ~ 22:00, 주말 09:00 ~ 18:00 (도서관 자세한 운영시간 및 운영에 관련한 사항은 도서관 홈페이지 또는 전화를 통해 확인 바랍니다.)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141576",
+              "libName": "광주시립능평도서관",
+              "address": "경기도 광주시 창뜰아랫길 6",
+              "tel": "031-760-5912",
+              "fax": "031-760-1435",
+              "latitude": "37.3496999",
+              "longitude": "127.1671923",
+              "homepage": "https://lib.gjcity.go.kr/np",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "운영시간 열람실(08시~22시/휴관일 전체휴관), 문헌자료실(09시~22시,토&middot;일 09시~18시)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141114",
+              "libName": "광주시립중앙도서관",
+              "address": "경기도 광주시 문화로 82",
+              "tel": "031-760-5678",
+              "fax": "031-760-1435",
+              "latitude": "37.4105616",
+              "longitude": "127.2528784",
+              "homepage": "https://lib.gjcity.go.kr",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "열람실(멀티미디어실) 08~22시, 문헌자료실 평일 09~ 22시, 주말 09~18시, 어린이자료실 09~18시 / 휴관일, 공휴일, 신정, 구정(설날) 및 추석 연휴 기간에는 전체(열람실 포함) 휴관 / 중앙도서관은 월요일에도 열람실1, 열람실2, 멀티미디어실 운영 (운영시간 09~18시)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141177",
+              "libName": "산북작은도서관",
+              "address": "경기도 여주시 산북면 상품로 113, 3층",
+              "tel": "031-887-3316",
+              "fax": "031-881-0694",
+              "latitude": "37.4033349",
+              "longitude": "127.4432674",
+              "homepage": "http://www.yjlib.go.kr",
+              "closed": "매주 월요일",
+              "operatingTime": "화~금: 10:00~ 19:00 / 토~일 : 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141643",
+              "libName": "서농도서관",
+              "address": "경기도 용인시 기흥구 서천서로 83",
+              "tel": "031-6193-1530",
+              "fax": "031-324-4529",
+              "latitude": "37.2375781",
+              "longitude": "127.0688748",
+              "homepage": "https://lib.yongin.go.kr/seonong",
+              "closed": "매월 첫째주, 셋째주 월요일",
+              "operatingTime": "평일 09:00~22:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141665",
+              "libName": "성남시 고등도서관",
+              "address": "경기도 성남시 수정구 대왕판교로 985",
+              "tel": "031-729-1730",
+              "fax": "031-729-8698",
+              "latitude": "37.4316527",
+              "longitude": "127.1032074",
+              "homepage": "https://www.snlib.go.kr/gd/index.do",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~20:00, 주말 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141320",
+              "libName": "서정작은도서관",
+              "address": "경기도 평택시 서정로 202",
+              "tel": "031-611-3764",
+              "fax": "-",
+              "latitude": "37.0661624",
+              "longitude": "127.0557558",
+              "homepage": "https://www.ptlib.go.kr/sjsmall/index.do",
+              "closed": "매주 토요일, 일요일 / 국경일, 국가가 정한 공휴일, 기타 관장이 인정하는 날",
+              "operatingTime": "월~금 12시~19시"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141509",
+              "libName": "선부3동선녀마을작은도서관",
+              "address": "경기도 안산시 단원구 우목골길 7-15",
+              "tel": "031-411-3784",
+              "fax": "-",
+              "latitude": "37.3425683",
+              "longitude": "126.8130929",
+              "homepage": "http://lib.ansan.go.kr/smalllib",
+              "closed": "매주 월요일 / 국경일(법정공휴일)",
+              "operatingTime": "09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "741246",
+              "libName": "설성작은도서관",
+              "address": "경기도 이천시 설성면 설장로17번길 6-6",
+              "tel": "031-636-2490",
+              "fax": "",
+              "latitude": "37.1321024",
+              "longitude": "127.5216842",
+              "homepage": "http://small.icheonlib.go.kr",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "741042",
+              "libName": "성남시 논골도서관",
+              "address": "경기도 성남시 수정구 논골로23번길 2",
+              "tel": "031-729-4440",
+              "fax": "031-729-4359",
+              "latitude": "37.4560537",
+              "longitude": "127.1596671",
+              "homepage": "https://www.snlib.go.kr/ng",
+              "closed": "매주 월요일 / 신정, 설날 및 추석연휴, 법정공휴일, 기타 사유로 도서관장이 지정한 날",
+              "operatingTime": "평일 09:00~18:00 / 주말 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141142",
+              "libName": "성남시 구미도서관",
+              "address": "경기도 성남시 분당구 미금일로 105",
+              "tel": "031-729-4700",
+              "fax": "031-729-4779",
+              "latitude": "37.3454424",
+              "longitude": "127.1077636",
+              "homepage": "https://www.snlib.go.kr/gm",
+              "closed": "매월 첫째, 셋째 금요일 / 신정, 설날, 추석연휴 (단, 자료실은 매주 금요일 및 법정공휴일 휴실)",
+              "operatingTime": "문헌정보실(평일/주말) 09:00 ~ 22:00 / 09:00 ~ 18:00, 어린이가족열람실 및 전자정보실 09:00 ~ 18:00, 일반열람실 및 장애인실(평일/주말) 07:00 ~ 23:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141253",
+              "libName": "석수골작은도서관",
+              "address": "경기도 안산시 단원구 석수로9길 20",
+              "tel": "031-439-2707",
+              "fax": "-",
+              "latitude": "37.3465693",
+              "longitude": "126.8039588",
+              "homepage": "http://lib.ansan.go.kr/smalllib",
+              "closed": "매주 월요일 / 국경일(법정공휴일)",
+              "operatingTime": "09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141634",
+              "libName": "선단도서관",
+              "address": "경기도 포천시 삼육사로2186번길 7",
+              "tel": "031-538-3991",
+              "fax": "031-538-3997",
+              "latitude": "37.8536908",
+              "longitude": "127.1577518",
+              "homepage": "https://lib.pocheon.go.kr/seondan",
+              "closed": "매주 월요일 / 근로자의날, 법정공휴일",
+              "operatingTime": "종합자료실(평일 09:00~20:00 / 주말 09:00~18:00), 어린이자료실(평일/주말 09:00~18:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141542",
+              "libName": "수원시립한림도서관",
+              "address": "경기도 수원시 권선구 동수원로25번길 32-110",
+              "tel": "031-5191-1333",
+              "fax": "031-228-3759",
+              "latitude": "37.2375562",
+              "longitude": "127.024833",
+              "homepage": "https://www.suwonlib.go.kr/hl/",
+              "closed": "매주 금요일 / 국가지정 공휴일",
+              "operatingTime": "평일- 열람실 07:00~23:00, 자료실 09:00~22:00, 어린이자료실 09:00~18:00 / 주말- 열람실 07:00~23:00, 자료실 09:00~18:00, 어린이자료실 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141319",
+              "libName": "송탄작은도서관",
+              "address": "경기도 평택시 원칠원길 76",
+              "tel": "031-611-8917",
+              "fax": "-",
+              "latitude": "37.0332993",
+              "longitude": "127.0995513",
+              "homepage": "https://www.ptlib.go.kr/stsmall/index.do",
+              "closed": "매주 토요일, 일요일 / 국경일, 국가가 정한 공휴일, 기타 관장이 인정하는 날",
+              "operatingTime": "월~ 금 : 12시~19시"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "741458",
+              "libName": "세교쌍용예가 시민개방도서관",
+              "address": "경기도 오산시 내삼미로 110, 2층",
+              "tel": "031-8036-6548",
+              "fax": "-",
+              "latitude": "37.1645681",
+              "longitude": "127.0679533",
+              "homepage": "-",
+              "closed": "설, 추석연휴 및 법정공휴일, 특별한 사유로 필요하다고 인정하는 날",
+              "operatingTime": "평일, 주말 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141646",
+              "libName": "성복도서관",
+              "address": "경기도 용인시 수지구 성복1로164번길 6",
+              "tel": "031-6193-1700",
+              "fax": "031-324-4749",
+              "latitude": "37.3169968",
+              "longitude": "127.0630138",
+              "homepage": "https://lib.yongin.go.kr/seongbok/index.do",
+              "closed": "매월 둘째주, 넷째주 월요일",
+              "operatingTime": "평일 09:00~22:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141624",
+              "libName": "화성시립동탄목동이음터도서관",
+              "address": "경기도 화성시 동탄순환대로20길 6",
+              "tel": "031-378-6771",
+              "fax": "031-378-6774",
+              "latitude": "37.1894624",
+              "longitude": "127.1290084",
+              "homepage": "http://www.hscitylib.or.kr/mdlib/index.jsp",
+              "closed": "매월 첫 번째, 세 번째 월요일",
+              "operatingTime": "평일 09:00 ~ 22:00, 주말 09:00 ~ 18:00 (도서관 자세한 운영시간 및 운영에 관련한 사항은 도서관 홈페이지 또는 전화를 통해 확인 바랍니다.)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141172",
+              "libName": "소흘도서관",
+              "address": "경기도 포천시 소흘읍 송우로 101-29",
+              "tel": "031-538-3951",
+              "fax": "031-538-3957",
+              "latitude": "37.8296046",
+              "longitude": "127.1375338",
+              "homepage": "https://lib.pocheon.go.kr/soheul",
+              "closed": "근로자의날, 법정공휴일",
+              "operatingTime": "종합자료실(평일 09:00~22:00 / 주말 09:00~18:00), 어린이자료실(평일/주말 09:00~18:00), 학습실(3~11월 09:00~24:00 / 12~2월 09:00~23:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141093",
+              "libName": "수원시립서수원지식정보도서관",
+              "address": "경기도 수원시 권선구 탑동로57번길 35",
+              "tel": "031-5191-1323",
+              "fax": "031-228-3758",
+              "latitude": "37.2732139",
+              "longitude": "126.97201",
+              "homepage": "https://www.suwonlib.go.kr/seo/",
+              "closed": "매주 둘째주, 넷째주 월요일 / 국가지정 공휴일",
+              "operatingTime": "평일- 열람실 07:00~23:00, 자료실 09:00~22:00, 어린이자료실 09:00~18:00 / 주말- 열람실 07:00~23:00, 자료실 09:00~18:00, 어린이자료실 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141596",
+              "libName": "수원시립매여울도서관",
+              "address": "경기도 수원시 영통구 효원로 415",
+              "tel": "031-5191-1474",
+              "fax": "031-369-2056",
+              "latitude": "37.2596306",
+              "longitude": "127.042358",
+              "homepage": "https://www.suwonlib.go.kr/myu",
+              "closed": "매주 금요일 / 국가지정 공휴일",
+              "operatingTime": "[평일] 종합자료실 09:00-22:00, 어린이자료실 09:00-18:00, 정기간행물실 07:00-23:00 / [주말] 종합&middot;어린이자료실 09:00-18:00, 정기간행물실 07:00-21:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "732001",
+              "libName": "소사칙칙폭폭도서관",
+              "address": "경기도 부천시 원미구 소사로 284",
+              "tel": "032-625-9789",
+              "fax": "-",
+              "latitude": "37.5064378",
+              "longitude": "126.8030795",
+              "homepage": "https://www.bcl.go.kr",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 11:00~20:00(점심 휴게시간 14:00~15:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141550",
+              "libName": "수원시립버드내도서관",
+              "address": "경기도 수원시 권선구 세권로 94번길 29",
+              "tel": "031-5191-1350",
+              "fax": "031-228-3931",
+              "latitude": "37.2569221",
+              "longitude": "127.01497",
+              "homepage": "https://www.suwonlib.go.kr/bdn/",
+              "closed": "매주 월요일 / 국가지정 공휴일",
+              "operatingTime": "평일- 열람실 07:00~23:00, 자료실 09:00~22:00, 어린이자료실 09:00~18:00 / 주말- 열람실 07:00~23:00, 자료실 09:00~18:00, 어린이자료실 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141086",
+              "libName": "수원시립지혜샘어린이도서관",
+              "address": "경기도 수원시 권선구 동탄원천로 818",
+              "tel": "031-225-5566",
+              "fax": "031-225-5569",
+              "latitude": "37.24878",
+              "longitude": "127.0406181",
+              "homepage": "https://www.suwonlib.go.kr/jkid/",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "화~일 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141025",
+              "libName": "수원시립선경도서관",
+              "address": "경기도 수원시 팔달구 신풍로23번길 68",
+              "tel": "031-5191-1251",
+              "fax": "031-228-3746",
+              "latitude": "37.2839131",
+              "longitude": "127.010475",
+              "homepage": "https://www.suwonlib.go.kr/sk/",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일- 열람실 07:00~23:00, 자료실 09:00~22:00, 어린이자료실 09:00~18:00 / 주말- 열람실 07:00~23:00, 자료실 09:00~18:00, 어린이자료실 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141024",
+              "libName": "수원시립중앙도서관",
+              "address": "경기도 수원시 팔달구 팔달산로 318",
+              "tel": "031-5191-1268",
+              "fax": "031-228-3745",
+              "latitude": "37.2735905",
+              "longitude": "127.012107",
+              "homepage": "https://www.suwonlib.go.kr/ct/",
+              "closed": "중앙도서관이 그린리모델링 공사로 인한 ~2027.12월까지 임시휴관",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141549",
+              "libName": "수원시립창룡도서관",
+              "address": "경기도 수원시 팔달구 월드컵로 381번길 36",
+              "tel": "031-5191-1280",
+              "fax": "031-228-3760",
+              "latitude": "37.2908387",
+              "longitude": "127.027625",
+              "homepage": "https://www.suwonlib.go.kr/cy/",
+              "closed": "매주 금요일 / 법정공휴일",
+              "operatingTime": "평일- 열람실 07:00~23:00, 자료실 09:00~22:00, 어린이자료실 09:00~18:00 / 주말- 열람실 07:00~23:00, 자료실 09:00~18:00, 어린이자료실 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141595",
+              "libName": "수원시립광교푸른숲도서관",
+              "address": "경기도 수원시 영통구 광교호수로 131",
+              "tel": "031-5191-1457",
+              "fax": "031-228-3792",
+              "latitude": "37.2753925",
+              "longitude": "127.0674623",
+              "homepage": "https://www.suwonlib.go.kr/gps/",
+              "closed": "매주 금요일 / 국가지정 공휴일",
+              "operatingTime": "평일- 열람실 07:00~23:00, 자료실 09:00~22:00, 어린이자료실 09:00~18:00 / 주말- 열람실 07:00~23:00, 자료실 09:00~18:00, 어린이자료실 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "741151",
+              "libName": "시청작은도서관",
+              "address": "경기도 이천시 부악로 40",
+              "tel": "031-644-4390",
+              "fax": "",
+              "latitude": "37.2717955",
+              "longitude": "127.4347107",
+              "homepage": "http://small.icheonlib.go.kr",
+              "closed": "매주 토요일 / 법정공휴일",
+              "operatingTime": "10:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141241",
+              "libName": "화성시립둥지나래어린이도서관",
+              "address": "경기도 화성시 향남읍 행정중앙2로 88",
+              "tel": "031-353-8162",
+              "fax": "031-353-7329",
+              "latitude": "37.1291399",
+              "longitude": "126.9247636",
+              "homepage": "https://www.hscitylib.or.kr/djnarae/",
+              "closed": "매월 첫 번째, 세 번째 월요일",
+              "operatingTime": "평일 09:00 ~ 18:00, 주말 09:00 ~ 18:00 (도서관 자세한 운영시간 및 운영에 관련한 사항은 도서관 홈페이지 또는 전화를 통해 확인 바랍니다.)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "741568",
+              "libName": "화성시립마도작은도서관",
+              "address": "경기도 화성시 만세구 마도면 마도북로 387, 2층 (마도문화센터)",
+              "tel": "031-5189-2338",
+              "fax": "031-5189-1409",
+              "latitude": "37.2049822",
+              "longitude": "126.7702991",
+              "homepage": "https://www.hscitylib.or.kr/small",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 10:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141233",
+              "libName": "화성시립봉담도서관",
+              "address": "경기도 화성시 봉담읍 샘마을1길 8-4",
+              "tel": "031-227-7281",
+              "fax": "031-227-2392",
+              "latitude": "37.2192823",
+              "longitude": "126.9490624",
+              "homepage": "https://www.hscitylib.or.kr/bdlib/",
+              "closed": "매월 첫 번째, 세 번째 월요일",
+              "operatingTime": "평일 09:00 ~ 22:00, 주말 09:00 ~ 18:00 (도서관 자세한 운영시간 및 운영에 관련한 사항은 도서관 홈페이지 또는 전화를 통해 확인 바랍니다.)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141145",
+              "libName": "화성시립샘내작은도서관",
+              "address": "경기도 화성시 매송면 매송고색로375번길 11",
+              "tel": "031-293-7307",
+              "fax": "031-292-7308",
+              "latitude": "37.2446509",
+              "longitude": "126.9461843",
+              "homepage": "https://www.hscitylib.or.kr/small",
+              "closed": "매주 월요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일, 주말 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141537",
+              "libName": "수원시립대추골도서관",
+              "address": "경기도 수원시 장안구 수일로 164",
+              "tel": "031-5191-1377",
+              "fax": "031-228-3762",
+              "latitude": "37.3066694",
+              "longitude": "127.008064",
+              "homepage": "https://www.suwonlib.go.kr/dcg/",
+              "closed": "매주 금요일 / 국가지정 공휴일",
+              "operatingTime": "평일- 열람실 07:00~23:00, 자료실 09:00~22:00, 어린이자료실 09:00~18:00 / 주말- 열람실 07:00~23:00, 자료실 09:00~18:00, 어린이자료실 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141085",
+              "libName": "수원시립슬기샘어린이도서관",
+              "address": "경기도 수원시 장안구 송정로 9",
+              "tel": "031-242-6633",
+              "fax": "031-242-6646",
+              "latitude": "37.2973777",
+              "longitude": "126.9993464",
+              "homepage": "https://www.suwonlib.go.kr",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141552",
+              "libName": "수원시립호매실도서관",
+              "address": "경기도 수원시 권선구 칠보로 169",
+              "tel": "031-5191-1307",
+              "fax": "031-369-2045",
+              "latitude": "37.2663884",
+              "longitude": "126.957947",
+              "homepage": "https://www.suwonlib.go.kr/hms/",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일- 열람실 07:00~23:00, 자료실 09:00~22:00, 어린이자료실 09:00~18:00 / 주말- 열람실 07:00~23:00, 자료실 09:00~18:00, 어린이자료실 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141107",
+              "libName": "수원시립희망샘도서관",
+              "address": "경기도 수원시 매송고색로 620",
+              "tel": "031-291-6942",
+              "fax": "031-291-6944",
+              "latitude": "37.2477413",
+              "longitude": "126.9728911",
+              "homepage": "https://www.suwonlib.go.kr/swhope",
+              "closed": "매주 일요일 / 법정공휴일",
+              "operatingTime": "[희망샘] 평일 09:00~22:00, 토요일 09:00~20:00 [깊은샘] 월~토 09:00~18:00 *코로나19 및 사회적 거리두기로 인한 운영시간 변동가능"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141572",
+              "libName": "수원시립화서다산도서관",
+              "address": "경기도 수원시 팔달구 화양로68번길 7-35",
+              "tel": "031-5191-1292",
+              "fax": "031-228-3791",
+              "latitude": "37.2847561",
+              "longitude": "126.9966581",
+              "homepage": "http://www.suwonlib.go.kr/hd/",
+              "closed": "매주 월요일 / 국가지정 공휴일",
+              "operatingTime": "평일- 열람실 07:00~23:00, 자료실 09:00~22:00, 어린이자료실 09:00~18:00 / 주말- 열람실 07:00~23:00, 자료실 09:00~18:00, 어린이자료실 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "741006",
+              "libName": "숲속작은도서관",
+              "address": "경기도 부천시 소향로 162",
+              "tel": "032-625-4555",
+              "fax": "-",
+              "latitude": "37.4997953",
+              "longitude": "126.765349",
+              "homepage": "https://www.bcl.go.kr",
+              "closed": "매주 월요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "741298",
+              "libName": "신중동역칙칙폭폭도서관",
+              "address": "경기도 부천시 길주로 314",
+              "tel": "032-625-4787",
+              "fax": "-",
+              "latitude": "37.503052",
+              "longitude": "126.77596",
+              "homepage": "https://www.bcl.go.kr",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "741541",
+              "libName": "신길작은도서관",
+              "address": "경기도 안산시 단원구 삼일로 42-7, 4층",
+              "tel": "031-481-3833",
+              "fax": "-",
+              "latitude": "37.3348019",
+              "longitude": "126.7831445",
+              "homepage": "https://lib.ansan.go.kr/smalllib",
+              "closed": "매주 금요일 / 법정공휴일",
+              "operatingTime": "평일 및 주말 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141245",
+              "libName": "시흥시 군자도서관",
+              "address": "경기도 시흥시 군자로 499",
+              "tel": "031-310-5196",
+              "fax": "031-380-5378",
+              "latitude": "37.3456428",
+              "longitude": "126.7852369",
+              "homepage": "https://lib.siheung.go.kr",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일 (일요일이 기타 법정공휴일과 겹치는 경우는 일요일도 휴관)",
+              "operatingTime": "[자료실](평일)09:00~22:00, (주말)09:00~18:00, [열람실]08:00~22:00, [어린이자료실]09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141260",
+              "libName": "시흥시 능곡도서관",
+              "address": "경기도 시흥시 능곡중앙로 85",
+              "tel": "031-310-2555",
+              "fax": "031-380-5379",
+              "latitude": "37.371378",
+              "longitude": "126.8131315",
+              "homepage": "https://lib.siheung.go.kr",
+              "closed": "매주 금요일 / 일요일을 제외한 법정공휴일 (일요일이 기타 법정공휴일과 겹치는 경우는 일요일도 휴관)",
+              "operatingTime": "[자료실](평일)09:00~22:00, (주말)09:00~18:00, [열람실,북카페]08:00~22:00, [어린이자료실]09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "741103",
+              "libName": "숲속옹달샘작은도서관",
+              "address": "경기도 의왕시 이미로 17, 209동 1층",
+              "tel": "070-7812-0004",
+              "fax": "031-345-3649",
+              "latitude": "37.4012495",
+              "longitude": "126.9877489",
+              "homepage": "https://uwlib.or.kr/small/index.do",
+              "closed": "매주 월요일, 일요일 / 법정공휴일",
+              "operatingTime": "09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141079",
+              "libName": "수지도서관",
+              "address": "경기도 용인시 수지구 문정로7번길 23",
+              "tel": "031-6193-1620",
+              "fax": "-",
+              "latitude": "37.3201871",
+              "longitude": "127.0945017",
+              "homepage": "http://lib.yongin.go.kr/suji/",
+              "closed": "-",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "741937",
+              "libName": "화성시립서신작은도서관",
+              "address": "경기도 화성시 만세구 서신면 궁평항로 1702, 2층",
+              "tel": "031-5189-6489",
+              "fax": "031-5189-1409",
+              "latitude": "37.1662107",
+              "longitude": "126.7088664",
+              "homepage": "https://www.hscitylib.or.kr/small/index.do",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 10:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "741004",
+              "libName": "아름드리작은도서관",
+              "address": "경기도 부천시 삼작로 52",
+              "tel": "032-323-3160",
+              "fax": "-",
+              "latitude": "37.51968",
+              "longitude": "126.76656",
+              "homepage": "https://www.bcl.go.kr",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141191",
+              "libName": "신길샛별도서관",
+              "address": "경기도 안산시 단원구 새뿔길 67",
+              "tel": "031-492-2707",
+              "fax": "-",
+              "latitude": "37.3377496",
+              "longitude": "126.7775478",
+              "homepage": "http://lib.ansan.go.kr/smalllib",
+              "closed": "매주 월요일 / 국경일(법정공휴일)",
+              "operatingTime": "09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141632",
+              "libName": "시흥시 배곧도서관",
+              "address": "경기도 시흥시 배곧4로 102",
+              "tel": "031-310-5280",
+              "fax": "031-380-5377",
+              "latitude": "37.3762129",
+              "longitude": "126.7290632",
+              "homepage": "https://lib.siheung.go.kr",
+              "closed": "매주 금요일 / 일요일을 제외한 법정공휴일 (일요일이 기타 법정공휴일과 겹치는 경우는 일요일도 휴관)",
+              "operatingTime": "[자료실](평일)09:00~22:00, (주말)09:00~18:00, [자갈자갈](평일)09:00~20:00, (주말)09:00~18:00, [스터디룸]08:00~22:00, [어린이자료실]09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "741360",
+              "libName": "신둔작은도서관",
+              "address": "경기도 이천시 신둔면 경충대로 3128",
+              "tel": "031-631-8130",
+              "fax": "",
+              "latitude": "37.3061619",
+              "longitude": "127.4040543",
+              "homepage": "http://small.icheonlib.go.kr",
+              "closed": "매주 월요일, 일요일 / 법정공휴일",
+              "operatingTime": "09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141403",
+              "libName": "화성시립송산도서관",
+              "address": "경기도 화성시 송산면 삼일공원로 87",
+              "tel": "031-355-5798",
+              "fax": "031-355-7295",
+              "latitude": "37.2165915",
+              "longitude": "126.7393467",
+              "homepage": "https://www.hscitylib.or.kr/sslib/",
+              "closed": "매월 첫 번째, 세 번째 월요일",
+              "operatingTime": "평일 09:00 ~ 22:00, 주말 09:00 ~ 18:00 (도서관 자세한 운영시간 및 운영에 관련한 사항은 도서관 홈페이지 또는 전화를 통해 확인 바랍니다.)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "741473",
+              "libName": "화성시립양감작은도서관",
+              "address": "경기도 화성시 만세구 양감면 초록로 7, 1층 (양감면 행정복지센터)",
+              "tel": "031-5189-3004",
+              "fax": "031-5189-1409",
+              "latitude": "37.0818625",
+              "longitude": "126.9460528",
+              "homepage": "https://www.hscitylib.or.kr/small",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 10:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141519",
+              "libName": "화성시립정남도서관",
+              "address": "경기도 화성시 정남면 만년로 527",
+              "tel": "031-8059-4947",
+              "fax": "031-8059-6569",
+              "latitude": "37.1682957",
+              "longitude": "126.9830089",
+              "homepage": "https://www.hscitylib.or.kr/jnlib/",
+              "closed": "매월 첫 번째, 세 번째 월요일",
+              "operatingTime": "평일 09:00 ~ 22:00, 주말 09:00 ~ 18:00 (도서관 자세한 운영시간 및 운영에 관련한 사항은 도서관 홈페이지 또는 전화를 통해 확인 바랍니다.)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "741168",
+              "libName": "신서작은도서관",
+              "address": "경기도 연천군 신서면 연신로 1130",
+              "tel": "031-834-4406",
+              "fax": "-",
+              "latitude": "38.1828197",
+              "longitude": "127.1070521",
+              "homepage": "http://library.yeoncheon.go.kr/",
+              "closed": "매주 월요일, 일요일 / 공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "741459",
+              "libName": "신흥어울마당작은도서관",
+              "address": "경기도 부천시 삼작로 109, 4~5층",
+              "tel": "032-625-4691",
+              "fax": "032-625-4539",
+              "latitude": "37.5198721",
+              "longitude": "126.7932853",
+              "homepage": "https://www.bcl.go.kr",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141133",
+              "libName": "안산시 단원어린이도서관",
+              "address": "경기도 안산시 단원구 화정로 30",
+              "tel": "031-481-2678",
+              "fax": "031-481-3644",
+              "latitude": "37.3311927",
+              "longitude": "126.8161013",
+              "homepage": "http://lib.ansan.go.kr/danwon",
+              "closed": "매주 월요일 / 국경일(법정공휴일)",
+              "operatingTime": "09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141563",
+              "libName": "안산시 대부도서관",
+              "address": "경기도 안산시 단원구 대남로 30",
+              "tel": "031-481-3955",
+              "fax": "032-889-5372",
+              "latitude": "37.2405386",
+              "longitude": "126.5829946",
+              "homepage": "http://lib.ansan.go.kr/daebu",
+              "closed": "매주 월요일 / 국경일, 정부에서 지정하는 공휴일, 관장이 지정하는 임시휴관일",
+              "operatingTime": "09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141662",
+              "libName": "안산시 상록수도서관",
+              "address": "경기도 안산시 상록구 샘골로 167",
+              "tel": "031-481-3035",
+              "fax": "031-481-3632",
+              "latitude": "37.2988296",
+              "longitude": "126.8629271",
+              "homepage": "https://lib.ansan.go.kr/sanglocksoo",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00 ~ 22:00 / 주말 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141291",
+              "libName": "안성부영작은도서관",
+              "address": "경기도 안성시 공도읍 만수로 31, 부영아파트 관리사무소 2층",
+              "tel": "031-618-0089",
+              "fax": "-",
+              "latitude": "37.0081396",
+              "longitude": "127.183659",
+              "homepage": "http://www.apl.go.kr/",
+              "closed": "매주 월요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141292",
+              "libName": "안성송정작은도서관",
+              "address": "경기도 안성시 공도읍 양기길 46, 송정아파트 관리사무소 2층",
+              "tel": "031-618-0064",
+              "fax": "-",
+              "latitude": "37.00451",
+              "longitude": "127.20054",
+              "homepage": "http://www.apl.go.kr/",
+              "closed": "매주 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141048",
+              "libName": "화성시립태안도서관",
+              "address": "경기도 화성시 화산중앙로 19",
+              "tel": "031-223-4764",
+              "fax": "031-236-7822",
+              "latitude": "37.2054211",
+              "longitude": "127.0142827",
+              "homepage": "https://www.hscitylib.or.kr/talib/",
+              "closed": "매월 두 번째, 네 번째 월요일",
+              "operatingTime": "평일 09:00 ~ 22:00, 주말 09:00 ~ 18:00 (도서관 자세한 운영시간 및 운영에 관련한 사항은 도서관 홈페이지 또는 전화를 통해 확인 바랍니다.)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141538",
+              "libName": "안양시립벌말도서관",
+              "address": "경기도 안양시 동안구 흥안대로434번길 19-27",
+              "tel": "031-8045-6301",
+              "fax": "031-8045-6536",
+              "latitude": "37.3938077",
+              "longitude": "126.9764148",
+              "homepage": "https://lib.anyang.go.kr/beolmal/index.do",
+              "closed": "매주 금요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141263",
+              "libName": "안양시립비산도서관",
+              "address": "경기도 안양시 동안구 관악대로 123",
+              "tel": "031-8045-6243",
+              "fax": "031-8045-6239",
+              "latitude": "37.3990721",
+              "longitude": "126.9376412",
+              "homepage": "https://lib.anyang.go.kr/bisan/index.do",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141132",
+              "libName": "안양시립어린이도서관",
+              "address": "경기도 안양시 동안구 동안로 66",
+              "tel": "031-8045-6281",
+              "fax": "031-8045-6279",
+              "latitude": "37.3849431",
+              "longitude": "126.9545823",
+              "homepage": "https://lib.anyang.go.kr/child/index.do",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141051",
+              "libName": "안산시 감골도서관",
+              "address": "경기도 안산시 상록구 감골공원안길 16-1",
+              "tel": "031-481-3710",
+              "fax": "031-481-3632",
+              "latitude": "37.2926167",
+              "longitude": "126.8544536",
+              "homepage": "http://lib.ansan.go.kr/gamgol",
+              "closed": "매주 금요일 / 국경일, 정부에서 지정하는 공휴일, 관장이 지정하는 임시휴관일",
+              "operatingTime": "평일07:00~22:00, 주말09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141032",
+              "libName": "안산시 관산도서관",
+              "address": "경기도 안산시 단원구 관산길 29",
+              "tel": "031-481-2751",
+              "fax": "031-481-3633",
+              "latitude": "37.3321319",
+              "longitude": "126.7995588",
+              "homepage": "http://lib.ansan.go.kr/gwansan",
+              "closed": "매주 금요일 / 국경일, 정부에서 지정하는 공휴일, 관장이 지정하는 임시휴관일",
+              "operatingTime": "평일07:00~22:00, 주말09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141567",
+              "libName": "안산시 미디어도서관",
+              "address": "경기도 안산시 단원구 광덕1로 198",
+              "tel": "031-481-3961",
+              "fax": "031-481-8550",
+              "latitude": "37.307187",
+              "longitude": "126.8312518",
+              "homepage": "http://lib.ansan.go.kr/medialib",
+              "closed": "매주 금요일 / 국경일(법정공휴일)",
+              "operatingTime": "09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141554",
+              "libName": "안산시 선부도서관",
+              "address": "경기도 안산시 단원구 선부로 100",
+              "tel": "031-481-3888",
+              "fax": "031-487-7525",
+              "latitude": "37.3411073",
+              "longitude": "126.8061847",
+              "homepage": "http://lib.ansan.go.kr/seonbu",
+              "closed": "매주 월요일 / 국경일, 정부에서 지정하는 공휴일, 관장이 지정하는 임시휴관일",
+              "operatingTime": "09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141508",
+              "libName": "안산시 원고잔도서관",
+              "address": "경기도 안산시 단원구 원고잔공원로 33",
+              "tel": "031-481-3877",
+              "fax": "031-402-3583",
+              "latitude": "37.3245985",
+              "longitude": "126.8247479",
+              "homepage": "http://lib.ansan.go.kr/wongojan",
+              "closed": "매주 금요일 / 국경일, 정부에서 지정하는 공휴일, 관장이 지정하는 임시휴관일",
+              "operatingTime": "09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "14116801",
+              "libName": "안성대림동산작은도서관",
+              "address": "경기도 안성시 공도읍 대림동산길 36",
+              "tel": "070-4942-0049",
+              "fax": "-",
+              "latitude": "37.0139555",
+              "longitude": "127.2031019",
+              "homepage": "https://www.anseong.go.kr/library/",
+              "closed": "",
+              "operatingTime": ""
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141296",
+              "libName": "안성삼죽작은도서관",
+              "address": "경기도 안성시 삼죽면 삼죽로 112",
+              "tel": "031-671-7940",
+              "fax": "-",
+              "latitude": "37.0725486",
+              "longitude": "127.374635",
+              "homepage": "http://www.apl.go.kr/",
+              "closed": "매주 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141026",
+              "libName": "안성시 아양도서관",
+              "address": "경기도 안성시 아양로 88",
+              "tel": "031-678-0730",
+              "fax": "031-678-0739",
+              "latitude": "37.0162227",
+              "longitude": "127.2681605",
+              "homepage": "https://anseong.go.kr/library/main.do",
+              "closed": "매주 금요일 / 법정공휴일",
+              "operatingTime": "평일 : 종합자료실 09:00~22:00 어린이자료실 09:00~18:00 / 주말 : 종합자료실 09:00~22:00 어린이자료실 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141294",
+              "libName": "안성시 일죽도서관",
+              "address": "경기도 안성시 일죽면 금일로 433, 4층",
+              "tel": "031-678-3230",
+              "fax": "031-678-6856",
+              "latitude": "37.0942077",
+              "longitude": "127.475151",
+              "homepage": "http://www.apl.go.kr/",
+              "closed": "매주 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141168",
+              "libName": "안성시 중앙도서관",
+              "address": "경기도 안성시 안성맞춤대로 1150",
+              "tel": "031-676-7941",
+              "fax": "031-678-5309",
+              "latitude": "37.0152864",
+              "longitude": "127.2686",
+              "homepage": "http://www.apl.go.kr/",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일(단, 일요일과 공휴일이 겹칠시에는 휴관)",
+              "operatingTime": "08:00~24:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141547",
+              "libName": "안성시 진사도서관",
+              "address": "경기도 안성시 공도읍 진사2길 70",
+              "tel": "031-678-4090",
+              "fax": "031-678-5847",
+              "latitude": "36.9941373",
+              "longitude": "127.144458",
+              "homepage": "http://www.apl.go.kr/",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일(단, 일요일과 공휴일이 겹칠시에는 휴관)",
+              "operatingTime": "종합자료실, 열람실 9:00 ~ 22:00, 어린이자료실 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141295",
+              "libName": "안성죽산작은도서관",
+              "address": "경기도 안성시 죽산면 중부길 41",
+              "tel": "031-677-7941",
+              "fax": "-",
+              "latitude": "37.0770255",
+              "longitude": "127.423944",
+              "homepage": "http://www.apl.go.kr/",
+              "closed": "매주 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141213",
+              "libName": "안성태산작은도서관",
+              "address": "경기도 안성시 공도읍 벚꽃길 36, 태산아파트 관리사무소 3층",
+              "tel": "031-618-0084",
+              "fax": "-",
+              "latitude": "37.0009401",
+              "longitude": "127.153541",
+              "homepage": "http://www.apl.go.kr/",
+              "closed": "매주 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141027",
+              "libName": "안양시립만안도서관",
+              "address": "경기도 안양시 만안구 냉천로 51",
+              "tel": "031-8045-6167",
+              "fax": "031-8045-6159",
+              "latitude": "37.3861604",
+              "longitude": "126.9261235",
+              "homepage": "https://lib.anyang.go.kr/manan/index.do",
+              "closed": "매주 금요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141571",
+              "libName": "안양시립관양도서관",
+              "address": "경기도 안양시 동안구 동편로 124",
+              "tel": "031-8045-6321",
+              "fax": "031-8045-6536",
+              "latitude": "37.4110138",
+              "longitude": "126.9703115",
+              "homepage": "https://lib.anyang.go.kr/gwanyang/index.do",
+              "closed": "매주 금요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141211",
+              "libName": "약대신나는가족도서관",
+              "address": "경기도 부천시 수도로 44",
+              "tel": "032-682-5800",
+              "fax": "-",
+              "latitude": "37.51333",
+              "longitude": "126.77127",
+              "homepage": "https://www.bcl.go.kr",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "월~금 09:00~18:00, 점심시간 13:00~14:00 미운영"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

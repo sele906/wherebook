@@ -1,0 +1,137 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[6-9]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11090"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 7,
+        "resultNum": 7,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111038",
+              "libName": "강북청소년문화정보도서관",
+              "address": "서울특별시 강북구 삼양로54길 68",
+              "tel": "02-944-3140",
+              "fax": "02-944-3149",
+              "latitude": "37.6230299",
+              "longitude": "127.0215671",
+              "homepage": "https://www.gblib.or.kr/youth/",
+              "closed": "매월 둘째주, 넷째주 월요일 / 정부지정 공휴일, 특별한 사유로 관장이 필요하다고 인정한 경우",
+              "operatingTime": "자료실: 평일 09:00-18:00, 주말 09:00-17:00 / 열람실: 07:00-22:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111465",
+              "libName": "삼각산어린이도서관",
+              "address": "서울특별시 강북구 삼양로19길 34",
+              "tel": "02-944-3190",
+              "fax": "02-987-0999",
+              "latitude": "37.6151806",
+              "longitude": "127.0206974",
+              "homepage": "https://www.gblib.or.kr/kids/",
+              "closed": "매월 둘째주, 넷째주 월요일 / 정부지정 공휴일, 특별한 사유로 관장이 필요하다고 인정한 경우",
+              "operatingTime": "평일 09:00 ~ 18:00 / 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111174",
+              "libName": "송중문화정보도서관",
+              "address": "서울특별시 강북구 도봉로20나길 6",
+              "tel": "02-944-3160",
+              "fax": "02-944-3169",
+              "latitude": "37.6182711",
+              "longitude": "127.0299121",
+              "homepage": "https://www.gblib.or.kr/songjung/",
+              "closed": "매월 첫째주, 셋째주 월요일 / 정부지정 공휴일, 특별한 사유로 관장이 필요하다고 인정한 경우",
+              "operatingTime": "자료실: 평일 09:00-18:00, 주말 09:00-17:00 / 열람실: 07:00-22:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111182",
+              "libName": "수유문화정보도서관",
+              "address": "서울특별시 강북구 삼양로 299",
+              "tel": "02-944-3170",
+              "fax": "02-944-3179",
+              "latitude": "37.6300001",
+              "longitude": "127.017532",
+              "homepage": "https://www.gblib.or.kr/suyu/",
+              "closed": "매월 첫째주, 셋째주 월요일 / 정부지정 공휴일, 특별한 사유로 관장이 필요하다고 인정한 경우",
+              "operatingTime": "자료실: 평일 09:00-18:00, 주말 09:00-17:00 / 열람실: 07:00-22:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111037",
+              "libName": "강북문화정보도서관",
+              "address": "서울특별시 강북구 오현로 145",
+              "tel": "02-944-3100",
+              "fax": "02-944-3139",
+              "latitude": "37.6248352",
+              "longitude": "127.0360823",
+              "homepage": "https://www.gblib.or.kr/gangbuk/",
+              "closed": "매월 둘째주, 넷째주 월요일 / 정부지정 공휴일, 특별한 사유로 관장이 필요하다고 인정한 경우",
+              "operatingTime": "자료실: 평일 09:00-22:00, 주말 09:00-17:00 / 열람실: 07:00-22:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111383",
+              "libName": "미아문화정보도서관",
+              "address": "서울특별시 강북구 솔매로49길 14",
+              "tel": "02-944-3180",
+              "fax": "02-944-3189",
+              "latitude": "37.6269767",
+              "longitude": "127.026935",
+              "homepage": "https://www.gblib.or.kr/mia/",
+              "closed": "매월 둘째주, 넷째주 월요일 / 정부지정 공휴일, 특별한 사유로 관장이 필요하다고 인정한 경우",
+              "operatingTime": "자료실: 평일 09:00-18:00, 주말 09:00-17:00 / 열람실: 07:00-22:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111052",
+              "libName": "솔샘문화정보도서관",
+              "address": "서울특별시 강북구 솔샘로 177",
+              "tel": "02-944-3150",
+              "fax": "02-944-3159",
+              "latitude": "37.6204314",
+              "longitude": "127.0123883",
+              "homepage": "https://www.gblib.or.kr/solsem/",
+              "closed": "매월 첫째주, 셋째주 월요일 / 정부지정 공휴일, 특별한 사유로 관장이 필요하다고 인정한 경우",
+              "operatingTime": "자료실: 평일 09:00-18:00, 주말 09:00-17:00 / 열람실: 07:00-22:00"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

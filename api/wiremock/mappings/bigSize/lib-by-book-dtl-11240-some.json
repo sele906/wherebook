@@ -1,0 +1,67 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[2-5]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11240"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 2,
+        "resultNum": 2,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111175",
+              "libName": "소나무언덕4호작은도서관",
+              "address": "서울특별시 송파구 송이로 34",
+              "tel": "02-419-5100",
+              "fax": "02-419-8822",
+              "latitude": "37.502185",
+              "longitude": "127.116847",
+              "homepage": "http://www.splib.or.kr/sp4lib/",
+              "closed": "매주 월요일 / 법정공휴일, 기타 도서관 사정에 의해 관장이 정한 날",
+              "operatingTime": "09:00~20:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111117",
+              "libName": "송파어린이도서관",
+              "address": "서울특별시 송파구 올림픽로 105",
+              "tel": "02-418-0303",
+              "fax": "02-418-0358",
+              "latitude": "37.5120643",
+              "longitude": "127.0824157",
+              "homepage": "https://www.splib.or.kr/spclib/index.do",
+              "closed": "매주 월요일 / 법정공휴일, 기타 도서관 사정에 의해 관장이 정한 날",
+              "operatingTime": "오전 9시 ~ 오후 6시"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

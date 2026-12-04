@@ -1,0 +1,151 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[2-5]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11230"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 8,
+        "resultNum": 8,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111006",
+              "libName": "서울특별시교육청개포도서관",
+              "address": "서울특별시 강남구 선릉로4길 30",
+              "tel": "02-3460-8200",
+              "fax": "02-3462-1970",
+              "latitude": "37.4829604",
+              "longitude": "127.063769",
+              "homepage": "http://gplib.sen.go.kr/",
+              "closed": "매월 둘째주, 넷째주 목요일 / 일요일을 제외한 법정공휴일, 기타 도서관 필요에 의해 정하는 날",
+              "operatingTime": "하(동)절기: 07(08)～22시, 자료실 평일(문헌정보실:9시～20시, 어린이실/디지털실:9시～18시) / 주말(9시～17시)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711268",
+              "libName": "세곡도서관",
+              "address": "서울특별시 강남구 밤고개로 286",
+              "tel": "02-445-0297",
+              "fax": "-",
+              "latitude": "37.469047",
+              "longitude": "127.106916",
+              "homepage": "https://library.gangnam.go.kr/sklib",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111227",
+              "libName": "압구정동 문고",
+              "address": "서울특별시 강남구 압구정로33길 48",
+              "tel": "02-3423-7634",
+              "fax": "-",
+              "latitude": "37.530642",
+              "longitude": "127.030713",
+              "homepage": "http://agjlib.gangnam.go.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711269",
+              "libName": "역삼2동 작은도서관",
+              "address": "서울특별시 강남구 언주로 314, 2층",
+              "tel": "02-567-0930",
+              "fax": "-",
+              "latitude": "37.4958791",
+              "longitude": "127.046416",
+              "homepage": "https://library.gangnam.go.kr/ys2lib",
+              "closed": "매주 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "11134712",
+              "libName": "일원2동 문고",
+              "address": "서울특별시 강남구 개포로 607",
+              "tel": "02-3423-8456",
+              "fax": "-",
+              "latitude": "37.4922791",
+              "longitude": "127.074474",
+              "homepage": "https://library.gangnam.go.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111056",
+              "libName": "강남구립즐거운도서관",
+              "address": "서울특별시 강남구 도곡로77길 23, 4층",
+              "tel": "02-565-7533",
+              "fax": "02-563-7383",
+              "latitude": "37.4997257",
+              "longitude": "127.057818",
+              "homepage": "https://library.gangnam.go.kr/jgwlib",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일",
+              "operatingTime": "일반자료실 및 어린이자료실 (평일)09:00-22:00 / (주말)09:00-18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111003",
+              "libName": "서울특별시교육청강남도서관",
+              "address": "서울특별시 강남구 선릉로116길 45",
+              "tel": "02-3448-4741",
+              "fax": "02-3443-4713",
+              "latitude": "37.5137356",
+              "longitude": "127.046991",
+              "homepage": "http://gnlib.sen.go.kr/",
+              "closed": "매월 첫째주, 셋째주 수요일 / 법정공휴일, 기타 사정으로 도서관장이 정하는 날",
+              "operatingTime": "자료실 평일09:00-18:00 (종합자료실 20:00) 주말09:00-17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111474",
+              "libName": "강남구립못골한옥어린이도서관",
+              "address": "서울특별시 강남구 자곡로 7길 3",
+              "tel": "02-2226-5930",
+              "fax": "02-2226-5931",
+              "latitude": "37.473163",
+              "longitude": "127.099305",
+              "homepage": "https://library.gangnam.go.kr/hchildlib",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일",
+              "operatingTime": "-"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

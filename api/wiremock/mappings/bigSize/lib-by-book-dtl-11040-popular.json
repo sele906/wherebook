@@ -1,0 +1,137 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[6-9]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11040"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 7,
+        "resultNum": 7,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111068",
+              "libName": "성동구립 금호도서관",
+              "address": "서울특별시 성동구 난계로 20",
+              "tel": "02-2204-6450",
+              "fax": "02-2282-5448",
+              "latitude": "37.554169",
+              "longitude": "127.02488",
+              "homepage": "https://www.sdlib.or.kr/KH/",
+              "closed": "매주 월요일 / 정부가 지정한 공휴일, 장서 및 시설 점검 등 관장이 필요하다고 인정하는 날",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111119",
+              "libName": "성동구립 무지개도서관",
+              "address": "서울특별시 성동구 고산자로 270",
+              "tel": "02-2286-6025",
+              "fax": "02-2286-6027",
+              "latitude": "37.563394",
+              "longitude": "127.03674",
+              "homepage": "https://www.sdlib.or.kr/RB",
+              "closed": "매주 월요일 / 법정공휴일, 임시공휴일",
+              "operatingTime": "09:00~21:00(단, 월요일은 09:00~18:00 도서 열람만 가능하며 도서 대출 및 디지털존 이용 불가)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111076",
+              "libName": "성동구립 용답도서관",
+              "address": "서울특별시 성동구 용답중앙3길 10",
+              "tel": "02-2204-6470",
+              "fax": "02-2216-3663",
+              "latitude": "37.566922",
+              "longitude": "127.05129",
+              "homepage": "https://www.sdlib.or.kr/YD/",
+              "closed": "매주 월요일 / 정부가 지정한 공휴일, 장서 및 시설 점검 등 관장이 필요하다고 인정하는 날",
+              "operatingTime": "화~금 07:00~22:00 - (어린이.유아열람실,문헌정보실 09:00~20:00 , 디지털정보실,어르신.장애인열람실 09:00~18:00) / 토~일 09:00~20:00 - (어린이.유아열람실,문헌정보실 09:00~20:00 , 디지털정보실,어르신.장애인열람실 09:00~18:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111442",
+              "libName": "성동구립 청계도서관",
+              "address": "서울특별시 성동구 마장로 141",
+              "tel": "02-2204-7580",
+              "fax": "02-2296-7580",
+              "latitude": "37.567838",
+              "longitude": "127.02552",
+              "homepage": "https://www.sdlib.or.kr/CG/",
+              "closed": "매주 월요일 / 국가공휴일, 임시공휴일(장서 및 시설 점검 등 관장이 필요하다고 인정하는 날)",
+              "operatingTime": "평일/주말 09:00~20:00 (디지털정보실 09:00~18:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111035",
+              "libName": "성동구립도서관",
+              "address": "서울특별시 성동구 고산자로10길 9",
+              "tel": "02-2204-6420",
+              "fax": "02-2299-6449",
+              "latitude": "37.559208",
+              "longitude": "127.03496",
+              "homepage": "https://www.sdlib.or.kr/SD/",
+              "closed": "매주 월요일 / 공휴일",
+              "operatingTime": "화~일 9:00~22:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111499",
+              "libName": "성동구립 매봉산 숲속도서관",
+              "address": "서울특별시 성동구 매봉길 49-29",
+              "tel": "02-2204-6485",
+              "fax": "",
+              "latitude": "37.5459681",
+              "longitude": "127.0125058",
+              "homepage": "https://www.sdlib.or.kr/fore",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 10:00~20:00, 주말 10:00~20:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111344",
+              "libName": "성동구립 성수도서관",
+              "address": "서울특별시 성동구 뚝섬로1길 43",
+              "tel": "02-2204-7590",
+              "fax": "02-462-7590",
+              "latitude": "37.545305",
+              "longitude": "127.04703",
+              "homepage": "https://www.sdlib.or.kr/SS/",
+              "closed": "매주 월요일 / 국가공휴일, 임시공휴일(장서 및 시설 점검 등 관장이 필요하다고 인정하는 날)",
+              "operatingTime": "디지털정보실: 평일 및 주말 09:00~18:00 / 어린이열람실, 유아열람실: 평일 및 주말 09:00~20:00 / 문헌정보실: 평일 및 주말 09:00~20:00 / 일반열람실: 평일 08:00~22:00, 주말 09:00~20:00, 휴관일 09:00~18:00"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

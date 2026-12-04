@@ -1,0 +1,207 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[6-9]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11240"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 12,
+        "resultNum": 12,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111456",
+              "libName": "가락몰도서관",
+              "address": "서울특별시 송파구 양재대로 932",
+              "tel": "02-3435-0950",
+              "fax": "02-3435-0959",
+              "latitude": "37.492994",
+              "longitude": "127.112326",
+              "homepage": "http://www.splib.or.kr/spalib/",
+              "closed": "매주 월요일 / 법정공휴일, 기타 도서관 사정에 의해 관장이 정한 날",
+              "operatingTime": "09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111049",
+              "libName": "거마도서관",
+              "address": "서울특별시 송파구 거마로2길 19",
+              "tel": "02-449-2332",
+              "fax": "02-449-5932",
+              "latitude": "37.4935096",
+              "longitude": "127.1468394",
+              "homepage": "https://www.splib.or.kr/spglib/",
+              "closed": "매주 월요일 / 법정공휴일(일요일 제외), 기타 도서관 사정에 의해 관장이 정한 날",
+              "operatingTime": "평일 9:00 ~ 22:00 / 주말 9:00 ~ 20:00 / 어린이자료실: 9:00 ~ 18:00 (평일, 주말)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111448",
+              "libName": "돌마리도서관",
+              "address": "서울특별시 송파구 백제고분로37길 16",
+              "tel": "02-414-7007",
+              "fax": "02-414-6006",
+              "latitude": "37.5035159",
+              "longitude": "127.1036498",
+              "homepage": "https://www.splib.or.kr/spdlib/index.do",
+              "closed": "매주 월요일 / 법정공휴일, 기타 도서관 사정에 의해 관장이 정한 날",
+              "operatingTime": "평일-09:00~22:00 / 주말-09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111030",
+              "libName": "서울특별시교육청송파도서관",
+              "address": "서울특별시 송파구 동남로 263",
+              "tel": "02-3434-3333",
+              "fax": "02-404-7957",
+              "latitude": "37.4999933",
+              "longitude": "127.134839",
+              "homepage": "https://splib.sen.go.kr/",
+              "closed": "매월 두번째, 네번째 화요일 / 법정공휴일, 기타 도서관 필요에 의해 정하는 날",
+              "operatingTime": "인문사회과학실 · 어학문학실(연속간행물실) [평일] 09:00~20:00 [주말] 09:00~17:00 / 어린이실 · 디지털자료실 [평일] 09:00~18:00 [주말] 09:00~17:00 / 일반열람실  07:00~22:00(단, 11월~2월 08:00~22:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111114",
+              "libName": "소나무언덕2호작은도서관",
+              "address": "서울특별시 송파구 석촌호수로 155",
+              "tel": "02-424-0083",
+              "fax": "02-424-0788",
+              "latitude": "37.5072203",
+              "longitude": "127.0942233",
+              "homepage": "http://www.splib.or.kr/sp2lib/",
+              "closed": "매주 월요일 / 법정공휴일, 기타 도서관 사정에 의해 관장이 정한 날",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111173",
+              "libName": "소나무언덕3호작은도서관",
+              "address": "서울특별시 송파구 성내천로 319",
+              "tel": "02-443-0130",
+              "fax": "02-443-0134",
+              "latitude": "37.4923005",
+              "longitude": "127.1566327",
+              "homepage": "https://www.splib.or.kr/sp3lib/",
+              "closed": "매주 월요일 / 법정공휴일, 기타 도서관 사정에 의해 관장이 정한 날",
+              "operatingTime": "9:00~22:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111175",
+              "libName": "소나무언덕4호작은도서관",
+              "address": "서울특별시 송파구 송이로 34",
+              "tel": "02-419-5100",
+              "fax": "02-419-8822",
+              "latitude": "37.502185",
+              "longitude": "127.116847",
+              "homepage": "http://www.splib.or.kr/sp4lib/",
+              "closed": "매주 월요일 / 법정공휴일, 기타 도서관 사정에 의해 관장이 정한 날",
+              "operatingTime": "09:00~20:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111435",
+              "libName": "송파글마루도서관",
+              "address": "서울특별시 송파구 충민로 120",
+              "tel": "02-449-8855",
+              "fax": "02-449-7755",
+              "latitude": "37.480889",
+              "longitude": "127.130358",
+              "homepage": "https://www.splib.or.kr/spjlib/",
+              "closed": "매주 월요일 / 법정공휴일(일요일 제외), 기타 도서관 사정에 의해 관장이 정한 날",
+              "operatingTime": "어린이실, 디지털아트리움 : 09:00 ~ 18:00 / 지혜마루, 지식마루자료실 : 평일- 09:00 ~ 22:00, 주말- 09:00 ~ 20:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111117",
+              "libName": "송파어린이도서관",
+              "address": "서울특별시 송파구 올림픽로 105",
+              "tel": "02-418-0303",
+              "fax": "02-418-0358",
+              "latitude": "37.5120643",
+              "longitude": "127.0824157",
+              "homepage": "https://www.splib.or.kr/spclib/index.do",
+              "closed": "매주 월요일 / 법정공휴일, 기타 도서관 사정에 의해 관장이 정한 날",
+              "operatingTime": "오전 9시 ~ 오후 6시"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111084",
+              "libName": "풍납도서관",
+              "address": "서울특별시 송파구 풍성로8길 5",
+              "tel": "02-475-0266",
+              "fax": "02-475-0266",
+              "latitude": "37.5272233",
+              "longitude": "127.1177482",
+              "homepage": "https://www.splib.or.kr/sppnlib",
+              "closed": "매주 월요일 / 법정공휴일, 기타 도서관 사정에 의해 관장이 정한 날",
+              "operatingTime": "09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111191",
+              "libName": "소나무언덕잠실본동도서관",
+              "address": "서울특별시 송파구 탄천동로 205",
+              "tel": "02-412-0750",
+              "fax": "02-412-0760",
+              "latitude": "37.502967",
+              "longitude": "127.077418",
+              "homepage": "https://www.splib.or.kr/spmlib/index.do",
+              "closed": "매주 월요일 / 법정공휴일, 기타 도서관 사정에 의해 관장이 정한 날",
+              "operatingTime": "1월~12월: 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111472",
+              "libName": "송파위례도서관",
+              "address": "서울특별시 송파구 위례광장로 210",
+              "tel": "02-402-3003",
+              "fax": "02-402-3041",
+              "latitude": "37.4811885",
+              "longitude": "127.1419221",
+              "homepage": "https://www.splib.or.kr/spwlib/index.do",
+              "closed": "매주 월요일 / 법정공휴일, 기타 도서관 사정에 의해 관장이 정한 날",
+              "operatingTime": "-"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

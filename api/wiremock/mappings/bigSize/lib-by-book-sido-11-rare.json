@@ -1,0 +1,81 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[01]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "absent": true
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 3,
+        "resultNum": 3,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111519",
+              "libName": "하계어린이도서관",
+              "address": "서울특별시 노원구 공릉로58가길 13, 2층",
+              "tel": "02-979-7644~5",
+              "fax": "-",
+              "latitude": "37.6360746",
+              "longitude": "127.0729493",
+              "homepage": "https://nowonlib.kr/hagyechild",
+              "closed": "매주 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~18:00, 토 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111274",
+              "libName": "쌍문3동 공립 작은도서관",
+              "address": "서울특별시 도봉구 노해로44길 9",
+              "tel": "02-2091-5902",
+              "fax": "-",
+              "latitude": "37.6489437",
+              "longitude": "127.0279086",
+              "homepage": "http://www.unilib.dobong.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111015",
+              "libName": "서울특별시교육청양천도서관",
+              "address": "서울특별시 양천구 목동서로 113",
+              "tel": "02-2062-3900",
+              "fax": "02-2062-3949",
+              "latitude": "37.5336544",
+              "longitude": "126.875957",
+              "homepage": "http://yclib.sen.go.kr/",
+              "closed": "매월 첫째주, 셋째주 목요일 / 일요일을 제외한 법정공휴일, 도서관 사정으로 임시로 정하는 휴일",
+              "operatingTime": "하절기 07:00~22:00, 동절기 08:00~22:00"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

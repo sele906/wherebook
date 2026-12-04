@@ -1,0 +1,53 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[01]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11110"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 1,
+        "resultNum": 1,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111519",
+              "libName": "하계어린이도서관",
+              "address": "서울특별시 노원구 공릉로58가길 13, 2층",
+              "tel": "02-979-7644~5",
+              "fax": "-",
+              "latitude": "37.6360746",
+              "longitude": "127.0729493",
+              "homepage": "https://nowonlib.kr/hagyechild",
+              "closed": "매주 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~18:00, 토 09:00~17:00"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[2-5]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11080"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 2,
+        "resultNum": 2,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111123",
+              "libName": "해오름도서관",
+              "address": "서울특별시 성북구 성북로4길 52, 주차장 위 지상 2층",
+              "tel": "02-6925-7002",
+              "fax": "02-6442-1081",
+              "latitude": "37.5941774",
+              "longitude": "127.010608",
+              "homepage": "https://www.sblib.seoul.kr/",
+              "closed": "매주 월요일 / 주말을 제외한 법정공휴일 등",
+              "operatingTime": "09~18시(평일, 주말 동일)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111219",
+              "libName": "서경로꿈마루도서관",
+              "address": "서울특별시 성북구 서경로 94-1",
+              "tel": "02-6925-0300",
+              "fax": "02-909-7447",
+              "latitude": "37.6114625",
+              "longitude": "127.013862",
+              "homepage": "https://www.sblib.seoul.kr/",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일(단 일요일이 공휴일인 경우 휴관), 도서관 업무상 필요하여 관장이 지정한 날",
+              "operatingTime": "-"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

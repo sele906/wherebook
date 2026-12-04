@@ -1,0 +1,81 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[2-5]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11170"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 3,
+        "resultNum": 3,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111215",
+              "libName": "하늘도서관",
+              "address": "서울특별시 구로구 구로동로13길 68",
+              "tel": "02-864-9585",
+              "fax": "02-864-9587",
+              "latitude": "37.4874326",
+              "longitude": "126.8809177",
+              "homepage": "https://lib.guro.go.kr",
+              "closed": "매주 화요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~22:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111527",
+              "libName": "항동푸른도서관",
+              "address": "서울특별시 구로구 연동로 290-46",
+              "tel": "02-2613-2022",
+              "fax": "02-2613-2024",
+              "latitude": "37.485826",
+              "longitude": "126.826899",
+              "homepage": "https://lib.guro.go.kr/",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~21:00, 주말 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111532",
+              "libName": "고척열린도서관",
+              "address": "서울특별시 구로구 경인로43길 49, 3~4층",
+              "tel": "02-2615-2006",
+              "fax": "-",
+              "latitude": "37.497619",
+              "longitude": "126.860042",
+              "homepage": "https://lib.guro.go.kr/#/",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~22:00, 주말 09:00~17:00"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

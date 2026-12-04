@@ -1,0 +1,53 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[2-5]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11190"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 1,
+        "resultNum": 1,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111550",
+              "libName": "신길도서관",
+              "address": "서울특별시 영등포구 신길로 131",
+              "tel": "02-2165-7700",
+              "fax": "02-2165-7701",
+              "latitude": "37.5047124",
+              "longitude": "126.9099977",
+              "homepage": "https://www.ydplib.or.kr/sclib/index.do",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~22:00, 주말 09:00~17:00"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

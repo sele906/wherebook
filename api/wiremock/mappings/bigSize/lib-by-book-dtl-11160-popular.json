@@ -1,0 +1,137 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[6-9]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11160"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 7,
+        "resultNum": 7,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111005",
+              "libName": "서울특별시교육청강서도서관",
+              "address": "서울특별시 강서구 등촌로51나길 29",
+              "tel": "02-3219-7000",
+              "fax": "02-3219-7091",
+              "latitude": "37.5478818",
+              "longitude": "126.859926",
+              "homepage": "http://gslib.sen.go.kr/",
+              "closed": "매월 첫째주, 셋째주 금요일 / 일요일을 제외한 법정공휴일, 휴관이 필요하다고 관장이 지정하는 날",
+              "operatingTime": "하절기(3월-10월) 07:00~22:00 동절기(11-2월) 08:00~22:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111453",
+              "libName": "강서구립가양도서관",
+              "address": "서울특별시 강서구 양천로61길 101",
+              "tel": "02-3665-8797",
+              "fax": "02-3665-0235",
+              "latitude": "37.559397",
+              "longitude": "126.8653386",
+              "homepage": "http://lib.gangseo.seoul.kr/",
+              "closed": "매주 금요일 / 일요일을 제외한 법정공휴일(단, 일요일과 법정공휴일이 겹칠 경우 휴관)",
+              "operatingTime": "어린이자료실=월~목, 토~일 9:00~18:00 / 종합자료실=월~목, 토 9:00~22:00, 일 9:00~18:00 / 학습열람실=월~목, 토~일 7:00~22:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111098",
+              "libName": "강서구립꿈꾸는어린이도서관",
+              "address": "서울특별시 강서구 공항대로 615",
+              "tel": "02-3663-4025",
+              "fax": "02-3663-4024",
+              "latitude": "37.5473333",
+              "longitude": "126.8731625",
+              "homepage": "http://lib.gangseo.seoul.kr/",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일(단, 일요일과 법정공휴일이 겹칠 경우 휴관)",
+              "operatingTime": "3층 꿈동이자료실 : 화~일 9:00~18:00  / 4층 꿈돌이자료실 : 화~토 9:00~22:00, 일 9:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111118",
+              "libName": "강서구립우장산숲속도서관",
+              "address": "서울특별시 강서구 우현로 34",
+              "tel": "02-2696-6689",
+              "fax": "02-2696-6692",
+              "latitude": "37.5484267",
+              "longitude": "126.8418183",
+              "homepage": "http://lib.gangseo.seoul.kr/",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일(단, 일요일과 법정공휴일이 겹칠 경우 휴관)",
+              "operatingTime": "앵두나무실 : 화~일 9:00~18:00 / 포도나무실,소나무실 : 화~토 9:00~22:00, 일 9:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111373",
+              "libName": "강서영어도서관",
+              "address": "서울특별시 강서구 곰달래로57가길 26",
+              "tel": "02-2061-2270",
+              "fax": "02-2061-2276",
+              "latitude": "37.5349763",
+              "longitude": "126.8604366",
+              "homepage": "http://lib.gangseo.seoul.kr/",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "09:00~22:00(화~토요일) / 09:00~18:00(일요일)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111067",
+              "libName": "강서구립길꽃어린이도서관",
+              "address": "서울특별시 강서구 금낭화로24길 5",
+              "tel": "02-2663-4764",
+              "fax": "02-2663-4766",
+              "latitude": "37.5786886",
+              "longitude": "126.8138658",
+              "homepage": "http://lib.gangseo.seoul.kr/",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일(단, 일요일과 법정공휴일이 겹칠 경우 휴관)",
+              "operatingTime": "2층 유아자료실 : 화~일 9:00~18:00 / 3층 아동자료실 : 화~토 9:00~22:00, 일 9:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111309",
+              "libName": "강서구립등빛도서관",
+              "address": "서울특별시 강서구 강서로62길 48",
+              "tel": "02-3664-6990",
+              "fax": "02-3664-8045",
+              "latitude": "37.5624339",
+              "longitude": "126.8423536",
+              "homepage": "http://lib.gangseo.seoul.kr/",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "3층 문헌정보실(일반자료실) : 화~일요일 09:00~22:00 / 2층 어린이자료실 : 화~일요일 09:00 ~ 18:00 / 4층 일반열람실 : 화~일요일 07:00~22:00"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[2-5]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11030"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 3,
+        "resultNum": 3,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111473",
+              "libName": "용산꿈나무도서관",
+              "address": "서울특별시 용산구 백범로 329, 3층",
+              "tel": "02-707-0138",
+              "fax": "02-707-0570",
+              "latitude": "37.5385513",
+              "longitude": "126.9654268",
+              "homepage": "https://www.yslibrary.or.kr/dream",
+              "closed": "매주 월요일",
+              "operatingTime": "평일: 09:00~21:00, 주말: 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711497",
+              "libName": "청소년 푸르미르 작은도서관",
+              "address": "서울특별시 용산구 이촌로71길 24, 청소년수련관 5층",
+              "tel": "02-2199-6506",
+              "fax": "-",
+              "latitude": "37.5211362",
+              "longitude": "126.9732353",
+              "homepage": "https://www.yslibrary.or.kr/small/index.do",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~20:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711403",
+              "libName": "회나무 작은도서관",
+              "address": "서울특별시 용산구 회나무로13길 58, 1층",
+              "tel": "02-2199-8759",
+              "fax": "-",
+              "latitude": "37.5418503",
+              "longitude": "126.9901255",
+              "homepage": "https://www.yslibrary.or.kr/small",
+              "closed": "매주 토요일, 일요일",
+              "operatingTime": "09:00~17:00"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

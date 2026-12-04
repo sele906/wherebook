@@ -1,0 +1,67 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[2-5]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11220"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 2,
+        "resultNum": 2,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111136",
+              "libName": "반포1동 작은도서관",
+              "address": "서울특별시 서초구 사평대로 273",
+              "tel": "02-2155-7615",
+              "fax": "-",
+              "latitude": "37.505094",
+              "longitude": "127.013378",
+              "homepage": "http://public.seocholib.or.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111224",
+              "libName": "서초1동 작은도서관",
+              "address": "서울특별시 서초구 사임당로 89",
+              "tel": "02-2155-7418",
+              "fax": "-",
+              "latitude": "37.4901402",
+              "longitude": "127.019511",
+              "homepage": "http://public.seocholib.or.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

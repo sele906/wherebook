@@ -1,0 +1,123 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[2-5]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11060"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 6,
+        "resultNum": 6,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111012",
+              "libName": "서울특별시교육청동대문도서관",
+              "address": "서울특별시 동대문구 천호대로4길 22",
+              "tel": "02-2170-1000",
+              "fax": "02-2233-3045",
+              "latitude": "37.5735535",
+              "longitude": "127.024779",
+              "homepage": "http://ddmlib.sen.go.kr/",
+              "closed": "매월 둘째주, 넷째주 수요일 / 일요일을 제외한 법정공휴일, 휴관이 필요하다고 인정하는 날",
+              "operatingTime": "07:00~22:00(하절기) 08:00~22:00(동절기)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111065",
+              "libName": "동대문구정보화도서관",
+              "address": "서울특별시 동대문구 회기로10길 60",
+              "tel": "02-960-1959",
+              "fax": "02-3299-2745",
+              "latitude": "37.5900642",
+              "longitude": "127.047331",
+              "homepage": "https://www.l4d.or.kr/info/index.do",
+              "closed": "매주 월요일 / 법정 공휴일(일요일은 운영), 도서관 사정에 의한 임시 휴관일 (※일요일과 법정 공휴일이 겹칠 경우 휴관)",
+              "operatingTime": "평일 9:00 ~ 22:00   주말 9:00 ~ 18:00 (※1층 어린이유아자료실은 평일/주말 9:00 ~ 18:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711410",
+              "libName": "이문2동 작은도서관",
+              "address": "서울특별시 동대문구 신이문로 27-5",
+              "tel": "02-2171-6503",
+              "fax": "02-3299-2665",
+              "latitude": "37.6033142",
+              "longitude": "127.0651101",
+              "homepage": "https://www.l4d.or.kr/small",
+              "closed": "토요일, 일요일",
+              "operatingTime": "09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711081",
+              "libName": "동대문구 장안 벚꽃길 작은도서관",
+              "address": "서울특별시 동대문구 장안동 481-2",
+              "tel": "070-8610-0301",
+              "fax": "-",
+              "latitude": "37.576349",
+              "longitude": "127.076761",
+              "homepage": "http://www.l4d.or.kr/library/",
+              "closed": "법정공휴일, 도서관 사정에 의한 임시 휴관일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711251",
+              "libName": "장안1동 작은도서관",
+              "address": "서울특별시 동대문구 장한로26가길 113",
+              "tel": "02-2171-6296",
+              "fax": "02-3299-2655",
+              "latitude": "37.566901",
+              "longitude": "127.0695125",
+              "homepage": "https://www.l4d.or.kr/small",
+              "closed": "토요일, 일요일",
+              "operatingTime": "09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111534",
+              "libName": "제기동감초마을 현진건기념도서관",
+              "address": "서울특별시 동대문구 약령시로9길 45, 4-5층",
+              "tel": "02-928-3141",
+              "fax": "02-928-3143",
+              "latitude": "37.5828181",
+              "longitude": "127.0308679",
+              "homepage": "https://www.l4d.or.kr/jghl",
+              "closed": "매주 금요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~22:00, 주말 09:00~18:00"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

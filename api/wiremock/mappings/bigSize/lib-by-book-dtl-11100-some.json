@@ -1,0 +1,109 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[2-5]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11100"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 5,
+        "resultNum": 5,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111457",
+              "libName": "도봉기적의도서관",
+              "address": "서울특별시 도봉구 마들로 797",
+              "tel": "02-3493-7171",
+              "fax": "-",
+              "latitude": "37.6676581",
+              "longitude": "127.049132",
+              "homepage": "http://www.unilib.dobong.kr/",
+              "closed": "매주 화요일 / 법정공휴일, 기타 도서관장이 정하는 날",
+              "operatingTime": "평일 09:00 ~ 20:00 / 주말 09:00 ~ 17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111270",
+              "libName": "도봉2동 공립 작은도서관",
+              "address": "서울특별시 도봉구 마들로 668",
+              "tel": "02-2091-5913",
+              "fax": "-",
+              "latitude": "37.6696229",
+              "longitude": "127.0465415",
+              "homepage": "http://www.unilib.dobong.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111348",
+              "libName": "창4동 공립 작은도서관",
+              "address": "서울특별시 도봉구 노해로 390",
+              "tel": "02-2091-5910",
+              "fax": "-",
+              "latitude": "37.6523",
+              "longitude": "127.051532",
+              "homepage": "http://www.unilib.dobong.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111274",
+              "libName": "쌍문3동 공립 작은도서관",
+              "address": "서울특별시 도봉구 노해로44길 9",
+              "tel": "02-2091-5902",
+              "fax": "-",
+              "latitude": "37.6489437",
+              "longitude": "127.0279086",
+              "homepage": "http://www.unilib.dobong.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111496",
+              "libName": "쌍문채움도서관",
+              "address": "서울특별시 도봉구 우이천로 340",
+              "tel": "02-998-0910",
+              "fax": "02-998-0917",
+              "latitude": "37.6492052",
+              "longitude": "127.0230667",
+              "homepage": "http://www.unilib.dobong.kr",
+              "closed": "매주 월요일 / 법정 공휴일",
+              "operatingTime": "평일 09:00~20:00, 주말 09:00~17:00"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

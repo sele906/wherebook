@@ -1,0 +1,123 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[6-9]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11050"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 6,
+        "resultNum": 6,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111521",
+              "libName": "군자동도서관",
+              "address": "서울특별시 광진구 면목로 13",
+              "tel": "02-2049-2960",
+              "fax": "02-464-2726",
+              "latitude": "37.5554909",
+              "longitude": "127.0754515",
+              "homepage": "http://www.gwangjinlib.seoul.kr/gunja/index.do",
+              "closed": "매주 화요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~20:00(하절기), 09:00~19:00(동절기) / 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111305",
+              "libName": "구의제3동도서관",
+              "address": "서울특별시 광진구 강변역로 17",
+              "tel": "02-454-6294",
+              "fax": "02-454-6295",
+              "latitude": "37.5380702",
+              "longitude": "127.0896864",
+              "homepage": "http://www.gwangjinlib.seoul.kr/",
+              "closed": "매주 월요일 / 국경일, 일요일을 제외한 국가지정공휴일, 임시공휴일(단, 일요일과 겹치는 경우 휴관), 장서 점검 및 관장이 필요하다고 인정하는 날",
+              "operatingTime": "동절기(11월~2월): 09:00~19:00 / 하절기(3월~10월): 09:00~20:00 / 주말공통 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111523",
+              "libName": "아차산숲속도서관",
+              "address": "서울특별시 광진구 영화사로 139",
+              "tel": "-",
+              "fax": "-",
+              "latitude": "37.5518578",
+              "longitude": "127.1012321",
+              "homepage": "https://www.gwangjinlib.seoul.kr/achasan/index.do",
+              "closed": "매주 화요일 / 법정공휴일",
+              "operatingTime": "09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111495",
+              "libName": "자양한강도서관",
+              "address": "서울특별시 광진구 뚝섬로52길 66",
+              "tel": "02-456-0048",
+              "fax": "02-456-0062",
+              "latitude": "37.5296093",
+              "longitude": "127.0779724",
+              "homepage": "https://www.gwangjinlib.seoul.kr/jyriver/index.do",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일/ 어린이자료실 09:00~18:00, 종합자료실 09:00~22:00, 주말/ 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111116",
+              "libName": "중곡문화체육센터도서관",
+              "address": "서울특별시 광진구 능동로 433",
+              "tel": "02-3408-4960",
+              "fax": "02-3408-4950",
+              "latitude": "37.5677352",
+              "longitude": "127.0825706",
+              "homepage": "http://www.gwangjinlib.seoul.kr/",
+              "closed": "매주 월요일 / 국경일, 일요일을 제외한 국가지정공휴일, 임시공휴일(단, 일요일과 겹치는 경우 휴관)",
+              "operatingTime": "평일 09:00 ~ 22:00, 주말 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111036",
+              "libName": "광진정보도서관",
+              "address": "서울특별시 광진구 아차산로78길 90",
+              "tel": "02-3437-5092",
+              "fax": "02-3437-0165",
+              "latitude": "37.5510185",
+              "longitude": "127.1105699",
+              "homepage": "http://www.gwangjinlib.seoul.kr/",
+              "closed": "매주 화요일 / 국경일, 일요일을 제외한 국가지정공휴일, 임시공휴일(단, 일요일과 겹치는 경우 휴관), 장서 점검 및 관장이 필요하다고 인정하는 날",
+              "operatingTime": "평일/자료실 09:00~22:00 (어린이실/미디어자료실 ~18:00), 열람실 07:00~22:00, 주말/자료실 09:00~18:00, 열람실 07:00~22:00"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

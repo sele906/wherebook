@@ -1,0 +1,165 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[6-9]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11170"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 9,
+        "resultNum": 9,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111471",
+              "libName": "궁동어린이도서관",
+              "address": "서울특별시 구로구 오리로 1352",
+              "tel": "02-2060-8229",
+              "fax": "02-2060-8230",
+              "latitude": "37.4837252",
+              "longitude": "126.8413333",
+              "homepage": "https://lib.guro.go.kr",
+              "closed": "매주 화요일 / 법정공휴일",
+              "operatingTime": "평일 10:00~19:00(동절기 10:00~18:00), 주말 10:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111100",
+              "libName": "꿈마을도서관",
+              "address": "서울특별시 구로구 디지털로27다길 65",
+              "tel": "02-830-5807",
+              "fax": "02-830-5839",
+              "latitude": "37.4871738",
+              "longitude": "126.8902592",
+              "homepage": "https://lib.guro.go.kr",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~22:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111008",
+              "libName": "서울특별시교육청고척도서관",
+              "address": "서울특별시 구로구 고척로45길 31",
+              "tel": "02-2615-0524",
+              "fax": "02-2682-4176",
+              "latitude": "37.5053516",
+              "longitude": "126.853254",
+              "homepage": "http://gclib.sen.go.kr/",
+              "closed": "매월 둘째주, 넷째주 수요일 / 일요일을 제외한 법정공휴일, 기타 도서관장이 정하는 임시휴관일",
+              "operatingTime": "평일 : 09:00~20:00, 주말 : 09:00~17:00 (장시간 개관 자료실 기준)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111009",
+              "libName": "서울특별시교육청구로도서관",
+              "address": "서울특별시 구로구 공원로 15",
+              "tel": "02-6958-2800",
+              "fax": "02-6958-2888",
+              "latitude": "37.4985419",
+              "longitude": "126.891674",
+              "homepage": "http://grlib.sen.go.kr/",
+              "closed": "매월 첫째주, 셋째주 수요일 / 일요일을 제외한 법정공휴일, 휴관이 필요하다고 인정하는 날",
+              "operatingTime": "07(08):00-22(22):00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111128",
+              "libName": "온누리도서관",
+              "address": "서울특별시 구로구 구로중앙로27나길 9",
+              "tel": "02-858-9080",
+              "fax": "02-858-9082",
+              "latitude": "37.4969154",
+              "longitude": "126.8858064",
+              "homepage": "https://lib.guro.go.kr",
+              "closed": "매주 화요일 / 법정공휴일",
+              "operatingTime": "09:00~22:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111562",
+              "libName": "구로천왕도서관",
+              "address": "서울특별시 구로구 오리로 1165, 1-2층",
+              "tel": "02-2060-2043",
+              "fax": "02-2060-2044",
+              "latitude": "37.487803",
+              "longitude": "126.837507",
+              "homepage": "https://lib.guro.go.kr/",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~21:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111215",
+              "libName": "하늘도서관",
+              "address": "서울특별시 구로구 구로동로13길 68",
+              "tel": "02-864-9585",
+              "fax": "02-864-9587",
+              "latitude": "37.4874326",
+              "longitude": "126.8809177",
+              "homepage": "https://lib.guro.go.kr",
+              "closed": "매주 화요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~22:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111527",
+              "libName": "항동푸른도서관",
+              "address": "서울특별시 구로구 연동로 290-46",
+              "tel": "02-2613-2022",
+              "fax": "02-2613-2024",
+              "latitude": "37.485826",
+              "longitude": "126.826899",
+              "homepage": "https://lib.guro.go.kr/",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~21:00, 주말 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111306",
+              "libName": "신도림어린이영어작은도서관",
+              "address": "서울특별시 구로구 신도림로 40, 신도림동주민센터 2층",
+              "tel": "02-2069-0185",
+              "fax": "02-2069-0186",
+              "latitude": "37.4897388",
+              "longitude": "126.8583705",
+              "homepage": "https://lib.guro.go.kr",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00 ~ 18:00, 주말 10:00 ~ 17:00"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

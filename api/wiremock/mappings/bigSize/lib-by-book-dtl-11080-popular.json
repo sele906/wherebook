@@ -1,0 +1,235 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[6-9]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11080"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 14,
+        "resultNum": 14,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111302",
+              "libName": "달빛마루도서관",
+              "address": "서울특별시 성북구 종암로 167",
+              "tel": "02-911-0993",
+              "fax": "02-911-0994",
+              "latitude": "37.604481",
+              "longitude": "127.031316",
+              "homepage": "https://www.sblib.seoul.kr/",
+              "closed": "매주 월요일 / 법정공휴일, 도서관 업무상 필요하여 관장이 지정한 날",
+              "operatingTime": "09:00~18:00, 매주 수요일 09:00~21:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111044",
+              "libName": "성북정보도서관",
+              "address": "서울특별시 성북구 화랑로18자길 13",
+              "tel": "02-962-1081",
+              "fax": "02-962-5335",
+              "latitude": "37.6048486",
+              "longitude": "127.050425",
+              "homepage": "https://www.sblib.seoul.kr/",
+              "closed": "매월 첫째주, 셋째주 월요일 / 일요일을 제외한 법정공휴일(단, 일요일이 공휴일일 경우 휴관), 도서관 사정에 의한 임시휴관일",
+              "operatingTime": "09:00~22:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111487",
+              "libName": "장위행복누림도서관",
+              "address": "서울특별시 성북구 장위로21다길 53",
+              "tel": "02-6954-7955",
+              "fax": "",
+              "latitude": "37.6162749",
+              "longitude": "127.0459926",
+              "homepage": "https://www.sblib.seoul.kr/jwlib",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111380",
+              "libName": "정릉도서관",
+              "address": "서울특별시 성북구 정릉로 242",
+              "tel": "02-2038-9928",
+              "fax": "070-4324-5396",
+              "latitude": "37.6047207",
+              "longitude": "127.010585",
+              "homepage": "https://www.sblib.seoul.kr/",
+              "closed": "매주 월요일 / 법정공휴일 / [정기휴관_재단 창립일] 2026.09.01(화) [임시휴관_책모꼬지 축제일] 2026.09.06(일)",
+              "operatingTime": "평일 및 주말 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111188",
+              "libName": "종암동새날도서관",
+              "address": "서울특별시 성북구 종암로 98-8",
+              "tel": "02-6925-6920",
+              "fax": "02-6442-6925",
+              "latitude": "37.5990302",
+              "longitude": "127.035098",
+              "homepage": "https://www.sblib.seoul.kr/snlib/",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일, 관장이 필요하다고 인정하는 날",
+              "operatingTime": "09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111123",
+              "libName": "해오름도서관",
+              "address": "서울특별시 성북구 성북로4길 52, 주차장 위 지상 2층",
+              "tel": "02-6925-7002",
+              "fax": "02-6442-1081",
+              "latitude": "37.5941774",
+              "longitude": "127.010608",
+              "homepage": "https://www.sblib.seoul.kr/",
+              "closed": "매주 월요일 / 주말을 제외한 법정공휴일 등",
+              "operatingTime": "09~18시(평일, 주말 동일)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111301",
+              "libName": "석관동미리내도서관",
+              "address": "서울특별시 성북구 한천로66길 203",
+              "tel": "02-960-5067",
+              "fax": "02-6442-6925",
+              "latitude": "37.613522",
+              "longitude": "127.06546",
+              "homepage": "https://www.sblib.seoul.kr/",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일(단 일요일이 공휴일인 경우 휴관), 기타 도서관장이 필요하다고 인정하는 경우",
+              "operatingTime": "09:00~18:00(수요일:09:00~21:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111468",
+              "libName": "아리랑어린이도서관",
+              "address": "서울특별시 성북구 아리랑로 75",
+              "tel": "02-3291-4992",
+              "fax": "-",
+              "latitude": "37.5991068",
+              "longitude": "127.0137948",
+              "homepage": "https://www.sblib.seoul.kr/arclib/",
+              "closed": "매주 월요일 / 그 외: 일요일을 제외한 법정 공휴일(단, 일요일이 공휴일일 경우 휴관)&middot;도서관 사정에 의한 임시휴관일&middot;기타 관장이 필요하다고 인정하는 경우",
+              "operatingTime": "09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111219",
+              "libName": "서경로꿈마루도서관",
+              "address": "서울특별시 성북구 서경로 94-1",
+              "tel": "02-6925-0300",
+              "fax": "02-909-7447",
+              "latitude": "37.6114625",
+              "longitude": "127.013862",
+              "homepage": "https://www.sblib.seoul.kr/",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일(단 일요일이 공휴일인 경우 휴관), 도서관 업무상 필요하여 관장이 지정한 날",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111500",
+              "libName": "글빛도서관",
+              "address": "서울특별시 성북구 길음로7길 20",
+              "tel": "02-6956-0559",
+              "fax": "",
+              "latitude": "37.6041556",
+              "longitude": "127.022439",
+              "homepage": "https://www.sblib.seoul.kr/gbitlib",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~18:00, 주말 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111048",
+              "libName": "아리랑도서관",
+              "address": "서울특별시 성북구 아리랑로 82",
+              "tel": "02-3291-4990",
+              "fax": "02-3291-4993",
+              "latitude": "37.5998987",
+              "longitude": "127.013975",
+              "homepage": "https://www.sblib.seoul.kr/arlib",
+              "closed": "매월 둘째주, 넷째주 월요일 / 일요일을 제외한 법정공휴일, 관장이 필요하다고 인정하는 날",
+              "operatingTime": "평일(월~금) 09:00~22:00, 주말(토~일) 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111437",
+              "libName": "청수도서관",
+              "address": "서울특별시 성북구 보국문로16가길 20",
+              "tel": "02-2038-4423",
+              "fax": "070-4324-5396",
+              "latitude": "37.6117293",
+              "longitude": "127.010749",
+              "homepage": "https://www.sblib.seoul.kr/",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일, 도서관 사정에 의해 관장이 따로 정한 날 / [장서점검_휴관] 2026.06.22.(월) ~06.26.(금)",
+              "operatingTime": "09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111492",
+              "libName": "성북길빛도서관",
+              "address": "서울특별시 성북구 숭인로8길 52",
+              "tel": "02-6949-0031",
+              "fax": "",
+              "latitude": "37.6117045",
+              "longitude": "127.0268623",
+              "homepage": "https://www.sblib.seoul.kr/gblib",
+              "closed": "매주 월요일 / 법정공휴일 / 6/3(수) 전국동시지방선거 휴무",
+              "operatingTime": "&lt;평일&gt; 2층 자료실 1&middot;2 9:00~21:00, 1층 어린이자료실 9:00~ 18:00 &lt;주말&gt; 모든 자료실 9:00 ~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111464",
+              "libName": "월곡꿈그림도서관",
+              "address": "서울특별시 성북구 화랑로13길 17",
+              "tel": "02-6949-1553",
+              "fax": "02-2178-9210",
+              "latitude": "37.6045234",
+              "longitude": "127.0411906",
+              "homepage": "https://www.sblib.seoul.kr/wglib/",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일(단 일요일이 공휴일인 경우 휴관), 기타 관장이 필요하다고 인정하는 경우",
+              "operatingTime": "화~일 09:00~18:00 (수요일 21시까지 연장운영, 매주 월요일 휴관)"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

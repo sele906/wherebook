@@ -1,0 +1,81 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[2-5]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11140"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 3,
+        "resultNum": 3,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111171",
+              "libName": "아름드리작은도서관",
+              "address": "서울특별시 마포구 방울내로7길 11",
+              "tel": "02-322-8639",
+              "fax": "-",
+              "latitude": "37.5602711",
+              "longitude": "126.9023008",
+              "homepage": "https://mplib.mapo.go.kr/libsmall/",
+              "closed": "매주 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711140",
+              "libName": "용강동작은도서관",
+              "address": "서울특별시 마포구 토정로31길 31, 2층",
+              "tel": "02-716-4785",
+              "fax": "-",
+              "latitude": "37.5421805",
+              "longitude": "126.9416403",
+              "homepage": "https://mplib.mapo.go.kr/libsmall/",
+              "closed": "매주 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111257",
+              "libName": "해오름작은도서관",
+              "address": "서울특별시 마포구 신촌로26길 10, 2층",
+              "tel": "02-714-8080",
+              "fax": "-",
+              "latitude": "37.5558027",
+              "longitude": "126.9421554",
+              "homepage": "https://mplib.mapo.go.kr/libsmall/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "월~금 9시~18시(점심 시간 13시~14시 이용 불가)"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

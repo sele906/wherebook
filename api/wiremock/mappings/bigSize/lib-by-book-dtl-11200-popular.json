@@ -1,0 +1,193 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[6-9]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11200"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 11,
+        "resultNum": 11,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "711352",
+              "libName": "국사봉숲속작은도서관",
+              "address": "서울특별시 동작구 양녕로23길 27",
+              "tel": "010-5849-2327",
+              "fax": "-",
+              "latitude": "37.4956113",
+              "longitude": "126.9388023",
+              "homepage": "https://lib.dongjak.go.kr/",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~18:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111502",
+              "libName": "김영삼도서관",
+              "address": "서울특별시 동작구 매봉로 1",
+              "tel": "02-827-0557",
+              "fax": "02-827-0559",
+              "latitude": "37.5053584",
+              "longitude": "126.949863",
+              "homepage": "https://lib.dongjak.go.kr",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일(종합자료실) 09:00~22:00, (어린이자료실)09:00~18:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111516",
+              "libName": "까망돌도서관",
+              "address": "서울특별시 동작구 서달로 129",
+              "tel": "02-815-3701",
+              "fax": "02-815-3702",
+              "latitude": "37.505058",
+              "longitude": "126.9607317",
+              "homepage": "https://lib.dongjak.go.kr",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~22:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711325",
+              "libName": "다울작은도서관",
+              "address": "서울특별시 동작구 사당로20길 132",
+              "tel": "02-3473-3360",
+              "fax": "02-3473-3361",
+              "latitude": "37.4788487",
+              "longitude": "126.973231",
+              "homepage": "https://lib.dongjak.go.kr/",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~18:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111443",
+              "libName": "대방어린이도서관",
+              "address": "서울특별시 동작구 대방동길 55",
+              "tel": "02-813-6740",
+              "fax": "02-813-6741",
+              "latitude": "37.5029826",
+              "longitude": "126.9251559",
+              "homepage": "https://lib.dongjak.go.kr/",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~18:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111148",
+              "libName": "동작샘터도서관",
+              "address": "서울특별시 동작구 동작대로29길 63-26",
+              "tel": "02-533-6750",
+              "fax": "02-533-6749",
+              "latitude": "37.4883609",
+              "longitude": "126.9775741",
+              "homepage": "https://lib.dongjak.go.kr/",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~18:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111102",
+              "libName": "동작영어마루도서관",
+              "address": "서울특별시 동작구 장승배기로16길 98",
+              "tel": "02-823-6750",
+              "fax": "02-823-1906",
+              "latitude": "37.5091646",
+              "longitude": "126.9434213",
+              "homepage": "https://lib.dongjak.go.kr/",
+              "closed": "매주 월요일 / 법정 공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111439",
+              "libName": "사당솔밭도서관",
+              "address": "서울특별시 동작구 솔밭로 86",
+              "tel": "02-585-8411",
+              "fax": "02-585-8413",
+              "latitude": "37.4840674",
+              "longitude": "126.9673849",
+              "homepage": "https://lib.dongjak.go.kr/",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 (종합자료실)09:00~22:00, (어린이자료실)09:00~18:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111107",
+              "libName": "약수도서관",
+              "address": "서울특별시 동작구 양녕로22바길 64",
+              "tel": "02-823-1907",
+              "fax": "02-823-1908",
+              "latitude": "37.4978365",
+              "longitude": "126.9474396",
+              "homepage": "https://lib.dongjak.go.kr/",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~18:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711646",
+              "libName": "신대방햇살도서관",
+              "address": "서울특별시 동작구 여의대방로16길 53",
+              "tel": "02-841-1653",
+              "fax": "-",
+              "latitude": "37.4947232",
+              "longitude": "126.9167739",
+              "homepage": "https://lib.dongjak.go.kr/dj/index.do",
+              "closed": "매주 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~18:00, 토요일 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111525",
+              "libName": "신대방누리도서관",
+              "address": "서울특별시 동작구 신대방1다길 19",
+              "tel": "02-849-8588",
+              "fax": "02-849-8587",
+              "latitude": "37.4862749",
+              "longitude": "126.9060553",
+              "homepage": "https://lib.dongjak.go.kr/dj/index.do",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~22:00, 주말 09:00~17:00"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

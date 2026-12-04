@@ -1,0 +1,795 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[2-5]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "absent": true
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 54,
+        "resultNum": 54,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111443",
+              "libName": "대방어린이도서관",
+              "address": "서울특별시 동작구 대방동길 55",
+              "tel": "02-813-6740",
+              "fax": "02-813-6741",
+              "latitude": "37.5029826",
+              "longitude": "126.9251559",
+              "homepage": "https://lib.dongjak.go.kr/",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~18:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111457",
+              "libName": "도봉기적의도서관",
+              "address": "서울특별시 도봉구 마들로 797",
+              "tel": "02-3493-7171",
+              "fax": "-",
+              "latitude": "37.6676581",
+              "longitude": "127.049132",
+              "homepage": "http://www.unilib.dobong.kr/",
+              "closed": "매주 화요일 / 법정공휴일, 기타 도서관장이 정하는 날",
+              "operatingTime": "평일 09:00 ~ 20:00 / 주말 09:00 ~ 17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111279",
+              "libName": "문화촌작은도서관",
+              "address": "서울특별시 서대문구 세검정로4길 32",
+              "tel": "02-330-8991",
+              "fax": "-",
+              "latitude": "37.5937421",
+              "longitude": "126.9496787",
+              "homepage": "http://lib.sdm.or.kr",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "월~금 09:00~18:00 (점심시간 12:00~13:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111136",
+              "libName": "반포1동 작은도서관",
+              "address": "서울특별시 서초구 사평대로 273",
+              "tel": "02-2155-7615",
+              "fax": "-",
+              "latitude": "37.505094",
+              "longitude": "127.013378",
+              "homepage": "http://public.seocholib.or.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111270",
+              "libName": "도봉2동 공립 작은도서관",
+              "address": "서울특별시 도봉구 마들로 668",
+              "tel": "02-2091-5913",
+              "fax": "-",
+              "latitude": "37.6696229",
+              "longitude": "127.0465415",
+              "homepage": "http://www.unilib.dobong.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111290",
+              "libName": "새싹작은도서관",
+              "address": "서울특별시 서대문구 통일로27길 19",
+              "tel": "02-330-8663",
+              "fax": "-",
+              "latitude": "37.5831264",
+              "longitude": "126.9483956",
+              "homepage": "http://lib.sdm.or.kr",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "월~금 09:00~18:00 (점심시간 12:00~13:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111005",
+              "libName": "서울특별시교육청강서도서관",
+              "address": "서울특별시 강서구 등촌로51나길 29",
+              "tel": "02-3219-7000",
+              "fax": "02-3219-7091",
+              "latitude": "37.5478818",
+              "longitude": "126.859926",
+              "homepage": "http://gslib.sen.go.kr/",
+              "closed": "매월 첫째주, 셋째주 금요일 / 일요일을 제외한 법정공휴일, 휴관이 필요하다고 관장이 지정하는 날",
+              "operatingTime": "하절기(3월-10월) 07:00~22:00 동절기(11-2월) 08:00~22:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111006",
+              "libName": "서울특별시교육청개포도서관",
+              "address": "서울특별시 강남구 선릉로4길 30",
+              "tel": "02-3460-8200",
+              "fax": "02-3462-1970",
+              "latitude": "37.4829604",
+              "longitude": "127.063769",
+              "homepage": "http://gplib.sen.go.kr/",
+              "closed": "매월 둘째주, 넷째주 목요일 / 일요일을 제외한 법정공휴일, 기타 도서관 필요에 의해 정하는 날",
+              "operatingTime": "하(동)절기: 07(08)～22시, 자료실 평일(문헌정보실:9시～20시, 어린이실/디지털실:9시～18시) / 주말(9시～17시)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111012",
+              "libName": "서울특별시교육청동대문도서관",
+              "address": "서울특별시 동대문구 천호대로4길 22",
+              "tel": "02-2170-1000",
+              "fax": "02-2233-3045",
+              "latitude": "37.5735535",
+              "longitude": "127.024779",
+              "homepage": "http://ddmlib.sen.go.kr/",
+              "closed": "매월 둘째주, 넷째주 수요일 / 일요일을 제외한 법정공휴일, 휴관이 필요하다고 인정하는 날",
+              "operatingTime": "07:00~22:00(하절기) 08:00~22:00(동절기)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111224",
+              "libName": "서초1동 작은도서관",
+              "address": "서울특별시 서초구 사임당로 89",
+              "tel": "02-2155-7418",
+              "fax": "-",
+              "latitude": "37.4901402",
+              "longitude": "127.019511",
+              "homepage": "http://public.seocholib.or.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711268",
+              "libName": "세곡도서관",
+              "address": "서울특별시 강남구 밤고개로 286",
+              "tel": "02-445-0297",
+              "fax": "-",
+              "latitude": "37.469047",
+              "longitude": "127.106916",
+              "homepage": "https://library.gangnam.go.kr/sklib",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111175",
+              "libName": "소나무언덕4호작은도서관",
+              "address": "서울특별시 송파구 송이로 34",
+              "tel": "02-419-5100",
+              "fax": "02-419-8822",
+              "latitude": "37.502185",
+              "longitude": "127.116847",
+              "homepage": "http://www.splib.or.kr/sp4lib/",
+              "closed": "매주 월요일 / 법정공휴일, 기타 도서관 사정에 의해 관장이 정한 날",
+              "operatingTime": "09:00~20:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111117",
+              "libName": "송파어린이도서관",
+              "address": "서울특별시 송파구 올림픽로 105",
+              "tel": "02-418-0303",
+              "fax": "02-418-0358",
+              "latitude": "37.5120643",
+              "longitude": "127.0824157",
+              "homepage": "https://www.splib.or.kr/spclib/index.do",
+              "closed": "매주 월요일 / 법정공휴일, 기타 도서관 사정에 의해 관장이 정한 날",
+              "operatingTime": "오전 9시 ~ 오후 6시"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111550",
+              "libName": "신길도서관",
+              "address": "서울특별시 영등포구 신길로 131",
+              "tel": "02-2165-7700",
+              "fax": "02-2165-7701",
+              "latitude": "37.5047124",
+              "longitude": "126.9099977",
+              "homepage": "https://www.ydplib.or.kr/sclib/index.do",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~22:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111171",
+              "libName": "아름드리작은도서관",
+              "address": "서울특별시 마포구 방울내로7길 11",
+              "tel": "02-322-8639",
+              "fax": "-",
+              "latitude": "37.5602711",
+              "longitude": "126.9023008",
+              "homepage": "https://mplib.mapo.go.kr/libsmall/",
+              "closed": "매주 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111227",
+              "libName": "압구정동 문고",
+              "address": "서울특별시 강남구 압구정로33길 48",
+              "tel": "02-3423-7634",
+              "fax": "-",
+              "latitude": "37.530642",
+              "longitude": "127.030713",
+              "homepage": "http://agjlib.gangnam.go.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711269",
+              "libName": "역삼2동 작은도서관",
+              "address": "서울특별시 강남구 언주로 314, 2층",
+              "tel": "02-567-0930",
+              "fax": "-",
+              "latitude": "37.4958791",
+              "longitude": "127.046416",
+              "homepage": "https://library.gangnam.go.kr/ys2lib",
+              "closed": "매주 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711140",
+              "libName": "용강동작은도서관",
+              "address": "서울특별시 마포구 토정로31길 31, 2층",
+              "tel": "02-716-4785",
+              "fax": "-",
+              "latitude": "37.5421805",
+              "longitude": "126.9416403",
+              "homepage": "https://mplib.mapo.go.kr/libsmall/",
+              "closed": "매주 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "11134712",
+              "libName": "일원2동 문고",
+              "address": "서울특별시 강남구 개포로 607",
+              "tel": "02-3423-8456",
+              "fax": "-",
+              "latitude": "37.4922791",
+              "longitude": "127.074474",
+              "homepage": "https://library.gangnam.go.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111038",
+              "libName": "강북청소년문화정보도서관",
+              "address": "서울특별시 강북구 삼양로54길 68",
+              "tel": "02-944-3140",
+              "fax": "02-944-3149",
+              "latitude": "37.6230299",
+              "longitude": "127.0215671",
+              "homepage": "https://www.gblib.or.kr/youth/",
+              "closed": "매월 둘째주, 넷째주 월요일 / 정부지정 공휴일, 특별한 사유로 관장이 필요하다고 인정한 경우",
+              "operatingTime": "자료실: 평일 09:00-18:00, 주말 09:00-17:00 / 열람실: 07:00-22:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111453",
+              "libName": "강서구립가양도서관",
+              "address": "서울특별시 강서구 양천로61길 101",
+              "tel": "02-3665-8797",
+              "fax": "02-3665-0235",
+              "latitude": "37.559397",
+              "longitude": "126.8653386",
+              "homepage": "http://lib.gangseo.seoul.kr/",
+              "closed": "매주 금요일 / 일요일을 제외한 법정공휴일(단, 일요일과 법정공휴일이 겹칠 경우 휴관)",
+              "operatingTime": "어린이자료실=월~목, 토~일 9:00~18:00 / 종합자료실=월~목, 토 9:00~22:00, 일 9:00~18:00 / 학습열람실=월~목, 토~일 7:00~22:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711616",
+              "libName": "초안산숲속 작은도서관",
+              "address": "서울특별시 노원구 덕릉로60길 199",
+              "tel": "02-905-3900",
+              "fax": "-",
+              "latitude": "37.6321723",
+              "longitude": "127.0443699",
+              "homepage": "https://www.nowonlib.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111215",
+              "libName": "하늘도서관",
+              "address": "서울특별시 구로구 구로동로13길 68",
+              "tel": "02-864-9585",
+              "fax": "02-864-9587",
+              "latitude": "37.4874326",
+              "longitude": "126.8809177",
+              "homepage": "https://lib.guro.go.kr",
+              "closed": "매주 화요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~22:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111257",
+              "libName": "해오름작은도서관",
+              "address": "서울특별시 마포구 신촌로26길 10, 2층",
+              "tel": "02-714-8080",
+              "fax": "-",
+              "latitude": "37.5558027",
+              "longitude": "126.9421554",
+              "homepage": "https://mplib.mapo.go.kr/libsmall/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "월~금 9시~18시(점심 시간 13시~14시 이용 불가)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111123",
+              "libName": "해오름도서관",
+              "address": "서울특별시 성북구 성북로4길 52, 주차장 위 지상 2층",
+              "tel": "02-6925-7002",
+              "fax": "02-6442-1081",
+              "latitude": "37.5941774",
+              "longitude": "127.010608",
+              "homepage": "https://www.sblib.seoul.kr/",
+              "closed": "매주 월요일 / 주말을 제외한 법정공휴일 등",
+              "operatingTime": "09~18시(평일, 주말 동일)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111348",
+              "libName": "창4동 공립 작은도서관",
+              "address": "서울특별시 도봉구 노해로 390",
+              "tel": "02-2091-5910",
+              "fax": "-",
+              "latitude": "37.6523",
+              "longitude": "127.051532",
+              "homepage": "http://www.unilib.dobong.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111527",
+              "libName": "항동푸른도서관",
+              "address": "서울특별시 구로구 연동로 290-46",
+              "tel": "02-2613-2022",
+              "fax": "02-2613-2024",
+              "latitude": "37.485826",
+              "longitude": "126.826899",
+              "homepage": "https://lib.guro.go.kr/",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~21:00, 주말 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111442",
+              "libName": "성동구립 청계도서관",
+              "address": "서울특별시 성동구 마장로 141",
+              "tel": "02-2204-7580",
+              "fax": "02-2296-7580",
+              "latitude": "37.567838",
+              "longitude": "127.02552",
+              "homepage": "https://www.sdlib.or.kr/CG/",
+              "closed": "매주 월요일 / 국가공휴일, 임시공휴일(장서 및 시설 점검 등 관장이 필요하다고 인정하는 날)",
+              "operatingTime": "평일/주말 09:00~20:00 (디지털정보실 09:00~18:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111065",
+              "libName": "동대문구정보화도서관",
+              "address": "서울특별시 동대문구 회기로10길 60",
+              "tel": "02-960-1959",
+              "fax": "02-3299-2745",
+              "latitude": "37.5900642",
+              "longitude": "127.047331",
+              "homepage": "https://www.l4d.or.kr/info/index.do",
+              "closed": "매주 월요일 / 법정 공휴일(일요일은 운영), 도서관 사정에 의한 임시 휴관일 (※일요일과 법정 공휴일이 겹칠 경우 휴관)",
+              "operatingTime": "평일 9:00 ~ 22:00   주말 9:00 ~ 18:00 (※1층 어린이유아자료실은 평일/주말 9:00 ~ 18:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111498",
+              "libName": "손기정 어린이도서관",
+              "address": "서울특별시 중구 손기정로 101-1",
+              "tel": "02-2230-2945",
+              "fax": "02-313-2944",
+              "latitude": "37.5556652",
+              "longitude": "126.96455",
+              "homepage": "https://www.junggulib.or.kr",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일",
+              "operatingTime": "평일 09:00~22:00 / 주말 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111473",
+              "libName": "용산꿈나무도서관",
+              "address": "서울특별시 용산구 백범로 329, 3층",
+              "tel": "02-707-0138",
+              "fax": "02-707-0570",
+              "latitude": "37.5385513",
+              "longitude": "126.9654268",
+              "homepage": "https://www.yslibrary.or.kr/dream",
+              "closed": "매주 월요일",
+              "operatingTime": "평일: 09:00~21:00, 주말: 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111274",
+              "libName": "쌍문3동 공립 작은도서관",
+              "address": "서울특별시 도봉구 노해로44길 9",
+              "tel": "02-2091-5902",
+              "fax": "-",
+              "latitude": "37.6489437",
+              "longitude": "127.0279086",
+              "homepage": "http://www.unilib.dobong.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111496",
+              "libName": "쌍문채움도서관",
+              "address": "서울특별시 도봉구 우이천로 340",
+              "tel": "02-998-0910",
+              "fax": "02-998-0917",
+              "latitude": "37.6492052",
+              "longitude": "127.0230667",
+              "homepage": "http://www.unilib.dobong.kr",
+              "closed": "매주 월요일 / 법정 공휴일",
+              "operatingTime": "평일 09:00~20:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711410",
+              "libName": "이문2동 작은도서관",
+              "address": "서울특별시 동대문구 신이문로 27-5",
+              "tel": "02-2171-6503",
+              "fax": "02-3299-2665",
+              "latitude": "37.6033142",
+              "longitude": "127.0651101",
+              "homepage": "https://www.l4d.or.kr/small",
+              "closed": "토요일, 일요일",
+              "operatingTime": "09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111110",
+              "libName": "구립증산도서관",
+              "address": "서울특별시 은평구 증산로5길 6",
+              "tel": "02-307-6030",
+              "fax": "02-307-6020",
+              "latitude": "37.582973",
+              "longitude": "126.907543",
+              "homepage": "https://www.eplib.or.kr/jslib",
+              "closed": "매주 금요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111056",
+              "libName": "강남구립즐거운도서관",
+              "address": "서울특별시 강남구 도곡로77길 23, 4층",
+              "tel": "02-565-7533",
+              "fax": "02-563-7383",
+              "latitude": "37.4997257",
+              "longitude": "127.057818",
+              "homepage": "https://library.gangnam.go.kr/jgwlib",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일",
+              "operatingTime": "일반자료실 및 어린이자료실 (평일)09:00-22:00 / (주말)09:00-18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111003",
+              "libName": "서울특별시교육청강남도서관",
+              "address": "서울특별시 강남구 선릉로116길 45",
+              "tel": "02-3448-4741",
+              "fax": "02-3443-4713",
+              "latitude": "37.5137356",
+              "longitude": "127.046991",
+              "homepage": "http://gnlib.sen.go.kr/",
+              "closed": "매월 첫째주, 셋째주 수요일 / 법정공휴일, 기타 사정으로 도서관장이 정하는 날",
+              "operatingTime": "자료실 평일09:00-18:00 (종합자료실 20:00) 주말09:00-17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111219",
+              "libName": "서경로꿈마루도서관",
+              "address": "서울특별시 성북구 서경로 94-1",
+              "tel": "02-6925-0300",
+              "fax": "02-909-7447",
+              "latitude": "37.6114625",
+              "longitude": "127.013862",
+              "homepage": "https://www.sblib.seoul.kr/",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일(단 일요일이 공휴일인 경우 휴관), 도서관 업무상 필요하여 관장이 지정한 날",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111182",
+              "libName": "수유문화정보도서관",
+              "address": "서울특별시 강북구 삼양로 299",
+              "tel": "02-944-3170",
+              "fax": "02-944-3179",
+              "latitude": "37.6300001",
+              "longitude": "127.017532",
+              "homepage": "https://www.gblib.or.kr/suyu/",
+              "closed": "매월 첫째주, 셋째주 월요일 / 정부지정 공휴일, 특별한 사유로 관장이 필요하다고 인정한 경우",
+              "operatingTime": "자료실: 평일 09:00-18:00, 주말 09:00-17:00 / 열람실: 07:00-22:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711539",
+              "libName": "장충동 작은도서관",
+              "address": "서울특별시 중구 동호로25길 33",
+              "tel": "02-2230-2970",
+              "fax": "02-2278-4676",
+              "latitude": "37.5591619",
+              "longitude": "127.0013427",
+              "homepage": "https://www.junggulib.or.kr",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일",
+              "operatingTime": "평일/주말 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711497",
+              "libName": "청소년 푸르미르 작은도서관",
+              "address": "서울특별시 용산구 이촌로71길 24, 청소년수련관 5층",
+              "tel": "02-2199-6506",
+              "fax": "-",
+              "latitude": "37.5211362",
+              "longitude": "126.9732353",
+              "homepage": "https://www.yslibrary.or.kr/small/index.do",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~20:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711403",
+              "libName": "회나무 작은도서관",
+              "address": "서울특별시 용산구 회나무로13길 58, 1층",
+              "tel": "02-2199-8759",
+              "fax": "-",
+              "latitude": "37.5418503",
+              "longitude": "126.9901255",
+              "homepage": "https://www.yslibrary.or.kr/small",
+              "closed": "매주 토요일, 일요일",
+              "operatingTime": "09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711081",
+              "libName": "동대문구 장안 벚꽃길 작은도서관",
+              "address": "서울특별시 동대문구 장안동 481-2",
+              "tel": "070-8610-0301",
+              "fax": "-",
+              "latitude": "37.576349",
+              "longitude": "127.076761",
+              "homepage": "http://www.l4d.or.kr/library/",
+              "closed": "법정공휴일, 도서관 사정에 의한 임시 휴관일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711251",
+              "libName": "장안1동 작은도서관",
+              "address": "서울특별시 동대문구 장한로26가길 113",
+              "tel": "02-2171-6296",
+              "fax": "02-3299-2655",
+              "latitude": "37.566901",
+              "longitude": "127.0695125",
+              "homepage": "https://www.l4d.or.kr/small",
+              "closed": "토요일, 일요일",
+              "operatingTime": "09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111534",
+              "libName": "제기동감초마을 현진건기념도서관",
+              "address": "서울특별시 동대문구 약령시로9길 45, 4-5층",
+              "tel": "02-928-3141",
+              "fax": "02-928-3143",
+              "latitude": "37.5828181",
+              "longitude": "127.0308679",
+              "homepage": "https://www.l4d.or.kr/jghl",
+              "closed": "매주 금요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~22:00, 주말 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111037",
+              "libName": "강북문화정보도서관",
+              "address": "서울특별시 강북구 오현로 145",
+              "tel": "02-944-3100",
+              "fax": "02-944-3139",
+              "latitude": "37.6248352",
+              "longitude": "127.0360823",
+              "homepage": "https://www.gblib.or.kr/gangbuk/",
+              "closed": "매월 둘째주, 넷째주 월요일 / 정부지정 공휴일, 특별한 사유로 관장이 필요하다고 인정한 경우",
+              "operatingTime": "자료실: 평일 09:00-22:00, 주말 09:00-17:00 / 열람실: 07:00-22:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111131",
+              "libName": "파랑새 작은도서관",
+              "address": "서울특별시 노원구 상계로 118",
+              "tel": "02-2116-2789",
+              "fax": "-",
+              "latitude": "37.6574741",
+              "longitude": "127.0678426",
+              "homepage": "https://www.nowonlib.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711308",
+              "libName": "갈현1동문화의집",
+              "address": "서울특별시 은평구 갈현로 301",
+              "tel": "02-351-5108",
+              "fax": "-",
+              "latitude": "37.62397",
+              "longitude": "126.916586",
+              "homepage": "https://www.eplib.or.kr/intro",
+              "closed": "매주 일요일 / 법정공휴일, 기타 도서관 사정에 의한 임시 휴관일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111309",
+              "libName": "강서구립등빛도서관",
+              "address": "서울특별시 강서구 강서로62길 48",
+              "tel": "02-3664-6990",
+              "fax": "02-3664-8045",
+              "latitude": "37.5624339",
+              "longitude": "126.8423536",
+              "homepage": "http://lib.gangseo.seoul.kr/",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "3층 문헌정보실(일반자료실) : 화~일요일 09:00~22:00 / 2층 어린이자료실 : 화~일요일 09:00 ~ 18:00 / 4층 일반열람실 : 화~일요일 07:00~22:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111532",
+              "libName": "고척열린도서관",
+              "address": "서울특별시 구로구 경인로43길 49, 3~4층",
+              "tel": "02-2615-2006",
+              "fax": "-",
+              "latitude": "37.497619",
+              "longitude": "126.860042",
+              "homepage": "https://lib.guro.go.kr/#/",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~22:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111045",
+              "libName": "관악중앙도서관",
+              "address": "서울특별시 관악구 신림로3길 35",
+              "tel": "02-828-5700",
+              "fax": "02-828-5810",
+              "latitude": "37.4671252",
+              "longitude": "126.9448168",
+              "homepage": "http://lib.gwanak.go.kr/",
+              "closed": "매주 월요일 / 국가공휴일(단, 일요일과 법정공휴일이 겹칠 경우 휴관), 도서관 사정으로 휴관하는 날",
+              "operatingTime": "09시~22시(평일), 9시~17시(주말)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111474",
+              "libName": "강남구립못골한옥어린이도서관",
+              "address": "서울특별시 강남구 자곡로 7길 3",
+              "tel": "02-2226-5930",
+              "fax": "02-2226-5931",
+              "latitude": "37.473163",
+              "longitude": "127.099305",
+              "homepage": "https://library.gangnam.go.kr/hchildlib",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111036",
+              "libName": "광진정보도서관",
+              "address": "서울특별시 광진구 아차산로78길 90",
+              "tel": "02-3437-5092",
+              "fax": "02-3437-0165",
+              "latitude": "37.5510185",
+              "longitude": "127.1105699",
+              "homepage": "http://www.gwangjinlib.seoul.kr/",
+              "closed": "매주 화요일 / 국경일, 일요일을 제외한 국가지정공휴일, 임시공휴일(단, 일요일과 겹치는 경우 휴관), 장서 점검 및 관장이 필요하다고 인정하는 날",
+              "operatingTime": "평일/자료실 09:00~22:00 (어린이실/미디어자료실 ~18:00), 열람실 07:00~22:00, 주말/자료실 09:00~18:00, 열람실 07:00~22:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111344",
+              "libName": "성동구립 성수도서관",
+              "address": "서울특별시 성동구 뚝섬로1길 43",
+              "tel": "02-2204-7590",
+              "fax": "02-462-7590",
+              "latitude": "37.545305",
+              "longitude": "127.04703",
+              "homepage": "https://www.sdlib.or.kr/SS/",
+              "closed": "매주 월요일 / 국가공휴일, 임시공휴일(장서 및 시설 점검 등 관장이 필요하다고 인정하는 날)",
+              "operatingTime": "디지털정보실: 평일 및 주말 09:00~18:00 / 어린이열람실, 유아열람실: 평일 및 주말 09:00~20:00 / 문헌정보실: 평일 및 주말 09:00~20:00 / 일반열람실: 평일 08:00~22:00, 주말 09:00~20:00, 휴관일 09:00~18:00"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

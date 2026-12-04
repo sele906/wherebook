@@ -1,0 +1,151 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[6-9]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11190"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 8,
+        "resultNum": 8,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111083",
+              "libName": "대림도서관",
+              "address": "서울특별시 영등포구 도신로 27",
+              "tel": "02-828-3700",
+              "fax": "02-828-3701",
+              "latitude": "37.5082195",
+              "longitude": "126.9040594",
+              "homepage": "https://www.ydplib.or.kr/drlib",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일: 09:00~22:00, 주말: 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111111",
+              "libName": "문래도서관",
+              "address": "서울특별시 영등포구 문래로20길 49",
+              "tel": "02-2629-8600",
+              "fax": "02-2629-8601",
+              "latitude": "37.5167598",
+              "longitude": "126.8911719",
+              "homepage": "https://www.ydplib.or.kr/mllib",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~22:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111121",
+              "libName": "선유도서관",
+              "address": "서울특별시 영등포구 선유로 43가길 10-8",
+              "tel": "02-2163-0800",
+              "fax": "02-2163-0801",
+              "latitude": "37.5332751",
+              "longitude": "126.8929164",
+              "homepage": "https://www.ydplib.or.kr/sylib",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111550",
+              "libName": "신길도서관",
+              "address": "서울특별시 영등포구 신길로 131",
+              "tel": "02-2165-7700",
+              "fax": "02-2165-7701",
+              "latitude": "37.5047124",
+              "longitude": "126.9099977",
+              "homepage": "https://www.ydplib.or.kr/sclib/index.do",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~22:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111444",
+              "libName": "여의샛강도서관",
+              "address": "서울특별시 영등포구 여의대로24",
+              "tel": "02-2629-2222",
+              "fax": "02-761-0830",
+              "latitude": "37.522317",
+              "longitude": "126.9201153",
+              "homepage": "https://www.ydplib.or.kr/yulib",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~18:00 / 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111530",
+              "libName": "영등포생각공장도서관",
+              "address": "서울특별시 영등포구 문래북로 105, 1-3층",
+              "tel": "02-2069-1893",
+              "fax": "02-2069-1896",
+              "latitude": "37.5202849",
+              "longitude": "126.8933805",
+              "homepage": "https://www.ydplib.or.kr/sglib",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~20:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111536",
+              "libName": "원지공원도서관",
+              "address": "서울특별시 영등포구 도림로47길 23",
+              "tel": "02-849-7990",
+              "fax": "02-849-7996",
+              "latitude": "37.4973598",
+              "longitude": "126.8994129",
+              "homepage": "https://www.ydplib.or.kr/wjlib",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~20:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111018",
+              "libName": "서울특별시교육청영등포평생학습관",
+              "address": "서울특별시 영등포구 버드나루로15길 10",
+              "tel": "02-6712-7500",
+              "fax": "02-2636-1680",
+              "latitude": "37.526074",
+              "longitude": "126.907352",
+              "homepage": "http://ydpllc.sen.go.kr/",
+              "closed": "매월 두번째, 네번째 월요일 / 법정공휴일, 휴관이 필요하다고 인정하는 날",
+              "operatingTime": "자료실 : 평일 9~18시(문헌정보실은 20시), 주말 9~17시 / 학습실 : 11월~2월은 8시~22시(평일, 주말) 3월~10월은 7시~22시(평일, 주말)"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

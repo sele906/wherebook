@@ -1,0 +1,333 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[6-9]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11220"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 21,
+        "resultNum": 21,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111249",
+              "libName": "반포2동 작은도서관",
+              "address": "서울특별시 서초구 신반포로 127",
+              "tel": "02-2155-7635",
+              "fax": "-",
+              "latitude": "37.5045966",
+              "longitude": "126.994483",
+              "homepage": "http://public.seocholib.or.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111136",
+              "libName": "반포1동 작은도서관",
+              "address": "서울특별시 서초구 사평대로 273",
+              "tel": "02-2155-7615",
+              "fax": "-",
+              "latitude": "37.505094",
+              "longitude": "127.013378",
+              "homepage": "http://public.seocholib.or.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111138",
+              "libName": "반포본동 작은도서관",
+              "address": "서울특별시 서초구 신반포로 10",
+              "tel": "02-2155-7577",
+              "fax": "-",
+              "latitude": "37.5004844",
+              "longitude": "126.986094",
+              "homepage": "http://public.seocholib.or.kr/",
+              "closed": "주민센터 임시청사 이전으로 인한 휴관 (2022년 6월~미정)",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111163",
+              "libName": "방배1동 작은도서관",
+              "address": "서울특별시 서초구 효령로29길 43",
+              "tel": "02-2155-7765",
+              "fax": "-",
+              "latitude": "37.4834079",
+              "longitude": "126.994533",
+              "homepage": "http://public.seocholib.or.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111466",
+              "libName": "서이도서관",
+              "address": "서울특별시 서초구 서초대로70길 51",
+              "tel": "02-3471-1337",
+              "fax": "02-3471-1336",
+              "latitude": "37.4920737",
+              "longitude": "127.024938",
+              "homepage": "https://seoi.seocholib.or.kr/",
+              "closed": "매주 월요일 / 법정 공휴일, 임시 공휴일",
+              "operatingTime": "(평일) 09:00~21:00 (주말) 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111224",
+              "libName": "서초1동 작은도서관",
+              "address": "서울특별시 서초구 사임당로 89",
+              "tel": "02-2155-7418",
+              "fax": "-",
+              "latitude": "37.4901402",
+              "longitude": "127.019511",
+              "homepage": "http://public.seocholib.or.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111250",
+              "libName": "서초3동 작은도서관",
+              "address": "서울특별시 서초구 반포대로 58",
+              "tel": "02-3472-7462",
+              "fax": "-",
+              "latitude": "37.4856424",
+              "longitude": "127.011525",
+              "homepage": "http://public.seocholib.or.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111246",
+              "libName": "양재1동 작은도서관",
+              "address": "서울특별시 서초구 바우뫼로 41",
+              "tel": "02-2155-7895",
+              "fax": "-",
+              "latitude": "37.4716481",
+              "longitude": "127.026721",
+              "homepage": "http://public.seocholib.or.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111247",
+              "libName": "반포3동 작은도서관",
+              "address": "서울특별시 서초구 신반포로23길 78",
+              "tel": "02-2155-7670",
+              "fax": "-",
+              "latitude": "37.5119319",
+              "longitude": "127.005989",
+              "homepage": "http://public.seocholib.or.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111142",
+              "libName": "방배2동 책사랑방",
+              "address": "서울특별시 서초구 청두곶길 36",
+              "tel": "02-2155-7794",
+              "fax": "-",
+              "latitude": "37.4797439",
+              "longitude": "126.98551",
+              "homepage": "http://public.seocholib.or.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111236",
+              "libName": "방배도서관",
+              "address": "서울특별시 서초구 방배로 40, 4층",
+              "tel": "02-3471-3993",
+              "fax": "02-3471-3995",
+              "latitude": "37.4803209",
+              "longitude": "126.999037",
+              "homepage": "https://bangbae.seocholib.or.kr/",
+              "closed": "매주 월요일 / 법정공휴일, 임시공휴일 / 2024. 10. 26.(토) 북캠프(서초책있는거리) 행사운영에 따른 임시휴관",
+              "operatingTime": "화-금(09:00-21:00)/토,일(09:00-18:00)"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111141",
+              "libName": "방배본동 작은도서관",
+              "address": "서울특별시 서초구 동광로19길 38",
+              "tel": "02-2155-7734",
+              "fax": "-",
+              "latitude": "37.4941548",
+              "longitude": "126.988822",
+              "homepage": "http://public.seocholib.or.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111251",
+              "libName": "서초4동 작은도서관",
+              "address": "서울특별시 서초구 서운로26길 3",
+              "tel": "02-2155-7512",
+              "fax": "-",
+              "latitude": "37.502619",
+              "longitude": "127.02221",
+              "homepage": "http://public.seocholib.or.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111476",
+              "libName": "서초구립내곡도서관",
+              "address": "서울특별시 서초구 청계산로7길 9-20",
+              "tel": "02-3461-3007",
+              "fax": "-",
+              "latitude": "37.4330582",
+              "longitude": "127.0889946",
+              "homepage": "http://naegok.seocholib.or.kr/",
+              "closed": "매주 월요일 / 법정 공휴일, 임시 공휴일, 도서관장이 필요하다고 인정한 경우",
+              "operatingTime": "(평일) 09:00-22:00 (주말) 09:00-18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111377",
+              "libName": "서초구립반포도서관",
+              "address": "서울특별시 서초구 고무래로 34",
+              "tel": "02-520-8700",
+              "fax": "02-520-8720",
+              "latitude": "37.502493",
+              "longitude": "127.012451",
+              "homepage": "http://www.seocholib.or.kr/",
+              "closed": "매주 월요일 / 법정공휴일, 도서관장이 필요하다고 인정한 경우",
+              "operatingTime": "(평일) 09:00-22:00 (주말) 09:00-18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111531",
+              "libName": "서초구립방배숲환경도서관",
+              "address": "서울특별시 서초구 서초대로 160-7",
+              "tel": "02-537-6001",
+              "fax": "02-537-6002",
+              "latitude": "37.4910405",
+              "longitude": "127.004581",
+              "homepage": "https://forest.seocholib.or.kr",
+              "closed": "매주 금요일 / 법정공휴일, 기타 도서관 사정에 의한 임시 휴관일",
+              "operatingTime": "평일 09:00~22:00, 주말 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111493",
+              "libName": "서초구립양재도서관",
+              "address": "서울특별시 서초구 양재천로 33",
+              "tel": "02-3486-4050",
+              "fax": "02-3486-4060",
+              "latitude": "37.4733508",
+              "longitude": "127.0329122",
+              "homepage": "https://yangjae.seocholib.or.kr/",
+              "closed": "매주 금요일 / 법정공휴일, 기타 도서관 사정에 의해 관장이 정한 날",
+              "operatingTime": "평일(월~목) 09:00~22:00, 주말(토~일) 09:00~20:00 / 2023년 3월 6일(월)부터 정상개관"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111558",
+              "libName": "서초구립우면도서관",
+              "address": "서울특별시 서초구 양재대로2길 110, 4~5층",
+              "tel": "02-3461-0920",
+              "fax": "02-3461-0918",
+              "latitude": "37.4579782",
+              "longitude": "127.0196031",
+              "homepage": "https://umyeon.seocholib.or.kr",
+              "closed": "매주 금요일 / 법정공휴일 및 임시휴관일",
+              "operatingTime": "평일 09:00~21:00, 주말 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111477",
+              "libName": "서초그림책도서관",
+              "address": "서울특별시 서초구 명달로 150",
+              "tel": "02-3471-0995",
+              "fax": "02-3471-0998",
+              "latitude": "37.4904202",
+              "longitude": "127.0049533",
+              "homepage": "https://picturebook.seocholib.or.kr/",
+              "closed": "매주 월요일 / 법정 공휴일, 임시 공휴일",
+              "operatingTime": "(평일) 09:00-21:00 (주말) 09:00-18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111503",
+              "libName": "서초청소년도서관",
+              "address": "서울특별시 서초구 효령로77길 37",
+              "tel": "02-3486-9543",
+              "fax": "02-3486-9548",
+              "latitude": "37.4924089",
+              "longitude": "127.0279393",
+              "homepage": "https://seocho.seocholib.or.kr",
+              "closed": "매주 금요일 / 법정공휴일",
+              "operatingTime": "평일 10:00~22:00, 주말 09:00~20:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111140",
+              "libName": "잠원도서관",
+              "address": "서울특별시 서초구 나루터로 38",
+              "tel": "02-3477-8655",
+              "fax": "02-3477-8656",
+              "latitude": "37.5149648",
+              "longitude": "127.013968",
+              "homepage": "https://jamwon.seocholib.or.kr",
+              "closed": "매주 월요일 / 법정공휴일, 임시공휴일 / 2024. 10. 26.(토) 북캠프(서초책있는거리) 행사운영에 따른 임시휴관",
+              "operatingTime": "(평일) 09:00-21:00 (주말) 09:00-18:00"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

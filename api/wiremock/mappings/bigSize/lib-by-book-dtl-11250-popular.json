@@ -1,0 +1,179 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[6-9]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11250"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 10,
+        "resultNum": 10,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111501",
+              "libName": "강동구립둔촌도서관",
+              "address": "서울특별시 강동구 동남로49길 21-8",
+              "tel": "02-489-6557~8",
+              "fax": "02-489-6559",
+              "latitude": "37.5315801",
+              "longitude": "127.1483305",
+              "homepage": "https://www.gdlibrary.or.kr",
+              "closed": "매주 화요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~18:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111125",
+              "libName": "강동구립강일도서관",
+              "address": "서울특별시 강동구 아리수로93길 9-14, 5층",
+              "tel": "02-427-4004",
+              "fax": "02-427-0588",
+              "latitude": "37.5650504",
+              "longitude": "127.1738009",
+              "homepage": "http://www.gdlibrary.or.kr/gilib",
+              "closed": "매주 화요일 / 법정공휴일(일요일 제외)",
+              "operatingTime": "평일 : 9시 ~ 22시 (어린이자료실 18시, 종합자료실 22시) / 주말  9시 ~17시"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111546",
+              "libName": "강동숲속도서관",
+              "address": "서울특별시 강동구 구천면로 587",
+              "tel": "02-428-1711",
+              "fax": "02-442-9613",
+              "latitude": "37.5512991",
+              "longitude": "127.1634112",
+              "homepage": "https://www.gdlibrary.or.kr",
+              "closed": "매주 화요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~22:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111549",
+              "libName": "강동중앙도서관",
+              "address": "서울특별시 강동구 양재대로84길 63",
+              "tel": "02-470-0423",
+              "fax": "-",
+              "latitude": "37.5408397",
+              "longitude": "127.1405618",
+              "homepage": "https://www.gdlibrary.or.kr",
+              "closed": "매주 월요일 / 법정 공휴일 / 임시휴관일 (사유 발생 시)",
+              "operatingTime": "열린자료실 평일 09:00~22:00, 어린이자료실 평일 09:00~20:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111470",
+              "libName": "강동구립천호도서관",
+              "address": "서울특별시 강동구 성안로 31마길 1, 2층",
+              "tel": "02-488-7223",
+              "fax": "02-488-7225",
+              "latitude": "37.5408046",
+              "longitude": "127.1338987",
+              "homepage": "http://www.gdlibrary.or.kr/chlib",
+              "closed": "매주 월요일 / 법정공휴일(일요일 제외)",
+              "operatingTime": "평일 : 9시 ~ 18시 / 주말 9시 ~17시"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111101",
+              "libName": "강동구립해공도서관",
+              "address": "서울특별시 강동구 올림픽로 702",
+              "tel": "02-478-9656",
+              "fax": "02-478-9658",
+              "latitude": "37.5443685",
+              "longitude": "127.126709",
+              "homepage": "https://www.gdlibrary.or.kr/hg/main",
+              "closed": "매주 화요일 / 법정공휴일(일요일 제외)",
+              "operatingTime": "평일 : 9시 ~ 18시 (종합자료실 22시) / 주말 9시 ~17시"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111004",
+              "libName": "서울특별시교육청강동도서관",
+              "address": "서울특별시 강동구 양재대로116길 57",
+              "tel": "02-2225-9800",
+              "fax": "02-471-8520",
+              "latitude": "37.5385252",
+              "longitude": "127.143756",
+              "homepage": "http://gdlib.sen.go.kr/",
+              "closed": "매월 첫째주, 셋째주 목요일 / 일요일을 제외한 법정공휴일, 기타 관장이 필요하다고 인정하는 날",
+              "operatingTime": "07:00-22:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111548",
+              "libName": "서울특별시교육청강서도서관가양관",
+              "address": "서울특별시 강서구 양천로55길 22",
+              "tel": "02-3219-7043",
+              "fax": "-",
+              "latitude": "37.5652517",
+              "longitude": "126.8502318",
+              "homepage": "https://gylib.sen.go.kr",
+              "closed": "매월 첫째, 셋째 금요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~20:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111176",
+              "libName": "강동구립암사도서관",
+              "address": "서울특별시 강동구 고덕로20길 42",
+              "tel": "02-429-0476",
+              "fax": "02-429-0471",
+              "latitude": "37.5528007",
+              "longitude": "127.1333457",
+              "homepage": "http://www.gdlibrary.or.kr/aslib",
+              "closed": "매주 월요일 / 법정공휴일(일요일 제외)",
+              "operatingTime": "평일 : 9시 ~ 18시 (종합자료실 22시) / 주말 9시 ~17시"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111007",
+              "libName": "서울특별시교육청고덕평생학습관",
+              "address": "서울특별시 강동구 고덕로 295",
+              "tel": "02-6902-2600",
+              "fax": "02-6902-2680",
+              "latitude": "37.5561464",
+              "longitude": "127.157984",
+              "homepage": "http://gdllc.sen.go.kr/",
+              "closed": "매월 둘째주, 넷째주 월요일 / 일요일을 제외한 법정공휴일, 평생학습관 사정으로 인한 임시휴관일",
+              "operatingTime": "07:00~22:00(3월~10월),08:00~22:00(11월~2월)"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

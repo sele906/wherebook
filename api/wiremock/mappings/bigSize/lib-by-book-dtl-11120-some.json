@@ -1,0 +1,67 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[2-5]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11120"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 2,
+        "resultNum": 2,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111110",
+              "libName": "구립증산도서관",
+              "address": "서울특별시 은평구 증산로5길 6",
+              "tel": "02-307-6030",
+              "fax": "02-307-6020",
+              "latitude": "37.582973",
+              "longitude": "126.907543",
+              "homepage": "https://www.eplib.or.kr/jslib",
+              "closed": "매주 금요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711308",
+              "libName": "갈현1동문화의집",
+              "address": "서울특별시 은평구 갈현로 301",
+              "tel": "02-351-5108",
+              "fax": "-",
+              "latitude": "37.62397",
+              "longitude": "126.916586",
+              "homepage": "https://www.eplib.or.kr/intro",
+              "closed": "매주 일요일 / 법정공휴일, 기타 도서관 사정에 의한 임시 휴관일",
+              "operatingTime": "-"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

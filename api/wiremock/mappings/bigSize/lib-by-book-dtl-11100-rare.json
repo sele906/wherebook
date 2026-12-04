@@ -1,0 +1,53 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[01]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11100"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 1,
+        "resultNum": 1,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111274",
+              "libName": "쌍문3동 공립 작은도서관",
+              "address": "서울특별시 도봉구 노해로44길 9",
+              "tel": "02-2091-5902",
+              "fax": "-",
+              "latitude": "37.6489437",
+              "longitude": "127.0279086",
+              "homepage": "http://www.unilib.dobong.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "-"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,487 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[6-9]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11110"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 32,
+        "resultNum": 32,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "711618",
+              "libName": "KB국민은행과 함께하는 나무 작은도서관",
+              "address": "서울특별시 노원구 동일로 1405",
+              "tel": "070-4158-9660",
+              "fax": "-",
+              "latitude": "37.6538195",
+              "longitude": "127.0602181",
+              "homepage": "https://www.nowonlib.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111047",
+              "libName": "노원어린이도서관",
+              "address": "서울특별시 노원구 한글비석로 346",
+              "tel": "02-933-7145",
+              "fax": "02-933-2455",
+              "latitude": "37.6580084",
+              "longitude": "127.076284",
+              "homepage": "https://nowonlib.kr/nowonchild",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일/주말 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711614",
+              "libName": "노원문화원 작은도서관",
+              "address": "서울특별시 노원구 동일로197길 24",
+              "tel": "02-948-1245",
+              "fax": "-",
+              "latitude": "37.6288652",
+              "longitude": "127.0698812",
+              "homepage": "https://www.nowonlib.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111414",
+              "libName": "메아리 작은도서관",
+              "address": "서울특별시 노원구 상계동 735-1",
+              "tel": "02-2116-2863",
+              "fax": "-",
+              "latitude": "37.6530086",
+              "longitude": "127.0580071",
+              "homepage": "https://www.nowonlib.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711612",
+              "libName": "반디 작은도서관",
+              "address": "서울특별시 노원구 동일로227길 97",
+              "tel": "02-2116-2909",
+              "fax": "-",
+              "latitude": "37.6667588",
+              "longitude": "127.0515649",
+              "homepage": "https://www.nowonlib.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111135",
+              "libName": "수락 작은도서관",
+              "address": "서울특별시 노원구 덕릉로 859",
+              "tel": "02-2116-2809",
+              "fax": "-",
+              "latitude": "37.6729446",
+              "longitude": "127.0832056",
+              "homepage": "https://www.nowonlib.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111085",
+              "libName": "월계도서관",
+              "address": "서울특별시 노원구 월계로 319",
+              "tel": "02-991-0871",
+              "fax": "02-991-0882",
+              "latitude": "37.6286048",
+              "longitude": "127.0561075",
+              "homepage": "https://nowonlib.kr/wolgye",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일(단, 일요일과 법정공휴일이 겹칠 경우 휴관) / 노동절(5월 1일) 휴관",
+              "operatingTime": "-"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711616",
+              "libName": "초안산숲속 작은도서관",
+              "address": "서울특별시 노원구 덕릉로60길 199",
+              "tel": "02-905-3900",
+              "fax": "-",
+              "latitude": "37.6321723",
+              "longitude": "127.0443699",
+              "homepage": "https://www.nowonlib.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711044",
+              "libName": "하늘 작은도서관",
+              "address": "서울특별시 노원구 노원로17길 56",
+              "tel": "02-2116-2689",
+              "fax": "-",
+              "latitude": "37.6421154",
+              "longitude": "127.0687082",
+              "homepage": "https://www.nowonlib.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "141619",
+              "libName": "한내지혜의숲도서관",
+              "address": "서울특별시 노원구 마들로 86",
+              "tel": "02-979-7420",
+              "fax": "02-979-7421",
+              "latitude": "37.6217338",
+              "longitude": "127.0676414",
+              "homepage": "https://www.nowonlib.kr",
+              "closed": "매주 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~18:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711611",
+              "libName": "해솔 작은도서관",
+              "address": "서울특별시 노원구 한글비석로 434",
+              "tel": "02-2116-2849",
+              "fax": "-",
+              "latitude": "37.6629508",
+              "longitude": "127.0693628",
+              "homepage": "https://www.nowonlib.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "311034",
+              "libName": "노원구청 종합자료실",
+              "address": "서울특별시 노원구 노해로 437",
+              "tel": "02-2116-4245",
+              "fax": "-",
+              "latitude": "37.6541639",
+              "longitude": "127.0566603",
+              "homepage": "https://www.nowonlib.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711613",
+              "libName": "가온 작은도서관",
+              "address": "서울특별시 노원구 노원로 530",
+              "tel": "02-2116-2959",
+              "fax": "-",
+              "latitude": "37.6612653",
+              "longitude": "127.0602534",
+              "homepage": "https://www.nowonlib.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711615",
+              "libName": "상계숲속 작은도서관",
+              "address": "서울특별시 노원구 동일로227길 106",
+              "tel": "02-3391-7889",
+              "fax": "-",
+              "latitude": "37.6694488",
+              "longitude": "127.0504336",
+              "homepage": "https://www.nowonlib.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111484",
+              "libName": "월계어린이도서관",
+              "address": "서울특별시 노원구 월계로42길 9",
+              "tel": "070-4238-5148",
+              "fax": "02-909-4274",
+              "latitude": "37.6216809",
+              "longitude": "127.0531766",
+              "homepage": "https://nowonlib.kr/wolgyechild",
+              "closed": "매주 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~18:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711606",
+              "libName": "책이랑친구랑 작은도서관",
+              "address": "서울특별시 노원구 노원로1길 68",
+              "tel": "02-2116-2539",
+              "fax": "-",
+              "latitude": "37.6213072",
+              "longitude": "127.0833653",
+              "homepage": "https://www.nowonlib.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111519",
+              "libName": "하계어린이도서관",
+              "address": "서울특별시 노원구 공릉로58가길 13, 2층",
+              "tel": "02-979-7644~5",
+              "fax": "-",
+              "latitude": "37.6360746",
+              "longitude": "127.0729493",
+              "homepage": "https://nowonlib.kr/hagyechild",
+              "closed": "매주 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~18:00, 토 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711617",
+              "libName": "한내행복발전소 작은도서관",
+              "address": "서울특별시 노원구 마들로3길 13",
+              "tel": "070-4206-0061",
+              "fax": "-",
+              "latitude": "37.6273402",
+              "longitude": "127.0618582",
+              "homepage": "https://www.nowonlib.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 10:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111415",
+              "libName": "한울 작은도서관",
+              "address": "서울특별시 노원구 한글비석로 487",
+              "tel": "02-2116-2929",
+              "fax": "-",
+              "latitude": "37.6645511",
+              "longitude": "127.0638272",
+              "homepage": "https://www.nowonlib.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "741562",
+              "libName": "향기나무도서관",
+              "address": "서울특별시 노원구 노원로 331, 1층",
+              "tel": "02-2116-4448",
+              "fax": "-",
+              "latitude": "37.6464986",
+              "longitude": "127.0688377",
+              "homepage": "https://www.nowonlib.kr",
+              "closed": "매주 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~18:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111022",
+              "libName": "서울특별시교육청노원평생학습관",
+              "address": "서울특별시 노원구 동일로204길 13",
+              "tel": "02-979-1741",
+              "fax": "02-977-9182",
+              "latitude": "37.6393958",
+              "longitude": "127.067748",
+              "homepage": "http://nwllc.sen.go.kr/",
+              "closed": "매월 둘째주, 넷째주 월요일 / 법정공휴일(토, 일요일과 겹칠 경우 휴관), 휴관이 필요하다고 인정하는 날",
+              "operatingTime": "[평일] 문헌정보실09:00~20:00, 어린이실,디지털실 09:00~18:00 [주말] 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111512",
+              "libName": "공릉행복도서관",
+              "address": "서울특별시 노원구 동일로179길 22",
+              "tel": "02-976-3820",
+              "fax": "02-976-3819",
+              "latitude": "37.6223104",
+              "longitude": "127.0727525",
+              "homepage": "https://www.nowonlib.kr",
+              "closed": "매주 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~18:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711603",
+              "libName": "꿈꾸는 작은도서관",
+              "address": "서울특별시 노원구 석계로 59",
+              "tel": "02-2116-2419",
+              "fax": "-",
+              "latitude": "37.6199215",
+              "longitude": "127.0629832",
+              "homepage": "https://www.nowonlib.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111485",
+              "libName": "불암도서관",
+              "address": "서울특별시 노원구 중계로 106",
+              "tel": "02-935-0721",
+              "fax": "070-4275-1724",
+              "latitude": "37.6452276",
+              "longitude": "127.0825682",
+              "homepage": "https://nowonlib.kr/buram",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~20:00, 주말 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111307",
+              "libName": "상계도서관",
+              "address": "서울특별시 노원구 동일로243길 57",
+              "tel": "02-3391-7882",
+              "fax": "02-3391-0990",
+              "latitude": "37.6784183",
+              "longitude": "127.0518501",
+              "homepage": "https://nowonlib.kr/sanggye",
+              "closed": "매월 둘째, 넷째 월요일 / 일요일을 제외한 법정공휴일(단, 일요일과 법정공휴일이 겹칠 경우 휴관, 노동절(5월 1일) 휴관) (*자세한 사항 홈페이지 공지사항 참고)",
+              "operatingTime": "9:00~22:00 * 자세한 운영 시간은 홈페이지를 참고해 주세요."
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711607",
+              "libName": "열린 작은도서관",
+              "address": "서울특별시 노원구 공릉로55길 88",
+              "tel": "02-2116-2609",
+              "fax": "02-950-0059",
+              "latitude": "37.6319985",
+              "longitude": "127.0678584",
+              "homepage": "https://www.nowonlib.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711609",
+              "libName": "책사랑 북카페",
+              "address": "서울특별시 노원구 한글비석로 279",
+              "tel": "02-2116-2659",
+              "fax": "-",
+              "latitude": "37.652546",
+              "longitude": "127.0775036",
+              "homepage": "https://www.nowonlib.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111131",
+              "libName": "파랑새 작은도서관",
+              "address": "서울특별시 노원구 상계로 118",
+              "tel": "02-2116-2789",
+              "fax": "-",
+              "latitude": "37.6574741",
+              "longitude": "127.0678426",
+              "homepage": "https://www.nowonlib.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711610",
+              "libName": "푸른숲 작은도서관",
+              "address": "서울특별시 노원구 동일로 1633, 3층",
+              "tel": "070-7701-0702",
+              "fax": "-",
+              "latitude": "37.6798498",
+              "longitude": "127.0548843",
+              "homepage": "https://www.nowonlib.kr/",
+              "closed": "매주 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00 ~ 18:00 / 토요일 9:00 ~ 17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111239",
+              "libName": "화랑도서관",
+              "address": "서울특별시 노원구 노원로1나길 10",
+              "tel": "02-973-1318",
+              "fax": "02-976-1318",
+              "latitude": "37.6214718",
+              "longitude": "127.083021",
+              "homepage": "https://nowonlib.kr/hwarang",
+              "closed": "매주 월요일 / 법정공휴일",
+              "operatingTime": "평일 09:00~20:00, 주말 09:00~17:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711605",
+              "libName": "도란도란 작은도서관",
+              "address": "서울특별시 노원구 동일로186길 3-24",
+              "tel": "02-2116-2509",
+              "fax": "-",
+              "latitude": "37.6248286",
+              "longitude": "127.0738422",
+              "homepage": "https://www.nowonlib.kr/",
+              "closed": "매주 토요일, 일요일 / 법정공휴일",
+              "operatingTime": "평일 09:00 ~ 18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "111058",
+              "libName": "노원중앙도서관",
+              "address": "서울특별시 노원구 노원로34길 43",
+              "tel": "02-950-0050",
+              "fax": "02-950-0059",
+              "latitude": "37.6610613",
+              "longitude": "127.0649973",
+              "homepage": "https://nowonlib.kr/jungang",
+              "closed": "매월 첫째, 셋째 월요일 / 일요일을 제외한 법정공휴일(단, 일요일과 법정공휴일이 겹칠 경우 휴관, 노동절(5월 1일) 휴관) /  12월 31일(수) 전산시스템 점검으로 단축운영",
+              "operatingTime": "9:00~22:00  * 자세한 운영 시간은 홈페이지를 참고해 주세요"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

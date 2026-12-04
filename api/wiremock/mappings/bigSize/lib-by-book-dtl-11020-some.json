@@ -1,0 +1,67 @@
+{
+  "priority": 3,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": {
+        "matches": ".*[2-5]$"
+      },
+      "region": {
+        "equalTo": "11"
+      },
+      "dtl_region": {
+        "equalTo": "11020"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "delayDistribution": {
+      "type": "lognormal",
+      "median": 500,
+      "sigma": 0.4
+    },
+    "jsonBody": {
+      "response": {
+        "pageNo": "1",
+        "pageSize": "500",
+        "numFound": 2,
+        "resultNum": 2,
+        "libs": [
+          {
+            "lib": {
+              "libCode": "111498",
+              "libName": "손기정 어린이도서관",
+              "address": "서울특별시 중구 손기정로 101-1",
+              "tel": "02-2230-2945",
+              "fax": "02-313-2944",
+              "latitude": "37.5556652",
+              "longitude": "126.96455",
+              "homepage": "https://www.junggulib.or.kr",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일",
+              "operatingTime": "평일 09:00~22:00 / 주말 09:00~18:00"
+            }
+          },
+          {
+            "lib": {
+              "libCode": "711539",
+              "libName": "장충동 작은도서관",
+              "address": "서울특별시 중구 동호로25길 33",
+              "tel": "02-2230-2970",
+              "fax": "02-2278-4676",
+              "latitude": "37.5591619",
+              "longitude": "127.0013427",
+              "homepage": "https://www.junggulib.or.kr",
+              "closed": "매주 월요일 / 일요일을 제외한 법정공휴일",
+              "operatingTime": "평일/주말 09:00~18:00"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
