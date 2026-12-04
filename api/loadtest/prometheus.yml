@@ -1,7 +1,8 @@
 global:
-  scrape_interval: 5s
+  scrape_interval: 5s            # 5초마다 한 번씩 가져와라
+
 scrape_configs:
-  - job_name: wherebook
-    metrics_path: /actuator/prometheus
+  - job_name: wherebook          # 이 수집 작업의 이름 (그래프에서 구분용)
+    metrics_path: /actuator/prometheus   # 이 주소에 숫자가 있다
     static_configs:
-      - targets: ['app:8081']
+      - targets: ['app:8081']    # 이 서버로 가라

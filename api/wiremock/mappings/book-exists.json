@@ -6,7 +6,8 @@
   "response": {
     "status": 200,
     "headers": { "Content-Type": "application/json" },
+    "transformers": ["response-template"],
     "delayDistribution": { "type": "lognormal", "median": 500, "sigma": 0.4 },
-    "jsonBody": { "response": { "result": { "hasBook": "Y", "loanAvailable": "Y" } } }
+    "body": "{\"response\":{\"result\":{\"hasBook\":\"{{pickRandom 'Y' 'N' 'N'}}\",\"loanAvailable\":\"{{pickRandom 'Y' 'Y' 'N'}}\"}}}"
   }
 }
