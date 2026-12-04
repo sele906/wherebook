@@ -19,8 +19,9 @@ public class RouteService {
     private final RouteMapper routeMapper;
     private final HoldingService holdingService;
 
-    // 대출 상태 확인 한 라운드에 묻는 도서관 수 (RoutePlanner 최대 방문 수와 같게)
-    private static final int LIBS_PER_ROUND = 3;
+    // 대출 상태 확인 첫 라운드에 묻는 도서관 수 (RoutePlanner 최대 방문 수와 같게)
+    // 다음 라운드부터는 2배씩 늘림
+    private static final int FIRST_ROUND_LIBS = 3;
 
     /*
      * 동선 계산 흐름
@@ -157,9 +158,10 @@ public class RouteService {
 
     /*
      * 대출 상태를 필요한 만큼만 조회
-     * - 요청한 책을 많이 가진 도서관 → 가까운 도서관 순으로 한 라운드에 LIBS_PER_ROUND곳씩 확인
+     * - 요청한 책을 많이 가진 도서관 → 가까운 도서관 순으로 첫 라운드 FIRST_ROUND_LIBS곳 확인
      * - 책마다 대출 가능처를 하나 찾으면 그 책은 더 묻지 않음
      * - 못 찾은 책은 그 책을 가진 도서관을 전부 확인할 때까지 계속 (희귀한 책도 놓치지 않음)
+     * - 라운드는 차례대로라, 어디서나 대출 중인 책 때문에 길어지지 않게 라운드마다 2배씩 (3 → 6 → 12 …)
      */
     private void checkUntilFound(
             Map<String, Set<String>> booksByLib,
@@ -176,6 +178,8 @@ public class RouteService {
         // 대출 가능처를 찾은 책
         Set<String> found = new HashSet<>();
 
+        int roundLibs = FIRST_ROUND_LIBS;
+
         while (true) {
 
             // 이번 라운드에 확인할 책×도서관
@@ -184,7 +188,7 @@ public class RouteService {
 
             for (String libCode : libOrder) {
 
-                if (libCount == LIBS_PER_ROUND) { break; }
+                if (libCount == roundLibs) { break; }
 
                 boolean picked = false;
 
@@ -206,6 +210,8 @@ public class RouteService {
                     found.add(s.getIsbn13());
                 }
             }
+
+            roundLibs *= 2;
         }
     }
 
