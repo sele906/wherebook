@@ -19,12 +19,15 @@ public class RouteService {
     private final RouteMapper routeMapper;
     private final HoldingService holdingService;
 
+    // 대출 상태 확인 한 라운드에 묻는 도서관 수 (RoutePlanner 최대 방문 수와 같게)
+    private static final int LIBS_PER_ROUND = 3;
+
     /*
      * 동선 계산 흐름
      * 1. 반경 내 도서관·지역 조회 (RouteMapper)
      * 2. 책별 소장 도서관 (HoldingService.getHoldingLibCodes → holding_region/library 캐시)
-     * 3. 책×도서관 대출 여부 (HoldingService.getLoanStatuses → book_status 캐시)
-     * 4. 경로 계산 (RoutePlanner)
+     * 3. 책×도서관 대출 여부, 필요한 만큼만 (HoldingService.getLoanStatuses → book_status 캐시)
+     * 4. 경로 계산 (RoutePlanner) → 경로 도서관의 미확인 책만 추가 확인 후 한 번 더 계산
      */
     public RouteResponse getCalcRoute(RouteRequest request) {
 
@@ -55,86 +58,85 @@ public class RouteService {
             }
         }
 
-        // 3. 반경 내 도서관 코드 수집 (중복 제거)
-        Set<String> candidateLibraryCodes = new HashSet<>();
-
+        // 3. 도서관 코드로 정보 조회 (반경 내 도서관인지 확인할 때도 사용)
+        Map<String, CandidateLibrary> libByCode = new HashMap<>();
         for (CandidateLibrary lib : libraries) {
-            String libCode = lib.getLibCode();
-            candidateLibraryCodes.add(libCode);
+            libByCode.put(lib.getLibCode(), lib);
         }
 
-        // 4. 도서관별 소장 ISBN 목록
-        // 반경 내 도서관에서 찾은 대출가능 ISBN 목록
-        Map<String, Set<String>> availableByLibrary = new HashMap<>();
+        // 4. 빌릴 책들의 소장 도서관 조회
+        // 4-1. 중복 ISBN 제거
+        List<String> uniqueIsbns = borrowList.stream().distinct().toList();
 
-//        availableByLibrary 예시
+        // 소장 도서관 캐시 조회
+        Map<String, List<String>> holdings = holdingService.getHoldingLibCodes(uniqueIsbns, new ArrayList<>(regions));
+
+        // 4-2. 반경 내 도서관별로 요청한 책 중 소장한 책
+        Map<String, Set<String>> booksByLib = new HashMap<>();
+
+//        booksByLib 예시
 //        A 도서관 -> isbn A, isbn B , ...
 //        B 도서관 -> isbn B, isbn C , ...
-//        C 도서관 -> isbn C, ...
 
+        for (String isbn : uniqueIsbns) {
+            for (String libCode : holdings.getOrDefault(isbn, List.of())) {
+                // 사용자 반경 내 도서관만 확인
+                if (!libByCode.containsKey(libCode)) { continue; }
+                booksByLib.computeIfAbsent(libCode, k -> new LinkedHashSet<>()).add(isbn);
+            }
+        }
+
+        // 5. 대출 상태 조회 (필요한 만큼만)
+        Map<BookLib, LoanStatus> statuses = new HashMap<>();
+        Set<BookLib> checked = new HashSet<>();
+
+        checkUntilFound(booksByLib, libByCode, statuses, checked);
+
+        // 6. 경우의 수 + 경로 계산
+        Map<String, Set<String>> availableByLibrary = toAvailableByLibrary(statuses);
+        RoutePlan plan = RoutePlanner.plan(request.getLatitude(), request.getLongitude(), libByCode, availableByLibrary);
+
+        // 7. 정해진 경로의 도서관에서 아직 확인 안 한 책을 마저 확인
+        // 예) 책 A를 X 도서관에서 찾아서 Y에는 안 물어봤는데, 경로가 Y로 정해진 경우
+        Set<String> routeLibs = new HashSet<>();
+        if (plan.single() != null) { routeLibs.add(plan.single().libCode()); }
+        for (RoutePlan.PlannedStop stop : plan.stops()) { routeLibs.add(stop.libCode()); }
+
+        Set<BookLib> extraKeys = uncheckedKeys(routeLibs, booksByLib, checked);
+
+        if (!extraKeys.isEmpty()) {
+            fetchStatuses(extraKeys, statuses, checked);
+
+            // 새로 찾은 책까지 넣어서 한 번만 다시 계산 (다시 확인하진 않음)
+            availableByLibrary = toAvailableByLibrary(statuses);
+            plan = RoutePlanner.plan(request.getLatitude(), request.getLongitude(), libByCode, availableByLibrary);
+        }
+
+        // 8. ISBN별 대출 상태 분류
         // 반경 내에 소장은 하지만 전부 대출 중인 ISBN
         List<String> isbnsOnLoanNearby = new ArrayList<>();
 
         // 반경 내 도서관에서 찾지 못한 ISBN 목록
         List<String> isbnsnotFoundNearbyNearby = new ArrayList<>();
 
-        // 5. 빌릴 책들 조회
-        // 5-1. 중복 ISBN 제거
-        List<String> uniqueIsbns = borrowList.stream().distinct().toList();
-
-        // 소장 도서관 캐시 조회
-        Map<String, List<String>> holdings = holdingService.getHoldingLibCodes(uniqueIsbns, new ArrayList<>(regions));
-
-        // 5-2. 대출 상태 조회 대상 생성
-        Set<BookLib> keys = new HashSet<>();
-
-        for (String isbn : uniqueIsbns) {
-            List<String> libCodes = holdings.getOrDefault(isbn, List.of());
-
-            for (String libCode : libCodes) {
-                // 사용자 반경 내 도서관만 확인
-                if (!candidateLibraryCodes.contains(libCode)) { continue; }
-                keys.add(new BookLib(isbn, libCode));
-            }
-        }
-
-        // 대출 상태 캐시 조회
-        Map<BookLib, LoanStatus> statuses = holdingService.getLoanStatuses(keys);
-
-        // 5-3. ISBN별 대출 상태 분류
         for (String isbn : uniqueIsbns) {
 
             boolean availableNearby = false;
             boolean heldNearby = false;
 
-            List<String> libCodes = holdings.getOrDefault(isbn, List.of());
+            for (LoanStatus s : statuses.values()) {
 
-            // 중복 도서관 코드 제거
-            for (String libCode : new LinkedHashSet<>(libCodes)) {
-
-                if (!candidateLibraryCodes.contains(libCode)) continue;
-
-                BookLib key = new BookLib(isbn, libCode);
-
-                // 이미 요청한 대출 상태 조회 결과
-                LoanStatus s = statuses.get(key);
-
-                if (s == null || !s.isBookExists()) { continue; }
+                if (!isbn.equals(s.getIsbn13()) || !s.isBookExists()) { continue; }
 
                 heldNearby = true;
 
                 if (s.isLoanAvailable()) {
-
-                    // 도서관별 대출 가능한 ISBN 저장
-                    availableByLibrary
-                            .computeIfAbsent(libCode, k -> new HashSet<>())
-                            .add(isbn);
-
                     availableNearby = true;
+                    break;
                 }
             }
 
-            // 모든 도서관을 확인한 뒤 책 분류
+            // 대출 가능처를 못 찾은 책은 소장 도서관을 전부 확인한 상태
             if (!availableNearby) {
                 if (heldNearby) {
                     isbnsOnLoanNearby.add(isbn);
@@ -144,15 +146,6 @@ public class RouteService {
             }
         }
 
-        // 도서관 코드로 정보 조회
-        Map<String, CandidateLibrary> libByCode = new HashMap<>();
-        for (CandidateLibrary lib : libraries) {
-            libByCode.put(lib.getLibCode(), lib);
-        }
-
-        //경우의 수 + 경로 계산
-        RoutePlan plan = RoutePlanner.plan(request.getLatitude(), request.getLongitude(), libByCode, availableByLibrary);
-
         return toResponse(
                 plan,
                 libByCode,
@@ -160,6 +153,108 @@ public class RouteService {
                 isbnsnotFoundNearbyNearby,
                 plan.uncoveredBooks()
         );
+    }
+
+    /*
+     * 대출 상태를 필요한 만큼만 조회
+     * - 요청한 책을 많이 가진 도서관 → 가까운 도서관 순으로 한 라운드에 LIBS_PER_ROUND곳씩 확인
+     * - 책마다 대출 가능처를 하나 찾으면 그 책은 더 묻지 않음
+     * - 못 찾은 책은 그 책을 가진 도서관을 전부 확인할 때까지 계속 (희귀한 책도 놓치지 않음)
+     */
+    private void checkUntilFound(
+            Map<String, Set<String>> booksByLib,
+            Map<String, CandidateLibrary> libByCode,
+            Map<BookLib, LoanStatus> statuses,
+            Set<BookLib> checked
+    ) {
+        List<String> libOrder = new ArrayList<>(booksByLib.keySet());
+        libOrder.sort(
+                Comparator.comparingInt((String code) -> booksByLib.get(code).size()).reversed()
+                        .thenComparingDouble(code -> distanceOf(libByCode.get(code)))
+        );
+
+        // 대출 가능처를 찾은 책
+        Set<String> found = new HashSet<>();
+
+        while (true) {
+
+            // 이번 라운드에 확인할 책×도서관
+            Set<BookLib> keys = new LinkedHashSet<>();
+            int libCount = 0;
+
+            for (String libCode : libOrder) {
+
+                if (libCount == LIBS_PER_ROUND) { break; }
+
+                boolean picked = false;
+
+                for (String isbn : booksByLib.get(libCode)) {
+                    BookLib key = new BookLib(isbn, libCode);
+                    if (found.contains(isbn) || checked.contains(key)) { continue; }
+                    keys.add(key);
+                    picked = true;
+                }
+
+                if (picked) { libCount++; }
+            }
+
+            // 모든 책을 찾았거나, 못 찾은 책의 도서관을 전부 확인함
+            if (keys.isEmpty()) { break; }
+
+            for (LoanStatus s : fetchStatuses(keys, statuses, checked).values()) {
+                if (s.isBookExists() && s.isLoanAvailable()) {
+                    found.add(s.getIsbn13());
+                }
+            }
+        }
+    }
+
+    // 조회하고 결과·확인 여부 기록 (실패한 항목도 다시 묻지 않음)
+    private Map<BookLib, LoanStatus> fetchStatuses(
+            Set<BookLib> keys,
+            Map<BookLib, LoanStatus> statuses,
+            Set<BookLib> checked
+    ) {
+        checked.addAll(keys);
+        Map<BookLib, LoanStatus> result = holdingService.getLoanStatuses(keys);
+        statuses.putAll(result);
+        return result;
+    }
+
+    // 경로 도서관이 가진 책 중 아직 확인 안 한 것
+    private Set<BookLib> uncheckedKeys(
+            Set<String> libCodes,
+            Map<String, Set<String>> booksByLib,
+            Set<BookLib> checked
+    ) {
+        Set<BookLib> keys = new LinkedHashSet<>();
+
+        for (String libCode : libCodes) {
+            for (String isbn : booksByLib.getOrDefault(libCode, Set.of())) {
+                BookLib key = new BookLib(isbn, libCode);
+                if (!checked.contains(key)) { keys.add(key); }
+            }
+        }
+        return keys;
+    }
+
+    // 도서관별 대출 가능한 ISBN
+    private Map<String, Set<String>> toAvailableByLibrary(Map<BookLib, LoanStatus> statuses) {
+
+        Map<String, Set<String>> availableByLibrary = new HashMap<>();
+
+        for (LoanStatus s : statuses.values()) {
+            if (s.isBookExists() && s.isLoanAvailable()) {
+                availableByLibrary
+                        .computeIfAbsent(s.getLibCode(), k -> new HashSet<>())
+                        .add(s.getIsbn13());
+            }
+        }
+        return availableByLibrary;
+    }
+
+    private double distanceOf(CandidateLibrary lib) {
+        return lib.getDistance() == null ? Double.MAX_VALUE : lib.getDistance();
     }
 
     private RouteResponse toResponse(

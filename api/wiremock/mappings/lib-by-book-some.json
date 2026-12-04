@@ -1,0 +1,79 @@
+{
+  "priority": 2,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": { "matches": ".*[2-5]$" }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "delayDistribution": { "type": "lognormal", "median": 500, "sigma": 0.4 },
+    "jsonBody": { "response": {
+      "pageNo": "1",
+      "pageSize": "100",
+      "numFound": 4,
+      "resultNum": 4,
+      "libs": [
+        {
+          "lib": {
+            "libCode": "111021",
+            "libName": "서울특별시교육청종로도서관",
+            "address": "서울특별시 종로구 사직로9길 15-14",
+            "tel": "02-721-0707",
+            "fax": "02-737-1707",
+            "latitude": "37.5764744",
+            "longitude": "126.966457",
+            "homepage": "http://jnlib.sen.go.kr/",
+            "closed": "매월 둘째주, 넷째주 월요일 / 법정공휴일, 도서관 운영상 도서관장이 필요하다고 지정한 날",
+            "operatingTime": "(평일) 어문학실, 인문사회과학실 09시~20시 / 자연과학정보실 09시~18시 / 인왕관 09시~18시 / 자율학습실 07시~22시(3~10월), 08시~22시(11~2월)  (주말) 어문학실, 인문사회과학실 09시~17시 / 자연과학정보실 09시~17시 / 자율학습실 07~22시(3~10월), 08시~22시(11~2월)  매달 2, 4번째 월요일 정기 휴관일"
+          }
+        },
+        {
+          "lib": {
+            "libCode": "111314",
+            "libName": "서울도서관",
+            "address": "서울특별시 중구 세종대로 110",
+            "tel": "02-2133-0300",
+            "fax": "02-2133-0390",
+            "latitude": "37.5663245",
+            "longitude": "126.977752",
+            "homepage": "http://lib.seoul.go.kr/",
+            "closed": "매주 월요일 / 공휴일",
+            "operatingTime": "화~금 09:00~21:00 / 토,일 09:00~18:00"
+          }
+        },
+        {
+          "lib": {
+            "libCode": "111290",
+            "libName": "새싹작은도서관",
+            "address": "서울특별시 서대문구 통일로27길 19",
+            "tel": "02-330-8663",
+            "fax": "-",
+            "latitude": "37.5831264",
+            "longitude": "126.9483956",
+            "homepage": "http://lib.sdm.or.kr",
+            "closed": "매주 토요일, 일요일 / 법정공휴일",
+            "operatingTime": "월~금 09:00~18:00 (점심시간 12:00~13:00)"
+          }
+        },
+        {
+          "lib": {
+            "libCode": "111280",
+            "libName": "꿈이있는작은도서관",
+            "address": "서울특별시 서대문구 통일로34길 27",
+            "tel": "02-330-8453",
+            "fax": "-",
+            "latitude": "37.5860669",
+            "longitude": "126.9493506",
+            "homepage": "http://lib.sdm.or.kr",
+            "closed": "매주 토요일, 일요일 / 법정공휴일",
+            "operatingTime": "월~금 09:00~18:00 (점심시간 12:00~13:00)"
+          }
+        }
+      ]
+    }}
+  }
+}

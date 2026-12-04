@@ -1,0 +1,17 @@
+{
+  "priority": 2,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/bookExist",
+    "queryParameters": {
+      "isbn13": { "matches": ".*[0-4]$" },
+      "libCode": { "matches": ".*[0-3]$" }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "delayDistribution": { "type": "lognormal", "median": 500, "sigma": 0.4 },
+    "jsonBody": { "response": { "result": { "hasBook": "Y", "loanAvailable": "N" } } }
+  }
+}

@@ -1,4 +1,5 @@
 {
+  "priority": 5,
   "request": {
     "method": "GET",
     "urlPath": "/api/bookExist"
@@ -6,8 +7,7 @@
   "response": {
     "status": 200,
     "headers": { "Content-Type": "application/json" },
-    "transformers": ["response-template"],
     "delayDistribution": { "type": "lognormal", "median": 500, "sigma": 0.4 },
-    "body": "{\"response\":{\"result\":{\"hasBook\":\"{{pickRandom 'Y' 'N' 'N'}}\",\"loanAvailable\":\"{{pickRandom 'Y' 'Y' 'N'}}\"}}}"
+    "jsonBody": { "response": { "result": { "hasBook": "Y", "loanAvailable": "Y" } } }
   }
 }

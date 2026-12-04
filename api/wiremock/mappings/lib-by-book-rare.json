@@ -1,0 +1,37 @@
+{
+  "priority": 1,
+  "request": {
+    "method": "GET",
+    "urlPath": "/api/libSrchByBook",
+    "queryParameters": {
+      "isbn": { "matches": ".*[01]$" }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "delayDistribution": { "type": "lognormal", "median": 500, "sigma": 0.4 },
+    "jsonBody": { "response": {
+      "pageNo": "1",
+      "pageSize": "100",
+      "numFound": 1,
+      "resultNum": 1,
+      "libs": [
+        {
+          "lib": {
+            "libCode": "111279",
+            "libName": "문화촌작은도서관",
+            "address": "서울특별시 서대문구 세검정로4길 32",
+            "tel": "02-330-8991",
+            "fax": "-",
+            "latitude": "37.5937421",
+            "longitude": "126.9496787",
+            "homepage": "http://lib.sdm.or.kr",
+            "closed": "매주 토요일, 일요일 / 법정공휴일",
+            "operatingTime": "월~금 09:00~18:00 (점심시간 12:00~13:00)"
+          }
+        }
+      ]
+    }}
+  }
+}
