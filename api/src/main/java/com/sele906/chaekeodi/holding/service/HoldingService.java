@@ -6,6 +6,7 @@ import com.sele906.chaekeodi.cache.policy.CachePolicy;
 import com.sele906.chaekeodi.cache.support.SingleFlight;
 import com.sele906.chaekeodi.common.exception.BadRequestException;
 import com.sele906.chaekeodi.common.exception.ExternalApiException;
+import com.sele906.chaekeodi.common.exception.ServiceBusyException;
 import com.sele906.chaekeodi.external.data4library.Data4LibraryClient;
 import com.sele906.chaekeodi.holding.domain.*;
 import com.sele906.chaekeodi.holding.mapper.HoldingMapper;
@@ -18,6 +19,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 
 import jakarta.annotation.PreDestroy;
 import java.util.concurrent.*;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.*;
 
@@ -34,7 +36,19 @@ public class HoldingService {
     private final SingleFlight singleFlight;
 
     // 외부 API 동시 호출 최대 20개
+    private static final int POOL_SIZE = 20;
+
+    // 대기열이 이만큼 밀려 있으면 새 외부 API 작업을 받지 않고 503
+    // 20스레드 × 호출 약 0.5초 ≈ 초당 40건 → 200건이면 약 5초치 (대기 제한 10초 안에 끝날 양)
+    private static final int BUSY_QUEUE_SIZE = 200;
+
+    // 대기열 최대 길이 (안전장치: 위 확인 뒤 한 요청이 한 번에 올리는 작업까지 감안)
+    private static final int MAX_QUEUE_SIZE = 1000;
+
     private final ExecutorService pool;
+
+    // 대기열 길이 확인용 (pool은 지표 수집용으로 감싼 것)
+    private final ThreadPoolExecutor executor;
 
     public HoldingService(TransactionTemplate tx, BookMapper bookMapper, HoldingMapper holdingMapper,
                           Data4LibraryClient client, SingleFlight singleFlight, MeterRegistry meterRegistry) {
@@ -43,9 +57,31 @@ public class HoldingService {
         this.holdingMapper = holdingMapper;
         this.client = client;
         this.singleFlight = singleFlight;
+
+        // 대기열 길이 제한 (newFixedThreadPool은 대기열이 무제한이라 요청이 몰리면 수천 개 쌓임)
+        this.executor = new ThreadPoolExecutor(
+                POOL_SIZE, POOL_SIZE, 0L, TimeUnit.MILLISECONDS,
+                new LinkedBlockingQueue<>(MAX_QUEUE_SIZE));
+
         // meterRegistry가 주입된 뒤에 풀을 감싸야 d4l-pool 지표가 등록됨 (필드 초기화에선 아직 null)
-        this.pool = ExecutorServiceMetrics.monitor(
-                meterRegistry, Executors.newFixedThreadPool(20), "d4l-pool");
+        this.pool = ExecutorServiceMetrics.monitor(meterRegistry, executor, "d4l-pool");
+    }
+
+    // 대기열이 밀려 있으면 외부 API 작업을 올리기 전에 바로 거절 (일부만 올리고 실패하지 않게)
+    // 책 상세처럼 한 번에 끝나는 조회용. 동선 계산은 RouteService가 동시 계산 수로 제한
+    private void checkNotBusy() {
+        if (executor.getQueue().size() >= BUSY_QUEUE_SIZE) {
+            throw new ServiceBusyException("요청이 많아 처리할 수 없습니다. 잠시 후 다시 시도해 주세요.");
+        }
+    }
+
+    // 풀에 작업 올리기 (대기열이 꽉 차 거절되면 503)
+    private <T> CompletableFuture<T> submit(Supplier<T> task) {
+        try {
+            return CompletableFuture.supplyAsync(task, pool);
+        } catch (RejectedExecutionException e) {
+            throw new ServiceBusyException("요청이 많아 처리할 수 없습니다. 잠시 후 다시 시도해 주세요.", e);
+        }
     }
 
     @PreDestroy
@@ -298,7 +334,7 @@ public class HoldingService {
         return latestDate;
     }
 
-    // ISBN별 소장 도서관 목록 조회
+    // ISBN별 소장 도서관 목록 조회 (동선 계산 전용, 받을지는 RouteService가 동시 계산 수로 판단)
     public Map<String, List<String>> getHoldingLibCodes(List<String> isbns, List<Region> regions) {
 
         if (isbns == null || isbns.isEmpty() || regions == null || regions.isEmpty()) {
@@ -306,11 +342,23 @@ public class HoldingService {
         }
 
         // 캐시가 없는 지역만 시도 단위로 API 호출 후 DB 갱신
-        // 책마다 기다리지 않고 모든 책×시도 작업을 먼저 올린 뒤 한 번만 대기
-        List<CompletableFuture<Void>> futures = new ArrayList<>();
+        // 1. 책별로 다시 받아야 하는 시도
+        Map<String, Set<String>> staleByIsbn = new LinkedHashMap<>();
 
         for (String isbn : new LinkedHashSet<>(isbns)) {
-            futures.addAll(startSidoRefreshes(isbn, regions));
+            Set<String> sidos = staleSidos(isbn, regions);
+            if (!sidos.isEmpty()) {
+                staleByIsbn.put(isbn, sidos);
+            }
+        }
+
+        // 2. 책마다 기다리지 않고 모든 책×시도 작업을 먼저 올린 뒤 한 번만 대기
+        List<CompletableFuture<Void>> futures = new ArrayList<>();
+
+        for (var entry : staleByIsbn.entrySet()) {
+            for (String regionCode : entry.getValue()) {
+                futures.add(submitSidoRefresh(entry.getKey(), regionCode));
+            }
         }
 
         await(CompletableFuture.allOf(futures.toArray(new CompletableFuture[0])));
@@ -368,10 +416,11 @@ public class HoldingService {
         }
 
         //대출상태 여러개 호출 > 스레드풀 사용O
+        // 동선 계산 중간 라운드에서 거절하지 않도록 여기선 대기열을 확인하지 않음 (RouteService가 시작 시 판단)
         Map<BookLib, CompletableFuture<LoanStatus>> misses = new LinkedHashMap<>();
 
         for (BookLib key : missKeys) {
-            misses.put(key, CompletableFuture.supplyAsync(() -> fetchOnce(key), pool));
+            misses.put(key, submit(() -> fetchOnce(key)));
         }
 
         // 저장 끝난 결과 수집
@@ -423,38 +472,34 @@ public class HoldingService {
      * - 시도 전체를 받았으니 그 시도의 구 전체를 조회 완료로 기록
      * 책 상세(searchLibByBook)는 반경이 작아 구 단위(startRegionRefreshes)를 그대로 사용
      */
-    private List<CompletableFuture<Void>> startSidoRefreshes(String isbn13, List<Region> regions) {
+    private Set<String> staleSidos(String isbn13, List<Region> regions) {
 
-        List<CompletableFuture<Void>> futures = new ArrayList<>();
+        Set<String> staleSidos = new LinkedHashSet<>();
 
-        if (regions == null || regions.isEmpty()) { return futures; }
+        if (regions == null || regions.isEmpty()) { return staleSidos; }
 
         // 최근 30일 내 확인한 구
         Set<Region> fresh = holdingMapper.findFreshRegions(isbn13, regions, CachePolicy.HOLDING.freshSince());
 
         // 만료된 구가 있는 시도
-        Set<String> staleSidos = new LinkedHashSet<>();
         for (Region region : regions) {
             if (!fresh.contains(region)) {
                 staleSidos.add(region.getRegionCode());
             }
         }
+        return staleSidos;
+    }
 
-        for (String regionCode : staleSidos) {
-
-            CompletableFuture<Void> future = CompletableFuture.runAsync(() ->
-                    singleFlight.run("holding-sido:" + isbn13 + ":" + regionCode, () -> {
-                        refreshSido(isbn13, regionCode);
-                        return null;
-                    }), pool).exceptionally(e -> {
-                log.warn("소장 조회 실패, 건너뜀 isbn={} region={}", isbn13, regionCode, e);
-                return null;
-            });
-
-            futures.add(future);
-        }
-
-        return futures;
+    private CompletableFuture<Void> submitSidoRefresh(String isbn13, String regionCode) {
+        return submit(() ->
+                singleFlight.run("holding-sido:" + isbn13 + ":" + regionCode, () -> {
+                    refreshSido(isbn13, regionCode);
+                    return (Void) null;
+                })
+        ).exceptionally(e -> {
+            log.warn("소장 조회 실패, 건너뜀 isbn={} region={}", isbn13, regionCode, e);
+            return null;
+        });
     }
 
     private void refreshSido(String isbn13, String regionCode) {
@@ -514,12 +559,20 @@ public class HoldingService {
         // 최근 30일 내 확인한 지역
         Set<Region> fresh = holdingMapper.findFreshRegions(isbn13, regions, CachePolicy.HOLDING.freshSince());
 
-        // 캐시가 없거나 만료된 지역만 조회
+        // 캐시가 없거나 만료된 지역
+        List<Region> stale = new ArrayList<>();
         for (Region region : new LinkedHashSet<>(regions)) {
+            if (!fresh.contains(region)) { stale.add(region); }
+        }
 
-            if (fresh.contains(region)) { continue; }
+        // 외부 호출이 필요할 때만, 올리기 전에 대기열 확인
+        if (!stale.isEmpty()) {
+            checkNotBusy();
+        }
 
-            CompletableFuture<Void> future = CompletableFuture.runAsync(() ->
+        for (Region region : stale) {
+
+            CompletableFuture<Void> future = submit(() ->
 
             singleFlight.run("holding:" + isbn13 + ":" + region.getRegionCode() + ":" + region.getDtlRegionCode(),
                     () -> {
@@ -528,7 +581,7 @@ public class HoldingService {
                         // 이중 확인: 앞사람이 방금 저장했으면 그 값을 그대로 사용
                         //  db 한번더 조회하게 해서 불필요한 api 호출 줄이기
                         if (holdingMapper.findFreshRegions(isbn13, List.of(region), CachePolicy.HOLDING.freshSince()).contains(region)) {
-                            return null;
+                            return (Void) null;
                         }
 
                         List<HoldingLibraryItem> items = client.fetchLibByBookInRegion(isbn13,region);
@@ -550,10 +603,10 @@ public class HoldingService {
 
                         });
 
-                        return null;
+                        return (Void) null;
 
                     }
-            ), pool).exceptionally(e -> {
+            )).exceptionally(e -> {
                 log.warn("소장 조회 실패, 건너뜀 isbn={} region={}", isbn13, region, e);
                 return null;
             });

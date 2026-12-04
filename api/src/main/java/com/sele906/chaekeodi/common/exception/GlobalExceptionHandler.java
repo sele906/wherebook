@@ -13,12 +13,14 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
  * 2. 요청은 맞는데 찾는 게 없나?                → 404 ResponseNotFoundException
  * 3. 지금 상태라서 안 되나? (상태가 바뀌면 성공) → 409 ConflictException
  * 4. 외부 API가 실패했거나 응답이 이상한가?      → 502 ExternalApiException
- * 5. 우리 코드 버그                             → 500 (따로 안 잡음)
+ * 5. 요청이 몰려 외부 API 대기열이 밀렸나?       → 503 ServiceBusyException
+ * 6. 우리 코드 버그                             → 500 (따로 안 잡음)
  *
  * 헷갈릴 때
  * - 400 vs 404: 값만 보고 틀린 걸 알면 400, 조회해 봐야 없는 걸 알면 404
  * - 404 vs 502: 외부 API가 정상적으로 "없다"고 하면 404, 답을 못 하거나 이상하면 502
  * - 400 vs 409: 언제 보내도 실패하면 400, 상태가 바뀌면 성공하면 409
+ * - 409 vs 503: 이 요청의 상태 문제면 409, 서버 전체가 바빠서면 503
  */
 @Slf4j
 @RestControllerAdvice
@@ -44,6 +46,21 @@ public class GlobalExceptionHandler {
                 "EXTERNAL_API_ERROR",
                 e.getMessage()
         );
+    }
+
+    // 외부 API 대기열이 밀림 → 503 (잠시 후 다시 시도)
+    @ExceptionHandler(ServiceBusyException.class)
+    public ResponseEntity<ErrorResponse> serviceBusy(ServiceBusyException e) {
+
+        log.warn("요청 거절: {}", e.getMessage());
+
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                .header("Retry-After", "5")
+                .body(new ErrorResponse(
+                        HttpStatus.SERVICE_UNAVAILABLE.value(),
+                        "SERVICE_BUSY",
+                        e.getMessage()
+                ));
     }
 
     // 형식은 맞지만 없음 (책·도서관) → 404

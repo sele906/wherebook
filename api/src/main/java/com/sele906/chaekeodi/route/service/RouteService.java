@@ -1,6 +1,7 @@
 package com.sele906.chaekeodi.route.service;
 
 import com.sele906.chaekeodi.common.exception.BadRequestException;
+import com.sele906.chaekeodi.common.exception.ServiceBusyException;
 import com.sele906.chaekeodi.holding.domain.LoanStatus;
 import com.sele906.chaekeodi.holding.domain.Region;
 import com.sele906.chaekeodi.holding.service.HoldingService;
@@ -11,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
+import java.util.concurrent.Semaphore;
 
 @Service
 @RequiredArgsConstructor
@@ -22,6 +24,13 @@ public class RouteService {
     // 대출 상태 확인 첫 라운드에 묻는 도서관 수 (RoutePlanner 최대 방문 수와 같게)
     // 다음 라운드부터는 2배씩 늘림
     private static final int FIRST_ROUND_LIBS = 3;
+
+    // 동시에 계산하는 동선 수 제한
+    // 캐시 없는 동선 1건 ≈ 외부 호출 약 94건, 외부 API 스레드풀은 초당 약 40건
+    // → 3건이면 약 280건, 7초치라 대기 제한(10초) 안에 끝남
+    // 대기열 길이는 뒤에 올라올 대출 여부 라운드를 몰라서 시작 시 판단 기준으로 쓰지 않음
+    private static final int MAX_CONCURRENT_ROUTES = 3;
+    private final Semaphore routeSlots = new Semaphore(MAX_CONCURRENT_ROUTES);
 
     /*
      * 동선 계산 흐름
@@ -35,6 +44,21 @@ public class RouteService {
         if (request.getLatitude() == null || request.getLongitude() == null) {
             throw new BadRequestException("경로 계산에는 위치 정보가 필요합니다.");
         }
+
+        // 동시에 계산 중인 동선이 가득 차면 시작하기 전에 바로 거절 (503)
+        // 받은 요청은 중간 라운드에서 거절하지 않고 끝까지 처리
+        if (!routeSlots.tryAcquire()) {
+            throw new ServiceBusyException("요청이 많아 처리할 수 없습니다. 잠시 후 다시 시도해 주세요.");
+        }
+
+        try {
+            return calcRoute(request);
+        } finally {
+            routeSlots.release();
+        }
+    }
+
+    private RouteResponse calcRoute(RouteRequest request) {
 
         List<String> borrowList = request.getIsbns();
 
