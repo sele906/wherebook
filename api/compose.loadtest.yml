@@ -26,7 +26,9 @@ services:
     ports:
       - "9090:8080"
     volumes:
-      - ./wiremock:/home/wiremock
+      - ./wiremock/__files:/home/wiremock/__files
+      - ./wiremock/mappings/commons:/home/wiremock/mappings/commons
+      - ./wiremock/mappings/${WIREMOCK_SET:-small}:/home/wiremock/mappings/set
 
   db:
     image: postgis/postgis:18-3.6
