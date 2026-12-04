@@ -9,7 +9,7 @@ import { loadRoute } from './loadRoute';
  * 불러오지 못했거나 빌릴 수 있는 곳이 없으면 기준 위치만 있는 지도.
  */
 export default async function RouteMap({ base, isbnKey, radiusKm }) {
-    const data = await loadRoute(isbnKey, base.latitude, base.longitude, radiusKm);
+    const { data } = await loadRoute(isbnKey, base.latitude, base.longitude, radiusKm);
     const route = data?.allAvailableBooksRoute;
     const single = route?.stops.length === 1 ? null : data?.bestSingleLibrary;
 

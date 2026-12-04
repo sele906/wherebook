@@ -13,7 +13,7 @@ const countFormat = new Intl.NumberFormat('ko-KR');
  * 기준 위치는 항상 글자로 (지도 칩이 생기기 전까지 여기서 보여줌). 실패하면 "선택한 5권 · …".
  */
 export default async function RouteHeadText({ base, isbnKey, radiusKm, selectedCount }) {
-    const data = await loadRoute(isbnKey, base.latitude, base.longitude, radiusKm);
+    const { data } = await loadRoute(isbnKey, base.latitude, base.longitude, radiusKm);
 
     let summary;
     if (!data) {

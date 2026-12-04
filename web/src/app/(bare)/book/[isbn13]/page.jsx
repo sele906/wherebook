@@ -12,6 +12,7 @@ import LoanBadge, { LoanBadgeSkeleton } from '@/components/LoanBadge';
 import { LoadingArea } from '@/components/Skeleton';
 import { getBase } from '@/lib/base';
 import { getMyBorrowList } from '@/lib/borrowList';
+import { BUSY_MESSAGE, isServiceBusy } from '@/lib/busyMessage';
 import { isValidIsbn13 } from '@/lib/ids';
 import { RADIUS_STEPS_KM, baseKey, describeBase, formatKm, readRadiusKm } from '@/lib/location';
 import { toHttps } from '@/lib/url';
@@ -181,6 +182,7 @@ export default async function BookPage({ params, searchParams }) {
 
 async function Holdings({ base, isbn13, radiusKm, checkLoan }) {
     let data = null;
+    let busy = false;
     try {
         data = await searchLibrariesByBook(isbn13, {
             latitude: base.latitude,
@@ -189,12 +191,13 @@ async function Holdings({ base, isbn13, radiusKm, checkLoan }) {
         });
     } catch (e) {
         if (!(e instanceof ApiError)) throw e;
+        busy = isServiceBusy(e);
     }
 
     if (!data) {
         return (
             <Notice
-                title="소장 도서관을 불러오지 못했어요"
+                title={busy ? BUSY_MESSAGE : '소장 도서관을 불러오지 못했어요'}
                 action={
                     // 같은 주소를 새로 불러오도록 <a> (JS 없이도 동작)
                     <a href={bookHref(isbn13, radiusKm)} className={styles.secondary}>

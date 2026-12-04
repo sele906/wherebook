@@ -196,6 +196,7 @@
     margin: 0;
     font-size: var(--text-base);
     color: var(--text-2);
+    white-space: pre-line; /* 문구 안의 \n 줄바꿈 (BUSY_MESSAGE) */
 }
 
 /* Secondary 버튼 */

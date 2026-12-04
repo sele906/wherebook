@@ -26,9 +26,10 @@ export function searchLibraries({
 }
 
 // 지도 핀용 도서관 — GET /api/libraries/pins
-// 목록과 같은 조건(검색어·지역·기준 위치·반경)에서 페이지 없이 가까운 순 최대 500곳. 응답 모양은 목록과 같음
+// 목록과 같은 조건(검색어·지역·기준 위치·반경)에서 페이지 없이 가까운 순 최대 500곳.
+// 응답은 목록과 다름: 핀에 필요한 필드만 있고(전화·홈페이지·운영시간 없음) page·size도 없음
 // (totalCount가 libraries 수보다 크면 500곳에서 잘린 것)
-/** @returns {Promise<import("./types").LibrarySearchResponse>} */
+/** @returns {Promise<import("./types").LibraryMapSearchResponse>} */
 export function searchLibraryPins({ keyword, regionCode, dtlRegionCode, latitude, longitude, radius } = {}) {
   return apiGet("/api/libraries/pins", {
     keyword,

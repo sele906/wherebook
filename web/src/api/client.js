@@ -5,10 +5,12 @@
 const API_URL = typeof window === "undefined" ? process.env.API_URL : "";
 
 export class ApiError extends Error {
-  constructor(status, message) {
+  constructor(status, message, code = null) {
     super(message);
     this.name = "ApiError";
     this.status = status; // 네트워크 오류면 0
+    // 백엔드 ErrorResponse.code (예: SERVICE_BUSY, RESOURCE_CONFLICT). 본문이 없거나 네트워크 오류면 null
+    this.code = code;
   }
 }
 
@@ -32,9 +34,9 @@ async function request(path, params, init) {
   }
 
   if (!response.ok) {
-    // 백엔드 ErrorResponse { status, message }
+    // 백엔드 ErrorResponse { status, code, message }
     const body = await response.json().catch(() => null);
-    throw new ApiError(response.status, body?.message ?? response.statusText);
+    throw new ApiError(response.status, body?.message ?? response.statusText, body?.code ?? null);
   }
 
   // 204 No Content 등 본문이 없으면 null

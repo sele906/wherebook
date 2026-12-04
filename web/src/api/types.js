@@ -79,6 +79,23 @@
  */
 
 /**
+ * @typedef {Object} LibraryMapSearchItem  지도 핀용 (목록 항목보다 필드가 적음)
+ * @property {string} libCode
+ * @property {string} name
+ * @property {string} address
+ * @property {number|null} latitude
+ * @property {number|null} longitude
+ * @property {string} dtlRegionCode
+ * @property {number|null} distance  단위 m. 좌표 없이 검색하면 null
+ */
+
+/**
+ * @typedef {Object} LibraryMapSearchResponse
+ * @property {LibraryMapSearchItem[]} libraries  가까운 순 최대 500곳
+ * @property {number} totalCount  조건에 맞는 전체 수 (libraries 수보다 크면 잘린 것)
+ */
+
+/**
  * @typedef {Object} Library
  * @property {string} libCode
  * @property {string} name

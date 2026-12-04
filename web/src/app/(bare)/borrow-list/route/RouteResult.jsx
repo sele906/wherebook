@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { PendingLink } from '@/components/PendingNav';
+import { BUSY_MESSAGE } from '@/lib/busyMessage';
 import { formatDistance, formatKm } from '@/lib/location';
 
 import BookLine from './BookLine';
@@ -37,13 +38,13 @@ function distanceText(km) {
 }
 
 export default async function RouteResult({ base, isbnKey, radiusKm, retryHref, widenHref, widenKm }) {
-    const data = await loadRoute(isbnKey, base.latitude, base.longitude, radiusKm);
+    const { data, busy } = await loadRoute(isbnKey, base.latitude, base.longitude, radiusKm);
 
     if (!data) {
         return (
             <div className={styles.result}>
                 <Notice
-                    title="동선을 계산하지 못했어요"
+                    title={busy ? BUSY_MESSAGE : '동선을 계산하지 못했어요'}
                     action={
                         // 같은 주소를 새로 불러오도록 <a> (JS 없이도 동작)
                         <a href={retryHref} className={styles.secondary}>
