@@ -18,10 +18,11 @@ if (!dashboardPath || !from || !to || !outPath) {
 const step = Number(stepArg || 5);
 const prometheus = promArg || 'http://localhost:9091';
 
-// Grafana v2 스키마(spec.elements)와 예전 스키마(panels) 둘 다 지원
+// Grafana v2 스키마(spec.elements 또는 최상위 elements)와 예전 스키마(panels) 모두 지원
 function panelsOf(dashboard) {
-  if (dashboard.spec && dashboard.spec.elements) {
-    return Object.values(dashboard.spec.elements).map(e => ({
+  const elements = dashboard.spec?.elements || dashboard.elements;
+  if (elements) {
+    return Object.values(elements).map(e => ({
       title: e.spec.title,
       exprs: (e.spec.data?.spec?.queries || []).map(q => q.spec?.query?.spec?.expr).filter(Boolean),
     }));
