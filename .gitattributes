@@ -1,2 +1,0 @@
-# GitHub 언어 통계에서 제외: 부하테스트 도구가 만든 리포트
-api/loadtest/report/*.html linguist-generated
