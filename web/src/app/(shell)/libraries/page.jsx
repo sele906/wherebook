@@ -51,7 +51,7 @@ const MAX_PAGES = 25;
 const numberFormat = new Intl.NumberFormat('ko-KR');
 
 export const metadata = {
-    title: '내 주변 도서관 | 책어디',
+    title: '내 주변 도서관',
     robots: { index: false, follow: true },
 };
 

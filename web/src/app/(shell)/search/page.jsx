@@ -40,7 +40,7 @@ export async function generateMetadata({ searchParams }) {
     const q = readQuery((await searchParams).q);
 
     return {
-        title: q ? `‘${q}’ 검색 결과 - 책어디` : '책 검색 - 책어디',
+        title: q ? `‘${q}’ 검색 결과` : '책 검색',
         robots: { index: false, follow: true },
     };
 }

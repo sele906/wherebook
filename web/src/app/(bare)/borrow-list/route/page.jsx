@@ -34,7 +34,7 @@ import styles from './page.module.css';
  */
 
 export const metadata = {
-    title: '동선 추천 | 책어디',
+    title: '동선 추천',
     // 사람마다 다른 개인 화면이라 색인하지 않음
     robots: { index: false, follow: false },
 };

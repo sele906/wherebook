@@ -23,7 +23,11 @@ const notoSansKr = Noto_Sans_KR({
 });
 
 export const metadata = {
-    title: '책어디 - 내 주변 도서관 책 찾기',
+    // 하위 페이지는 페이지 이름만 적으면 "페이지 이름 - 책어디"로 붙는다
+    title: {
+        template: '%s - 책어디',
+        default: '책어디 - 내 주변 도서관 책 찾기',
+    },
     description: '도서관 검색 서비스',
     // 로고 파일은 public/logo/ 에 모아둠 (원본 디자인 파일은 assets/logo/)
     icons: {

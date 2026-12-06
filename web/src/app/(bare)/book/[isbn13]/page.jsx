@@ -84,7 +84,7 @@ export async function generateMetadata({ params }) {
           `《${main}》 소장 도서관과 대출 가능 여부를 확인해 보세요.`;
 
     return {
-        title: `${main} - ${book.authors} | 책어디`,
+        title: `${main} (${book.authors})`,
         description,
         openGraph: {
             title: main,

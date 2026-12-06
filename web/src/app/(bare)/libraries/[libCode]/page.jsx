@@ -62,7 +62,7 @@ export async function generateMetadata({ params }) {
     const description = `${library.name} — ${library.address}. 운영시간, 휴관일, 연락처와 길찾기를 확인해 보세요.`;
 
     return {
-        title: `${library.name} | 책어디`,
+        title: library.name,
         description,
         openGraph: { title: library.name, description, type: 'website' },
     };

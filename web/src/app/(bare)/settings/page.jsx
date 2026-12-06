@@ -19,7 +19,7 @@ import styles from './page.module.css';
  */
 
 export const metadata = {
-    title: '설정 - 책어디',
+    title: '설정',
     robots: { index: false },
 };
 

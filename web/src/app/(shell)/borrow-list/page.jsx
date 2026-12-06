@@ -18,7 +18,7 @@ import styles from './page.module.css';
  * TODO: 반경 고르기 — 동선 짜기가 생기면 반경이 의미가 생김. 지금은 기본 반경만 글자로 보여줌.
  */
 export const metadata = {
-    title: '빌릴 책 | 책어디',
+    title: '빌릴 책',
     // 사람마다 다른 개인 목록이라 색인하지 않음
     robots: { index: false, follow: false },
 };
