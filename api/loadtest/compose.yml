@@ -1,13 +1,17 @@
+# 경로는 이 파일(loadtest/) 기준, 빌드 context는 api/ 루트
+# name 고정: 폴더 이름(loadtest)을 따라가면 grafana-data 볼륨이 새로 생겨 대시보드가 사라짐
+name: api
+
 services:
   app:
     build:
-      context: .
-      dockerfile: Dockerfile
+      context: ..
+      dockerfile: loadtest/Dockerfile
     ports:
       - "8080:8080"
       - "127.0.0.1:8081:8081"
     env_file:
-        - .env.test
+        - ../.env.test
     environment:
       SPRING_PROFILES_ACTIVE: test
       LIBRARY_API_BASE_URL: http://wiremock:8080/api
@@ -26,23 +30,23 @@ services:
     ports:
       - "9090:8080"
     volumes:
-      - ./wiremock/__files:/home/wiremock/__files
-      - ./wiremock/mappings/commons:/home/wiremock/mappings/commons
-      - ./wiremock/mappings/${WIREMOCK_SET:-small}:/home/wiremock/mappings/set
+      - ../wiremock/__files:/home/wiremock/__files
+      - ../wiremock/mappings/commons:/home/wiremock/mappings/commons
+      - ../wiremock/mappings/${WIREMOCK_SET:-small}:/home/wiremock/mappings/set
 
   db:
     image: postgis/postgis:18-3.6
     env_file:
-      - .env.test
+      - ../.env.test
     ports:
       - "127.0.0.1:5434:5432"
     volumes:
-      - ./loadtest/db-dump/full_dump.sql:/docker-entrypoint-initdb.d/01-full_dump.sql:ro
+      - ./db-dump/full_dump.sql:/docker-entrypoint-initdb.d/01-full_dump.sql:ro
 
   prometheus:
     image: prom/prometheus
     volumes:
-      - ./loadtest/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
     ports:
       - "127.0.0.1:9091:9090"
 
