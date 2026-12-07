@@ -3,4 +3,4 @@
 *.jar binary
 
 # GitHub 언어 통계에서 제외: 부하테스트 도구가 만든 리포트
-/loadtest/report/*.html linguist-generated
+/loadtest/cache/report/*.html linguist-generated

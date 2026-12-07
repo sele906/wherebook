@@ -1,0 +1,19 @@
+PS C:\IT\project\bookpin\api>  (Invoke-RestMethod -Uri "http://localhost:9091/api/v1/query" -Body $params).data.result | ConvertTo-Json -Depth 5
+{
+    "metric":  {
+                   "__name__":  "http_server_requests_seconds_count",
+                   "application":  "wherebook",
+                   "error":  "CompletionException",
+                   "exception":  "CompletionException",
+                   "instance":  "app:8081",
+                   "job":  "wherebook",
+                   "method":  "POST",
+                   "outcome":  "SERVER_ERROR",
+                   "status":  "500",
+                   "uri":  "/api/route"
+               },
+    "value":  [
+                  1796371429,
+                  "319"
+              ]
+}

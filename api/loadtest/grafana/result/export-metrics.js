@@ -5,7 +5,7 @@
 //   node loadtest/grafana/export-metrics.js <dashboard.json> <from ISO> <to ISO> <out.json> [stepSeconds=5] [prometheusUrl]
 // 예:
 //   node loadtest/grafana/export-metrics.js loadtest/grafana/route-miss-large-data-dashboard.json \
-//     2026-12-04T07:58:56Z 2026-12-04T08:03:56Z loadtest/route/bigSize/06-load-test-route-miss/metrics.json
+//     2026-12-04T07:58:56Z 2026-12-04T08:03:56Z loadtest/grafana/result/export/miss-export-metrics.json
 
 const fs = require('fs');
 const path = require('path');

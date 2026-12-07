@@ -1,0 +1,259 @@
+PS C:\IT\project\bookpin\api> Get-Content loadtest\stampede\stampede.js | docker run --rm -i --network api_default -e TARGET=loan grafana/k6 run -
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+
+     execution: local
+        script: -
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 10m30s max duration (incl. graceful stop):
+              * burst: 1 iterations for each of 50 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 50      90.381726/s
+    checks_succeeded...: 100.00% 50 out of 50
+    checks_failed......: 0.00%   0 out of 50
+
+    ✓ 200
+
+    HTTP
+    http_req_duration..............: avg=548.24ms min=545.39ms med=548.17ms max=551.14ms p(90)=550.23ms p(95)=550.76ms
+      { expected_response:true }...: avg=548.24ms min=545.39ms med=548.17ms max=551.14ms p(90)=550.23ms p(95)=550.76ms
+    http_req_failed................: 0.00%  0 out of 50
+    http_reqs......................: 50     90.381726/s
+
+    EXECUTION
+    iteration_duration.............: avg=550.35ms min=546.26ms med=550.43ms max=552.7ms  p(90)=552.29ms p(95)=552.38ms
+    iterations.....................: 50     90.381726/s
+
+    NETWORK
+    data_received..................: 13 kB  23 kB/s
+    data_sent......................: 5.8 kB 11 kB/s
+
+
+
+
+running (00m00.6s), 00/50 VUs, 50 complete and 0 interrupted iterations
+burst ✓ [ 100% ] 50 VUs  00m00.6s/10m0s  50/50 iters, 1 per VU
+PS C:\IT\project\bookpin\api> curl.exe --% -X POST http://localhost:9090/__admin/requests/count -d "{\"method\":\"GET\",\"urlPath\":\"/api/bookExist\"}"
+{
+  "count" : 1,
+  "requestJournalDisabled" : false
+}
+
+PS C:\IT\project\bookpin\api> Get-Content loadtest\stampede\stampede.js | docker run --rm -i --network api_default -e TARGET=detail grafana/k6 run -
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+
+     execution: local
+        script: -
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 10m30s max duration (incl. graceful stop):
+              * burst: 1 iterations for each of 50 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 50      79.674992/s
+    checks_succeeded...: 100.00% 50 out of 50
+    checks_failed......: 0.00%   0 out of 50
+
+    ✓ 200
+
+    HTTP
+    http_req_duration..............: avg=599.28ms min=546.27ms med=610.82ms max=623.77ms p(90)=621.27ms p(95)=622.82ms
+      { expected_response:true }...: avg=599.28ms min=546.27ms med=610.82ms max=623.77ms p(90)=621.27ms p(95)=622.82ms
+    http_req_failed................: 0.00%  0 out of 50
+    http_reqs......................: 50     79.674992/s
+
+    EXECUTION
+    iteration_duration.............: avg=601.55ms min=549.27ms med=612.23ms max=625.76ms p(90)=624.06ms p(95)=624.44ms
+    iterations.....................: 50     79.674992/s
+
+    NETWORK
+    data_received..................: 50 kB  79 kB/s
+    data_sent......................: 4.4 kB 6.9 kB/s
+
+
+
+
+running (00m00.6s), 00/50 VUs, 50 complete and 0 interrupted iterations
+burst ✓ [ 100% ] 50 VUs  00m00.6s/10m0s  50/50 iters, 1 per VU
+PS C:\IT\project\bookpin\api> curl.exe --% -X POST http://localhost:9090/__admin/requests/count -d "{\"method\":\"GET\",\"urlPath\":\"/api/srchDtlList\"}"
+{
+  "count" : 1,
+  "requestJournalDisabled" : false
+}
+
+PS C:\IT\project\bookpin\api> Get-Content loadtest\stampede\stampede.js | docker run --rm -i --network api_default -e TARGET=callno grafana/k6 run -
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+
+     execution: local
+        script: -
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 10m30s max duration (incl. graceful stop):
+              * burst: 1 iterations for each of 50 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 50      80.983313/s
+    checks_succeeded...: 100.00% 50 out of 50
+    checks_failed......: 0.00%   0 out of 50
+
+    ✓ 200
+
+    HTTP
+    http_req_duration..............: avg=599.71ms min=582.24ms med=608.62ms max=613.91ms p(90)=612.62ms p(95)=613.41ms
+      { expected_response:true }...: avg=599.71ms min=582.24ms med=608.62ms max=613.91ms p(90)=612.62ms p(95)=613.41ms
+    http_req_failed................: 0.00%  0 out of 50
+    http_reqs......................: 50     80.983313/s
+
+    EXECUTION
+    iteration_duration.............: avg=601.57ms min=583.72ms med=609.39ms max=616.48ms p(90)=614.57ms p(95)=615.79ms
+    iterations.....................: 50     80.983313/s
+
+    NETWORK
+    data_received..................: 18 kB  29 kB/s
+    data_sent......................: 5.8 kB 9.4 kB/s
+
+
+
+
+running (00m00.6s), 00/50 VUs, 50 complete and 0 interrupted iterations
+burst ✓ [ 100% ] 50 VUs  00m00.6s/10m0s  50/50 iters, 1 per VU
+PS C:\IT\project\bookpin\api> curl.exe --% -X POST http://localhost:9090/__admin/requests/count -d "{\"method\":\"GET\",\"urlPath\":\"/api/itemSrch\"}"
+{
+  "count" : 1,
+  "requestJournalDisabled" : false
+}
+
+PS C:\IT\project\bookpin\api> Get-Content loadtest\stampede\stampede.js | docker run --rm -i --network api_default -e TARGET=popular grafana/k6 run -
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+
+     execution: local
+        script: -
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 10m30s max duration (incl. graceful stop):
+              * burst: 1 iterations for each of 50 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 50      52.021457/s
+    checks_succeeded...: 100.00% 50 out of 50
+    checks_failed......: 0.00%   0 out of 50
+
+    ✓ 200
+
+    HTTP
+    http_req_duration..............: avg=878.42ms min=807.86ms med=860.9ms  max=956.83ms p(90)=953.14ms p(95)=954.1ms
+      { expected_response:true }...: avg=878.42ms min=807.86ms med=860.9ms  max=956.83ms p(90)=953.14ms p(95)=954.1ms
+    http_req_failed................: 0.00%  0 out of 50
+    http_reqs......................: 50     52.021457/s
+
+    EXECUTION
+    iteration_duration.............: avg=882.8ms  min=813.99ms med=867.33ms max=960.5ms  p(90)=956.86ms p(95)=959.52ms
+    iterations.....................: 50     52.021457/s
+
+    NETWORK
+    data_received..................: 123 kB 128 kB/s
+    data_sent......................: 5.1 kB 5.3 kB/s
+
+
+
+
+running (00m01.0s), 00/50 VUs, 50 complete and 0 interrupted iterations
+burst ✓ [ 100% ] 50 VUs  00m01.0s/10m0s  50/50 iters, 1 per VU
+PS C:\IT\project\bookpin\api> curl.exe --% -X POST http://localhost:9090/__admin/requests/count -d "{\"method\":\"GET\",\"urlPath\":\"/api/loanItemSrch\"}"
+{
+  "count" : 1,
+  "requestJournalDisabled" : false
+}
+
+PS C:\IT\project\bookpin\api> Get-Content loadtest\stampede\stampede.js | docker run --rm -i --network api_default -e TARGET=holding grafana/k6 run -
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+
+     execution: local
+        script: -
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 10m30s max duration (incl. graceful stop):
+              * burst: 1 iterations for each of 50 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+running (00m01.0s), 04/50 VUs, 46 complete and 0 interrupted iterations
+burst   [  92% ] 50 VUs  00m01.0s/10m0s  46/50 iters, 1 per VU
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 50      48.334555/s
+    checks_succeeded...: 100.00% 50 out of 50
+    checks_failed......: 0.00%   0 out of 50
+
+    ✓ 200
+
+    HTTP
+    http_req_duration..............: avg=931.11ms min=902.65ms med=924.91ms max=1.01s p(90)=942.6ms  p(95)=1.01s
+      { expected_response:true }...: avg=931.11ms min=902.65ms med=924.91ms max=1.01s p(90)=942.6ms  p(95)=1.01s
+    http_req_failed................: 0.00%  0 out of 50
+    http_reqs......................: 50     48.334555/s
+
+    EXECUTION
+    iteration_duration.............: avg=940.25ms min=908.55ms med=934.27ms max=1.03s p(90)=950.72ms p(95)=1.02s
+    iterations.....................: 50     48.334555/s
+    vus............................: 4      min=4       max=4
+    vus_max........................: 50     min=50      max=50
+
+    NETWORK
+    data_received..................: 11 kB  11 kB/s
+    data_sent......................: 6.6 kB 6.3 kB/s
+
+
+
+
+running (00m01.0s), 00/50 VUs, 50 complete and 0 interrupted iterations
+burst ✓ [ 100% ] 50 VUs  00m01.0s/10m0s  50/50 iters, 1 per VU
+PS C:\IT\project\bookpin\api> curl.exe --% -X POST http://localhost:9090/__admin/requests/count -d "{\"method\":\"GET\",\"urlPath\":\"/api/libSrchByBook\"}"
+{
+  "count" : 1,
+  "requestJournalDisabled" : false
+}

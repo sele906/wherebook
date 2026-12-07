@@ -1,0 +1,16 @@
+
+#도서 상세
+#/api/books/9788960532410
+detail	MISS 0.858043s	HIT 0.007866s 0.028077s 0.029343s 0.022533s 0.023868
+
+#소장정보
+#/api/books/9788932024639/libraries?regionCode=11&dtlRegionCode=11010
+holding	MISS 0.660083s	HIT 0.031066s 0.031341s 0.039076s 0.036772s 0.032670
+
+#대출 상태
+#/api/books/9788936434267/libraries/123002/loan-status
+loan	MISS 0.368778s	HIT 0.035593s 0.033125s 0.007769s 0.008245s 0.027510
+
+#청구기호
+#/api/books/9788956604992/libraries/123002/call-number
+callno	MISS 0.385869s	HIT 0.031570s 0.008625s 0.007789s 0.009499s 0.028407
