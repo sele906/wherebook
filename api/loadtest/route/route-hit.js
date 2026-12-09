@@ -20,7 +20,10 @@ export default function () {
 
     check(res, {
       '200': (r) => r.status === 200,
-      'has stops': (r) => r.json('allAvailableBooksRoute.stops' || []).length > 0,
+      '503 busy': (r) => r.status === 503,
+      // 503이면 본문에 stops가 없어 예외 → sleep(1)을 건너뛰고 바로 재요청하게 되므로 200일 때만 검사
+      'has stops': (r) => r.status !== 200 ||
+        (r.json('allAvailableBooksRoute.stops') || []).length > 0,
     });
 
     sleep(1);
