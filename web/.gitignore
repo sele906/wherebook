@@ -40,8 +40,3 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# mockup
-/assets/mockup/chaekeodi-location-set.html
-/assets/mockup/chaekeodi-route.html
-/assets/mockup/chaekeodi-ui-mockup.html
-
