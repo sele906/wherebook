@@ -29,7 +29,7 @@
 | **Backend** | Java 17 · Spring Boot 4 · MyBatis · Bean Validation · Lombok |
 | **Database** | PostgreSQL (Neon) · PostGIS · HikariCP |
 | **Frontend** | Next.js 16 (App Router) · React 19 · react-kakao-maps-sdk |
-| **Infra / 배포** | AWS Lightsail · Caddy · GitHub Actions · Vercel · Tailscale |
+| **Infra / 배포** | AWS Lightsail · GitHub Actions · Vercel · Tailscale (SSH · Funnel) |
 | **모니터링** | Spring Actuator · Micrometer · Prometheus · Grafana |
 | **테스트** | JUnit 5 · k6 · WireMock · Docker Compose |
 
@@ -70,7 +70,7 @@
 ```mermaid
 flowchart LR
     U[사용자 / 크롤러] --> W[Next.js<br/>Vercel]
-    W --> C[Caddy]
+    W --> C[Tailscale Funnel<br/>HTTPS]
     subgraph Lightsail
       C --> S[Spring Boot]
     end
@@ -101,7 +101,7 @@ flowchart LR
 ### 4. 고정 IP가 필요한 외부 API
 정보나루 API는 일정 호출량 이상이면 고정 IP 등록이 필요해 백엔드를 Render에서 **AWS Lightsail**로 이전했습니다.
 GitHub Actions로 빌드 → 배포 → 헬스체크 → **실패 시 이전 버전 자동 복원**까지 자동화했고,
-SSH는 공인 포트를 닫고 Tailscale로만 접속합니다.
+서버의 공인 포트는 모두 닫고, SSH는 Tailscale로, API는 **Tailscale Funnel**(HTTPS)로만 받습니다.
 
 ### 5. 로그인 없이, 위치는 최소한으로
 청구기호를 보려고 회원가입할 사람은 없다고 판단해 **익명 게스트(HttpOnly 쿠키)** 기반으로 만들었습니다.

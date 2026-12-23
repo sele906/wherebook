@@ -1,7 +1,7 @@
 # 책어디 (WhereBook) — web
 
 도서관에서 빌리고 싶은 책을 어디서, 어떤 순서로 빌릴지 알려주는 서비스의 프론트엔드.
-백엔드는 같은 레포의 `/api`(Spring Boot, Render 배포)이고, 이 폴더는 Next.js App Router(Vercel 배포)다.
+백엔드는 같은 레포의 `/api`(Spring Boot, AWS Lightsail 배포 · Tailscale Funnel로 공개)이고, 이 폴더는 Next.js App Router(Vercel 배포)다.
 **이 폴더 밖(`/api`)은 수정하지 않는다.** 백엔드 변경이 필요하면 무엇이 필요한지 말로 알려준다.
 
 @AGENTS.md
