@@ -136,15 +136,6 @@
         fetched_at = now()
     </insert>
 
-    <!-- 도서관이 있는 시도 코드 전체 (캐시 미리 채우기용) -->
-    <select id="findSidoCodes" resultType="String">
-        SELECT DISTINCT region_code
-        FROM library
-        WHERE region_code IS NOT NULL
-        AND dtl_region_code IS NOT NULL
-        ORDER BY region_code
-    </select>
-
     <!-- 시도 단위 소장 캐시 (동선 계산 전용) -->
     <select id="findDtlRegionsInSido" resultType="Region">
         SELECT DISTINCT

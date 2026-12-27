@@ -492,34 +492,27 @@ public class HoldingService {
 
     private CompletableFuture<Void> submitSidoRefresh(String isbn13, String regionCode) {
         return submit(() ->
-                // warmSido와 같은 키·같은 결과 타입(Boolean): 진행 중 결과를 서로 나눠 받음
-                singleFlight.run("holding-sido:" + isbn13 + ":" + regionCode,
-                        () -> refreshSido(isbn13, regionCode))
-        ).thenAccept(called -> {}).exceptionally(e -> {
+                singleFlight.run("holding-sido:" + isbn13 + ":" + regionCode, () -> {
+                    refreshSido(isbn13, regionCode);
+                    return (Void) null;
+                })
+        ).exceptionally(e -> {
             log.warn("소장 조회 실패, 건너뜀 isbn={} region={}", isbn13, regionCode, e);
             return null;
         });
     }
 
-    // 캐시 미리 채우기용: 시도 하나를 지금 스레드에서 갱신 (이미 신선하면 호출 안 함)
-    // 반환: 정보나루를 불렀으면 true
-    public boolean warmSido(String isbn13, String regionCode) {
-        return Boolean.TRUE.equals(singleFlight.run("holding-sido:" + isbn13 + ":" + regionCode,
-                () -> refreshSido(isbn13, regionCode)));
-    }
-
-    // 반환: 정보나루를 불렀으면 true
-    private boolean refreshSido(String isbn13, String regionCode) {
+    private void refreshSido(String isbn13, String regionCode) {
 
         // 시도에 속한 구 전체
         List<Region> dtlRegions = holdingMapper.findDtlRegionsInSido(regionCode);
 
-        if (dtlRegions.isEmpty()) { return false; }
+        if (dtlRegions.isEmpty()) { return; }
 
         // 이중 확인: 앞사람이 방금 시도 전체를 저장했으면 생략
         Set<Region> fresh = holdingMapper.findFreshRegions(isbn13, dtlRegions, CachePolicy.HOLDING.freshSince());
         if (fresh.size() == dtlRegions.size()) {
-            return false;
+            return;
         }
 
         Set<String> libCodes = client.fetchLibCodesBySido(isbn13, regionCode);
@@ -546,7 +539,6 @@ public class HoldingService {
             // 소장 도서관이 0곳인 구도 조회 완료 기록
             holdingMapper.upsertRegionFetches(isbn13, dtlRegions);
         });
-        return true;
     }
 
     // 지역별 소장 도서관 캐시 갱신 (끝날 때까지 대기)
