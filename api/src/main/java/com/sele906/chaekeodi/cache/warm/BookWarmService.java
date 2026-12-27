@@ -78,18 +78,21 @@ public class BookWarmService {
         log.info("캐시 미리 채우기: 인기대출 목록부터 받음 sidos={} 기간={}~{}", sidos.size(), startDt, endDt);
         Map<String, List<String>> isbnsBySido = new LinkedHashMap<>();
 
+        List<String> national = null;   // 전국 목록은 필요할 때 한 번만 받음
+
         for (String sido : sidos) {
-            LinkedHashSet<String> isbns = new LinkedHashSet<>();
-            for (int kdc = 0; kdc <= 9; kdc++) {
-                if (calls.get() >= maxCalls) break;
-                try {
-                    calls.incrementAndGet();
-                    isbns.addAll(client.fetchPopularIsbns(startDt, endDt, sido, kdc, perKdc));
-                } catch (Exception e) {
-                    log.warn("인기대출 목록 실패, 건너뜀 sido={} kdc={}", sido, kdc, e);
+            List<String> isbns = fetchPopularIsbns(startDt, endDt, sido, perKdc, maxCalls, calls);
+
+            // 정보나루가 지역 인기대출을 안 주는 시도(2026-12 확인: 강원 32·전북 35, 새 코드 51·52도 0건)는 전국 목록으로 대신
+            if (isbns.isEmpty()) {
+                if (national == null) {
+                    national = fetchPopularIsbns(startDt, endDt, null, perKdc, maxCalls, calls);
                 }
+                isbns = national;
+                log.info("인기대출 목록 sido={} 0건 → 전국 목록 사용 isbn={}", sido, isbns.size());
             }
-            isbnsBySido.put(sido, new ArrayList<>(isbns));
+
+            isbnsBySido.put(sido, isbns);
             log.info("인기대출 목록 sido={} isbn={} 누적호출={}", sido, isbns.size(), calls.get());
         }
 
@@ -138,6 +141,22 @@ public class BookWarmService {
         log.info("캐시 미리 채우기 끝 처리={}/{} 호출={} 실패={} 한도도달={} 소요={}s",
                 done.get(), tasks.size(), calls.get(), failed.get(), calls.get() >= maxCalls,
                 (System.currentTimeMillis() - startedAt) / 1000);
+    }
+
+    // 분야 0~9별 인기대출 ISBN (regionCode null이면 전국)
+    private List<String> fetchPopularIsbns(LocalDate startDt, LocalDate endDt, String regionCode,
+                                           int perKdc, int maxCalls, AtomicInteger calls) {
+        LinkedHashSet<String> isbns = new LinkedHashSet<>();
+        for (int kdc = 0; kdc <= 9; kdc++) {
+            if (calls.get() >= maxCalls) break;
+            try {
+                calls.incrementAndGet();
+                isbns.addAll(client.fetchPopularIsbns(startDt, endDt, regionCode, kdc, perKdc));
+            } catch (Exception e) {
+                log.warn("인기대출 목록 실패, 건너뜀 region={} kdc={}", regionCode, kdc, e);
+            }
+        }
+        return new ArrayList<>(isbns);
     }
 
     private void warm(Task task, AtomicInteger calls) {

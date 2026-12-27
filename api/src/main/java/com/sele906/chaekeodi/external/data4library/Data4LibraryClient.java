@@ -80,16 +80,21 @@ public class Data4LibraryClient {
 
     // 지역·분야별 인기 대출도서 ISBN (캐시 미리 채우기용)
     // 학습참고서(부가기호 5: 중고등, 6: 초등)는 찾아볼 일이 적어 뺌
+    // regionCode가 null이면 전국
     public List<String> fetchPopularIsbns(LocalDate startDt, LocalDate endDt, String regionCode, int kdc, int pageSize) {
 
-        JsonNode res = get("/loanItemSrch", Map.of(
+        Map<String, Object> params = new HashMap<>(Map.of(
                 "startDt", startDt.toString(),
                 "endDt", endDt.toString(),
-                "region", regionCode,
                 "kdc", kdc,
                 "pageNo", 1,
                 "pageSize", pageSize
         ));
+        if (regionCode != null) {
+            params.put("region", regionCode);
+        }
+
+        JsonNode res = get("/loanItemSrch", params);
 
         requireNumFound(res);
 
