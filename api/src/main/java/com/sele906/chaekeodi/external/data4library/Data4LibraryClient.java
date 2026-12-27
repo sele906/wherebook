@@ -19,6 +19,7 @@ import org.springframework.web.client.RestClientException;
 import org.springframework.web.util.HtmlUtils;
 import tools.jackson.databind.JsonNode;
 
+import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.*;
 
@@ -75,6 +76,37 @@ public class Data4LibraryClient {
             ));
         }
         return new BookPopularPage(books, numFound);
+    }
+
+    // 지역·분야별 인기 대출도서 ISBN (캐시 미리 채우기용)
+    // 학습참고서(부가기호 5: 중고등, 6: 초등)는 찾아볼 일이 적어 뺌
+    public List<String> fetchPopularIsbns(LocalDate startDt, LocalDate endDt, String regionCode, int kdc, int pageSize) {
+
+        JsonNode res = get("/loanItemSrch", Map.of(
+                "startDt", startDt.toString(),
+                "endDt", endDt.toString(),
+                "region", regionCode,
+                "kdc", kdc,
+                "pageNo", 1,
+                "pageSize", pageSize
+        ));
+
+        requireNumFound(res);
+
+        List<String> isbns = new ArrayList<>();
+
+        for (JsonNode item : res.path("docs")) {
+            JsonNode d = item.path("doc");
+
+            String isbn13 = text(d, "isbn13");
+            if (isbn13 == null) continue;
+
+            String addition = text(d, "addition_symbol");
+            if (addition != null && (addition.startsWith("5") || addition.startsWith("6"))) continue;
+
+            isbns.add(isbn13);
+        }
+        return isbns;
     }
 
     //도서관 목록 호출

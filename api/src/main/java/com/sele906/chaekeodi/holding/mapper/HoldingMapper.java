@@ -61,6 +61,9 @@ public interface HoldingMapper {
             @Param("isbn13") String isbn13
     );
 
+    // 도서관이 있는 시도 코드 전체 (캐시 미리 채우기용)
+    List<String> findSidoCodes();
+
     // 시도 단위 소장 캐시 (동선 계산 전용)
     List<Region> findDtlRegionsInSido(
             @Param("regionCode") String regionCode
