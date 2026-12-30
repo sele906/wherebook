@@ -18,8 +18,14 @@ export default function BorrowListLoading() {
                         <li key={i} className={styles.row}>
                             <span className={styles.cover} />
                             <span className={styles.text}>
-                                <Skeleton width="10rem" />
-                                <Skeleton width="5rem" height="var(--text-sm)" />
+                                <span className={`${styles.lines} ${styles.skeletonLines}`}>
+                                    <Skeleton width="8rem" height="var(--text-md)" />
+                                    <Skeleton width="6rem" height="var(--text-md)" />
+                                </span>
+                                <span className={`${styles.lines} ${styles.skeletonLines}`}>
+                                    <Skeleton width="6rem" height="var(--text-sm)" />
+                                    <Skeleton width="5rem" height="var(--text-sm)" />
+                                </span>
                             </span>
                         </li>
                     ))}

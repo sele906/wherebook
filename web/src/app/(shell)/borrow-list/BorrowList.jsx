@@ -178,10 +178,12 @@ export default function BorrowList({ initialItems, baseBar }) {
     );
 }
 
-// 한 행: [선택] [표지·제목·저자 = 책 상세 링크] [✕ 빼기]. 체크박스와 빼기 버튼은 링크 밖
+// 한 행: [선택] [표지·제목·저자·판본 = 책 상세 링크] [✕ 빼기]. 체크박스와 빼기 버튼은 링크 밖
 function BorrowListRow({ item, checked, onToggle, onRemove }) {
     const cover = toHttps(item.imageUrl);
     const { main, sub, full } = bookTitle(item);
+    // 같은 제목의 다른 판을 구분하는 정보라 저자와 따로 한 줄
+    const edition = [item.publisher, item.publicationYear].filter(Boolean).join(' · ');
 
     return (
         <li className={styles.row}>
@@ -199,9 +201,16 @@ function BorrowListRow({ item, checked, onToggle, onRemove }) {
                     )}
                 </span>
                 <span className={styles.text}>
-                    <span className={styles.bookTitle}>{main}</span>
-                    {sub && <span className={styles.bookSubtitle}>{sub}</span>}
-                    {item.authors && <span className={styles.meta}>{item.authors}</span>}
+                    <span className={styles.lines}>
+                        <span className={styles.bookTitle}>{main}</span>
+                        {sub && <span className={styles.bookSubtitle}>{sub}</span>}
+                    </span>
+                    {(item.authors || edition) && (
+                        <span className={styles.lines}>
+                            {item.authors && <span className={styles.meta}>{item.authors}</span>}
+                            {edition && <span className={styles.meta}>{edition}</span>}
+                        </span>
+                    )}
                 </span>
             </Link>
 
