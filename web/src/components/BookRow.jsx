@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import { bookTitle } from '@/lib/bookTitle';
 import { toHttps } from '@/lib/url';
 
 import AddToBorrowListButton from './AddToBorrowListButton';
@@ -8,7 +9,7 @@ import styles from './BookRow.module.css';
 
 /*
  * 책 목록 한 행. 왼쪽 표지·제목·메타 전체가 책 상세 링크 하나, 오른쪽 "추가"는 링크 밖.
- * 책 제목·저자·출판사는 데이터 원문 그대로 (번역·가공 안 함).
+ * 책 제목·저자·출판사는 번역하지 않음 (기호 정리는 백엔드가 함). 부제는 같은 제목의 책을 구분하는 데 필요해서 함께 보여줌.
  * added: 이미 빌릴 책에 있는지 (서버가 확인한 값. 모르면 false)
  * 미리 불러오기(prefetch)는 끔 — 화면에 보이기만 한 책 때문에 책 상세 API·정보나루를 부르지 않게.
  */
@@ -16,6 +17,7 @@ import styles from './BookRow.module.css';
 export default function BookRow({ book, added = false }) {
     const meta = [book.authors, book.publisher, book.publicationYear].filter(Boolean).join(' · ');
     const cover = toHttps(book.imageUrl);
+    const { main, sub, full } = bookTitle(book);
 
     return (
         <li className={styles.row}>
@@ -24,16 +26,17 @@ export default function BookRow({ book, added = false }) {
                     {cover && (
                         // 표지는 여러 외부 호스트라 next/image 대신 img로 지연 로딩만 함. 자리는 .cover가 5:7로 잡음
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={cover} alt={`${book.title} 표지`} loading="lazy" decoding="async" />
+                        <img src={cover} alt={`${full} 표지`} loading="lazy" decoding="async" />
                     )}
                 </span>
                 <span className={styles.text}>
-                    <span className={styles.title}>{book.title}</span>
+                    <span className={styles.title}>{main}</span>
+                    {sub && <span className={styles.subtitle}>{sub}</span>}
                     {meta && <span className={styles.meta}>{meta}</span>}
                 </span>
             </Link>
 
-            <AddToBorrowListButton isbn13={book.isbn13} title={book.title} initialAdded={added} />
+            <AddToBorrowListButton isbn13={book.isbn13} title={full} initialAdded={added} />
         </li>
     );
 }

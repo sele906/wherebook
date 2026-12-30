@@ -12,6 +12,7 @@ import LocationTitle from '@/components/location/LocationTitle';
 import OpenLocationButton from '@/components/location/OpenLocationButton';
 import { getBase } from '@/lib/base';
 import { getMyBorrowList } from '@/lib/borrowList';
+import { bookTitle } from '@/lib/bookTitle';
 import { DEFAULT_RADIUS_KM, baseKey, formatKm } from '@/lib/location';
 import { toHttps } from '@/lib/url';
 
@@ -179,6 +180,7 @@ async function PopularBooks() {
         <ul className={styles.bookRow}>
             {books.map((book) => {
                 const cover = toHttps(book.imageUrl);
+                const { main, sub, full } = bookTitle(book);
                 const href = `/book/${book.isbn13}`;
                 return (
                     <li key={book.isbn13} className={styles.bookCard}>
@@ -194,7 +196,7 @@ async function PopularBooks() {
                             </Link>
                             <AddToBorrowListButton
                                 isbn13={book.isbn13}
-                                title={book.title}
+                                title={full}
                                 initialAdded={addedIsbns.has(book.isbn13)}
                                 compact
                                 className={styles.addButton}
@@ -202,7 +204,8 @@ async function PopularBooks() {
                             />
                         </div>
                         <Link href={href} prefetch={false} className={styles.bookLink}>
-                            <span className={styles.bookTitle}>{book.title}</span>
+                            <span className={styles.bookTitle}>{main}</span>
+                            {sub && <span className={styles.bookSubtitle}>{sub}</span>}
                             {book.authors && <span className={styles.bookAuthors}>{book.authors}</span>}
                         </Link>
                     </li>

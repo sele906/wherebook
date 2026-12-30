@@ -352,7 +352,7 @@ button.card:active {
     color: var(--text);
 }
 
-/* 책 한 줄: 제목만 말줄임, 출판사·연도는 줄어들지 않음 */
+/* 책 한 줄: 제목·부제만 말줄임, 출판사·연도는 줄어들지 않음 */
 .bookLine {
     min-width: 0;
 
@@ -369,6 +369,11 @@ button.card:active {
 
     font-size: var(--text-md);
     color: var(--text-2);
+}
+
+.bookSubtitle {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
 }
 
 .bookMeta {

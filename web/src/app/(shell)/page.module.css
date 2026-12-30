@@ -518,7 +518,7 @@
     color: var(--warning);
 }
 
-/* 책 제목은 두 줄까지, 저자는 한 줄 (원문 그대로라 길이를 알 수 없음) */
+/* 책 제목은 두 줄까지, 부제·저자는 한 줄씩 (데이터 그대로라 길이를 알 수 없음) */
 .bookTitle {
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -530,6 +530,15 @@
     font-weight: var(--weight-semibold);
     line-height: var(--leading-tight);
     color: var(--text);
+}
+
+.bookSubtitle {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    font-size: var(--text-sm);
+    color: var(--text-2);
 }
 
 .bookAuthors {

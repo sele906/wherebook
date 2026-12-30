@@ -11,6 +11,7 @@ import { LibraryRowSkeleton } from '@/components/LibraryRow';
 import LoanBadge, { LoanBadgeSkeleton } from '@/components/LoanBadge';
 import { LoadingArea } from '@/components/Skeleton';
 import { getBase } from '@/lib/base';
+import { bookTitle } from '@/lib/bookTitle';
 import { getMyBorrowList } from '@/lib/borrowList';
 import { BUSY_MESSAGE, isServiceBusy } from '@/lib/busyMessage';
 import { isValidIsbn13 } from '@/lib/ids';
@@ -61,13 +62,6 @@ async function loadInBorrowList(isbn13) {
     return items ? items.some((item) => item.isbn13 === isbn13) : null;
 }
 
-// "채식주의자:한강 연작소설" → 본제목 / 부제 (원문은 그대로 두고 보여주는 크기만 나눔)
-function splitTitle(title = '') {
-    const i = title.indexOf(':');
-    if (i <= 0) return { main: title.trim(), sub: '' };
-    return { main: title.slice(0, i).trim(), sub: title.slice(i + 1).trim() };
-}
-
 function bookHref(isbn13, radiusKm) {
     return radiusKm ? `/book/${isbn13}?r=${radiusKm}` : `/book/${isbn13}`;
 }
@@ -75,7 +69,7 @@ function bookHref(isbn13, radiusKm) {
 export async function generateMetadata({ params }) {
     const { isbn13 } = await params;
     const book = await loadBook(isbn13);
-    const { main } = splitTitle(book.title);
+    const { main } = bookTitle(book);
     const cover = toHttps(book.imageUrl);
 
     const description = book.description
@@ -106,7 +100,7 @@ export default async function BookPage({ params, searchParams }) {
     const ua = (await headers()).get('user-agent') ?? '';
     const isBot = userAgentFromString(ua).isBot || EXTRA_BOTS.test(ua);
 
-    const { main, sub } = splitTitle(book.title);
+    const { main, sub, full } = bookTitle(book);
     const cover = toHttps(book.imageUrl);
     const meta = [book.publisher, book.publicationYear].filter(Boolean).join(' · ');
 
@@ -123,7 +117,7 @@ export default async function BookPage({ params, searchParams }) {
                         {cover && (
                             // 외부 표지 호스트가 여러 곳이라 img. 첫 화면 큰 이미지라 바로 불러옴
                             // eslint-disable-next-line @next/next/no-img-element
-                            <img src={cover} alt={`${book.title} 표지`} fetchPriority="high" />
+                            <img src={cover} alt={`${full} 표지`} fetchPriority="high" />
                         )}
                     </div>
                     <div className={styles.headText}>
@@ -301,7 +295,7 @@ function BookJsonLd({ book, cover }) {
     const data = {
         '@context': 'https://schema.org',
         '@type': 'Book',
-        name: book.title,
+        name: bookTitle(book).full,
         isbn: book.isbn13,
         author: book.authors ? { '@type': 'Person', name: book.authors } : undefined,
         publisher: book.publisher ? { '@type': 'Organization', name: book.publisher } : undefined,

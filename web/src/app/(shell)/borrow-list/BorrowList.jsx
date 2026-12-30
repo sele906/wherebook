@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { removeFromBorrowList } from '@/api';
 import { useBorrowCount } from '@/components/BorrowCountProvider';
 import { CloseIcon, RouteIcon, SearchIcon } from '@/components/icons';
+import { bookTitle } from '@/lib/bookTitle';
 import { borrowListErrorMessage } from '@/lib/borrowListMessages';
 import { DEFAULT_ROUTE_RADIUS_KM } from '@/lib/location';
 import { toHttps } from '@/lib/url';
@@ -180,11 +181,12 @@ export default function BorrowList({ initialItems, baseBar }) {
 // 한 행: [선택] [표지·제목·저자 = 책 상세 링크] [✕ 빼기]. 체크박스와 빼기 버튼은 링크 밖
 function BorrowListRow({ item, checked, onToggle, onRemove }) {
     const cover = toHttps(item.imageUrl);
+    const { main, sub, full } = bookTitle(item);
 
     return (
         <li className={styles.row}>
             <label className={styles.check}>
-                <input type="checkbox" checked={checked} onChange={onToggle} aria-label={`${item.title} 선택`} />
+                <input type="checkbox" checked={checked} onChange={onToggle} aria-label={`${full} 선택`} />
             </label>
 
             {/* 미리 불러오기는 끔 — 보이기만 한 책 때문에 책 상세 API·정보나루를 부르지 않게 */}
@@ -193,16 +195,17 @@ function BorrowListRow({ item, checked, onToggle, onRemove }) {
                     {cover && (
                         // 표지는 여러 외부 호스트라 img로 지연 로딩만. 자리는 .cover가 5:7로 잡음
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={cover} alt={`${item.title} 표지`} loading="lazy" decoding="async" />
+                        <img src={cover} alt={`${full} 표지`} loading="lazy" decoding="async" />
                     )}
                 </span>
                 <span className={styles.text}>
-                    <span className={styles.bookTitle}>{item.title}</span>
+                    <span className={styles.bookTitle}>{main}</span>
+                    {sub && <span className={styles.bookSubtitle}>{sub}</span>}
                     {item.authors && <span className={styles.meta}>{item.authors}</span>}
                 </span>
             </Link>
 
-            <button type="button" className={styles.remove} onClick={onRemove} aria-label={`${item.title} 빼기`}>
+            <button type="button" className={styles.remove} onClick={onRemove} aria-label={`${full} 빼기`}>
                 <CloseIcon size={18} />
             </button>
         </li>

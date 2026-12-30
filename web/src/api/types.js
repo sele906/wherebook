@@ -4,6 +4,8 @@
  * @typedef {Object} BookSearchItem
  * @property {string} isbn13
  * @property {string} title
+ * @property {string|null} subtitle  부제
+ * @property {string|null} parallelTitle  다른 언어 제목 (항상 영어는 아님)
  * @property {string} authors
  * @property {string} publisher
  * @property {string} publicationYear
@@ -24,6 +26,8 @@
  * @property {number} ranking
  * @property {string} isbn13
  * @property {string} title
+ * @property {string|null} subtitle  부제
+ * @property {string|null} parallelTitle  다른 언어 제목 (항상 영어는 아님)
  * @property {string} authors
  * @property {string} publisher
  * @property {string} publicationYear
@@ -44,6 +48,8 @@
  * @typedef {Object} Book
  * @property {string} isbn13
  * @property {string} title
+ * @property {string|null} subtitle  부제
+ * @property {string|null} parallelTitle  다른 언어 제목 (항상 영어는 아님)
  * @property {string} authors
  * @property {string} publisher
  * @property {string} publicationYear
@@ -145,6 +151,8 @@
  * @property {string} isbn13
  * @property {string} imageUrl
  * @property {string} title
+ * @property {string|null} subtitle  부제
+ * @property {string|null} parallelTitle  다른 언어 제목 (항상 영어는 아님)
  * @property {string} authors
  * @property {string} publisher
  * @property {string} publicationYear
@@ -155,6 +163,8 @@
  * @typedef {Object} RouteBook
  * @property {string} isbn13
  * @property {string|null} title  우리 DB에 없는 책이면 null
+ * @property {string|null} subtitle  부제
+ * @property {string|null} parallelTitle  다른 언어 제목 (항상 영어는 아님)
  * @property {string|null} authors
  * @property {string|null} publisher
  * @property {string|null} publicationYear
