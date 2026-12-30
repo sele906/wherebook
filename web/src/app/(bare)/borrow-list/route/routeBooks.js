@@ -7,7 +7,7 @@ export function shortTitle(book) {
     return bookTitle(book).main || book.isbn13;
 }
 
-// "창비 2014" — 없는 값은 빼고. 둘 다 없으면 빈 문자열
+// "창비 · 2014" — 없는 값은 빼고. 둘 다 없으면 빈 문자열
 export function bookMeta(book) {
-    return [book.publisher, book.publicationYear].filter(Boolean).join(' ');
+    return [book.publisher, book.publicationYear].filter(Boolean).join(' · ');
 }
