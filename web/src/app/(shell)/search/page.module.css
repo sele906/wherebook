@@ -69,7 +69,6 @@
 }
 
 .count strong {
-    margin: 0 0.15em;
     font-weight: var(--weight-bold);
     color: var(--text);
 }

@@ -53,10 +53,25 @@
 
     display: flex;
     flex-direction: column;
-    gap: var(--space-1);
+    gap: var(--space-2);
 }
 
-/* 제목 두 줄, 부제·메타 한 줄씩까지 (원문 길이를 알 수 없음) */
+/* 두 덩어리: [제목·부제] [저자·출판사]. 덩어리 안은 붙이고 사이만 띄움 */
+.lines {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+}
+
+/* 로딩 막대는 글자보다 납작해서 줄 간격만큼 더 띄움 → 실제 행과 높이가 비슷해 화면이 덜 밀림 */
+.skeletonLines {
+    padding: 0.1875rem 0;
+    gap: var(--space-2);
+}
+
+/* 제목 두 줄, 부제·저자·판본 한 줄씩까지 (원문 길이를 알 수 없음) */
 .title {
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -64,7 +79,7 @@
     line-clamp: 2;
     overflow: hidden;
 
-    font-size: var(--text-base);
+    font-size: var(--text-md);
     font-weight: var(--weight-semibold);
     line-height: var(--leading-tight);
 }
@@ -74,8 +89,9 @@
     white-space: nowrap;
     text-overflow: ellipsis;
 
-    font-size: var(--text-sm);
-    color: var(--text-2);
+    font-size: var(--text-md);
+    font-weight: var(--weight-regular);
+    color: var(--text-muted);
 }
 
 .meta {
@@ -88,9 +104,11 @@
 }
 
 /* 빌릴 책에 추가 (추가 전 = 외곽선 버튼) */
+/* 보이는 높이는 36px, 누르는 영역은 ::after로 44px */
 .add {
-    min-height: var(--touch);
-    padding: 0 var(--space-3);
+    position: relative;
+    min-height: 2.25rem;
+    padding: 0 var(--space-2);
     flex-shrink: 0;
 
     border: 1px solid var(--border-strong);
@@ -118,6 +136,13 @@
 
 .addFace[data-hidden] {
     visibility: hidden;
+}
+
+/* 테두리 1px 안쪽이 기준이라 그만큼 더 늘려야 44px */
+.add::after {
+    content: '';
+    position: absolute;
+    inset: calc(-0.25rem - 1px) 0;
 }
 
 .add:hover {

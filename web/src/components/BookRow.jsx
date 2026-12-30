@@ -15,7 +15,8 @@ import styles from './BookRow.module.css';
  */
 
 export default function BookRow({ book, added = false }) {
-    const meta = [book.authors, book.publisher, book.publicationYear].filter(Boolean).join(' · ');
+    // 저자와 따로 한 줄 — 같은 제목의 다른 판을 구분하는 정보라 좁은 화면에서도 잘리지 않게
+    const edition = [book.publisher, book.publicationYear].filter(Boolean).join(' · ');
     const cover = toHttps(book.imageUrl);
     const { main, sub, full } = bookTitle(book);
 
@@ -30,9 +31,16 @@ export default function BookRow({ book, added = false }) {
                     )}
                 </span>
                 <span className={styles.text}>
-                    <span className={styles.title}>{main}</span>
-                    {sub && <span className={styles.subtitle}>{sub}</span>}
-                    {meta && <span className={styles.meta}>{meta}</span>}
+                    <span className={styles.lines}>
+                        <span className={styles.title}>{main}</span>
+                        {sub && <span className={styles.subtitle}>{sub}</span>}
+                    </span>
+                    {(book.authors || edition) && (
+                        <span className={styles.lines}>
+                            {book.authors && <span className={styles.meta}>{book.authors}</span>}
+                            {edition && <span className={styles.meta}>{edition}</span>}
+                        </span>
+                    )}
                 </span>
             </Link>
 
@@ -48,8 +56,14 @@ export function BookRowSkeleton() {
             <span className={styles.link}>
                 <span className={styles.cover} />
                 <span className={styles.text}>
-                    <Skeleton width="10rem" />
-                    <Skeleton width="7rem" height="var(--text-sm)" />
+                    <span className={`${styles.lines} ${styles.skeletonLines}`}>
+                        <Skeleton width="8rem" height="var(--text-md)" />
+                        <Skeleton width="6rem" height="var(--text-md)" />
+                    </span>
+                    <span className={`${styles.lines} ${styles.skeletonLines}`}>
+                        <Skeleton width="6rem" height="var(--text-sm)" />
+                        <Skeleton width="5rem" height="var(--text-sm)" />
+                    </span>
                 </span>
             </span>
         </li>

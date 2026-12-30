@@ -133,7 +133,10 @@ async function Results({ q, page }) {
     return (
         <>
             <p className={styles.count}>
-                결과 <strong>{numberFormat.format(totalCount)}</strong>건
+                {/* .count가 flex라 한 덩어리로 묶어야 "결과" 뒤 띄어쓰기가 살아 있음 */}
+                <span>
+                    결과 <strong>{numberFormat.format(totalCount)}</strong>건
+                </span>
             </p>
 
             <ul className={styles.list}>

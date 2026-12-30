@@ -532,12 +532,14 @@
     color: var(--text);
 }
 
+/* 제목 16 → 부제 14 → 저자 13 순으로 작고 연하게 */
 .bookSubtitle {
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
 
-    font-size: var(--text-sm);
+    font-size: var(--text-md);
+    font-weight: var(--weight-medium);
     color: var(--text-2);
 }
 
