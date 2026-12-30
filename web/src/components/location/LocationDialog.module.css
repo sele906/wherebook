@@ -53,6 +53,18 @@
     background: var(--border-strong);
 }
 
+/* 저장·편집: 내용 높이에 맞춤. 작은 화면에서도 버튼까지 스크롤 없이 보이게 75%보다 커질 수 있음 */
+.dialog:not([data-view='list']) {
+    /* auto면 <dialog>가 위아래로 늘어나서 fit-content */
+    height: fit-content;
+    max-height: calc(100dvh - var(--space-8));
+}
+
+.dialog:not([data-view='list']) .sheet {
+    height: auto;
+    max-height: inherit;
+}
+
 @media (min-width: 1024px) {
     .dialog {
         width: min(26rem, 100% - 2 * var(--gutter));
@@ -62,6 +74,10 @@
 
         border-radius: var(--radius-xl);
         box-shadow: var(--shadow-float);
+    }
+
+    .dialog:not([data-view='list']) {
+        max-height: min(85dvh, 46rem);
     }
 
     .dialog[open] {
@@ -120,6 +136,8 @@
 }
 
 .iconButton {
+    --press-scale: var(--press-scale-icon);
+
     width: var(--touch);
     height: var(--touch);
     flex-shrink: 0;
@@ -164,8 +182,8 @@
 }
 
 .searchBar:focus-within {
-    outline: 2px solid var(--brand);
-    outline-offset: 2px;
+    outline: 2px solid var(--field-ring);
+    outline-offset: var(--field-ring-offset);
 }
 
 .searchInput,
@@ -465,30 +483,65 @@
 
 /* ---------------- 저장·편집 ---------------- */
 
-.summary {
-    padding: var(--space-3) var(--space-5) 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
+/*
+ * 글자 크기는 네 단계만 쓴다.
+ *   18 굵게   화면 제목 (.title)
+ *   16       장소 이름(반굵게), 입력, 저장 버튼(굵게)
+ *   14       주소, 이름 라벨(반굵게), 칩, 체크박스, 텍스트 버튼
+ *   13       글자 수, 안내 문구
+ * 굵게(bold)는 제목과 저장 버튼에만.
+ */
+
+/* 아래 여백은 고정된 .footer가 가짐 */
+.subBody {
+    padding: 0;
 }
 
-.summary p {
+/* 저장할 장소: 폼과 구분되는 한 덩어리 */
+.place {
+    margin: var(--space-3) var(--space-5) 0;
+    padding: var(--space-3) var(--space-4);
+
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+}
+
+.placeIcon {
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+    color: var(--brand);
+    display: flex;
+}
+
+.placeText {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+}
+
+.placeText p {
     margin: 0;
 }
 
-.summaryTitle {
-    font-size: var(--text-xl);
-    font-weight: var(--weight-bold);
+.placeName {
+    font-size: var(--text-base);
+    font-weight: var(--weight-semibold);
     line-height: var(--leading-tight);
-    letter-spacing: var(--tracking-title);
+    color: var(--text);
 }
 
-.summaryAddress {
+.placeAddress {
     font-size: var(--text-md);
     color: var(--text-2);
 }
 
-.summaryCaption {
+.placeCaption {
+    margin: var(--space-2) var(--space-5) 0;
     font-size: var(--text-sm);
     color: var(--text-muted);
 }
@@ -511,13 +564,13 @@
     color: var(--text-2);
 }
 
-/* 입력창 테두리는 UI 요소 명암비 3:1 이상 → --text-muted */
+/* 입력창 테두리는 UI 요소 명암비 3:1 이상 → --text-muted. 저장 버튼보다 낮게 */
 .inputBox {
-    min-height: var(--control-lg);
-    padding: 0 var(--space-1) 0 var(--space-4);
+    min-height: var(--touch);
+    padding: 0 var(--space-3);
 
-    border: 1.5px solid var(--text-muted);
-    border-radius: var(--radius-lg);
+    border: 1px solid var(--text-muted);
+    border-radius: var(--radius-md);
 
     display: flex;
     align-items: center;
@@ -542,17 +595,25 @@
     gap: var(--space-2);
 }
 
+/* 보이는 칩은 32px, 누르는 영역은 위아래로 늘려 44px */
 .quickChip {
-    min-height: var(--touch);
-    padding: 0 var(--space-4);
+    position: relative;
+    min-height: 2rem;
+    padding: 0 var(--space-3);
 
-    border: 1.5px solid transparent;
+    border: 1px solid transparent;
     border-radius: var(--radius-full);
     background: var(--surface);
     color: var(--text-2);
 
     font-size: var(--text-md);
-    font-weight: var(--weight-medium);
+    font-weight: var(--weight-regular);
+}
+
+.quickChip::after {
+    content: '';
+    position: absolute;
+    inset: -0.375rem 0;
 }
 
 .quickChip:hover {
@@ -567,15 +628,19 @@
     font-weight: var(--weight-semibold);
 }
 
+.checkGroup {
+    margin: var(--space-5) var(--space-5) 0;
+}
+
 .check {
     min-height: var(--touch);
-    margin: var(--space-5) var(--space-5) 0;
 
     display: flex;
     align-items: center;
     gap: var(--space-3);
 
-    font-size: var(--text-base);
+    font-size: var(--text-md);
+    color: var(--text);
     cursor: pointer;
 }
 
@@ -586,9 +651,20 @@
     flex-shrink: 0;
 }
 
+/* 체크박스 글자와 왼쪽 줄을 맞춤 (상자 폭 + 간격) */
+.checkNote {
+    margin: -0.375rem 0 0 calc(1.25rem + var(--space-3));
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+/* 내용이 넘쳐 스크롤되더라도(큰 글자, 긴 이름, 가로 화면) 버튼은 시트 아래에 붙어 있음 */
 .footer {
+    position: sticky;
+    bottom: 0;
     margin-top: auto;
-    padding: var(--space-6) var(--space-5) 0;
+    padding: var(--space-6) var(--space-5) var(--space-2);
+    background: var(--bg);
 
     display: flex;
     flex-direction: column;
@@ -597,7 +673,7 @@
 }
 
 .primary {
-    min-height: var(--control-lg);
+    min-height: var(--control-md);
     padding: var(--space-2) var(--space-4);
 
     border: 0;

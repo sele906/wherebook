@@ -57,6 +57,7 @@ export default function LocationDialog({ ref, state }) {
         <dialog
             ref={ref}
             aria-labelledby={titleId}
+            data-view={view.name}
             onClick={onClick}
             onClose={() => setView({ name: 'list' })}
             className={styles.dialog}
@@ -468,11 +469,7 @@ function SaveView({ titleId, place, full, onBack, onClose }) {
 
     return (
         <SubView titleId={titleId} title="이 위치 저장하기" onBack={onBack}>
-            <PlaceSummary
-                title={place.name}
-                address={withDong(place.address, place.emdNm)}
-                caption="저장한 위치는 이 기기에만 남아요."
-            />
+            <PlaceSummary name={place.name} address={withDong(place.address, place.emdNm)} />
 
             {full ? (
                 <div className={styles.formBody}>
@@ -500,14 +497,20 @@ function SaveView({ titleId, place, full, onBack, onClose }) {
                         onChange={setLabel}
                         placeholder={place.name}
                     />
-                    <label className={styles.check}>
-                        <input
-                            type="checkbox"
-                            checked={activate}
-                            onChange={(e) => setActivate(e.target.checked)}
-                        />
-                        저장하고 바로 이 위치 기준으로 보기
-                    </label>
+                    <div className={styles.checkGroup}>
+                        <label className={styles.check}>
+                            <input
+                                type="checkbox"
+                                checked={activate}
+                                onChange={(e) => setActivate(e.target.checked)}
+                                aria-describedby={`${titleId}-note`}
+                            />
+                            저장하고 바로 이 위치 기준으로 보기
+                        </label>
+                        <p id={`${titleId}-note`} className={styles.checkNote}>
+                            저장한 위치는 이 기기에만 남아요.
+                        </p>
+                    </div>
                     {error && (
                         <p role="alert" className={styles.error}>
                             {error}
@@ -552,7 +555,7 @@ function EditView({ titleId, location, onBack }) {
     return (
         <SubView titleId={titleId} title="위치 편집" onBack={onBack}>
             <PlaceSummary
-                title={withDong(location.address, location.emdNm)}
+                name={withDong(location.address, location.emdNm)}
                 caption="위치를 옮기려면 이 위치를 지우고 새로 추가해요."
             />
             <form
@@ -600,18 +603,26 @@ function SubView({ titleId, title, onBack, children }) {
                     {title}
                 </h2>
             </div>
-            <div className={styles.body}>{children}</div>
+            <div className={`${styles.body} ${styles.subBody}`}>{children}</div>
         </>
     );
 }
 
-function PlaceSummary({ title, address, caption }) {
+// 저장·편집할 장소. 배경을 깔아 아래 폼과 한 덩어리로 구분
+function PlaceSummary({ name, address, caption }) {
     return (
-        <div className={styles.summary}>
-            <p className={styles.summaryTitle}>{title}</p>
-            {address && address !== title && <p className={styles.summaryAddress}>{address}</p>}
-            <p className={styles.summaryCaption}>{caption}</p>
-        </div>
+        <>
+            <div className={styles.place}>
+                <span className={styles.placeIcon} aria-hidden="true">
+                    <PinIcon size={18} />
+                </span>
+                <div className={styles.placeText}>
+                    <p className={styles.placeName}>{name}</p>
+                    {address && address !== name && <p className={styles.placeAddress}>{address}</p>}
+                </div>
+            </div>
+            {caption && <p className={styles.placeCaption}>{caption}</p>}
+        </>
     );
 }
 
