@@ -11,6 +11,8 @@
 }
 
 .tab {
+    --press-scale: var(--press-scale-icon);
+
     min-width: 0;
     min-height: var(--tabbar-h);
     padding: 0 var(--space-2);
@@ -67,7 +69,8 @@
 }
 
 .tab:active {
-    background: var(--surface);
+    /* 칸 전체가 네모나게 칠해지지 않게 바탕 대신 크기(--press-scale)로만 보여줌 */
+    color: var(--text);
 }
 
 /* 활성 = 색 + 굵기 + 아이콘 선 굵기 (색만으로 구분하지 않음) */

@@ -38,6 +38,8 @@
 }
 
 .iconLink {
+    --press-scale: var(--press-scale-icon);
+
     min-width: var(--touch);
     min-height: var(--touch);
     margin-left: auto;
@@ -97,8 +99,8 @@
 
 /* 입력창에 포커스가 가면 검색창 전체에 외곽선 (input 자체 outline은 끔) */
 .searchBar:focus-within {
-    outline: 2px solid var(--brand);
-    outline-offset: 2px;
+    outline: 2px solid var(--field-ring);
+    outline-offset: var(--field-ring-offset);
 }
 
 .searchInput {
@@ -271,7 +273,10 @@
     min-width: 0;
 }
 
+/* 버튼("전체 삭제")이 있든 없든 줄 높이를 같게 — 제목 아래 여백이 섹션마다 달라지지 않음 */
 .sectionHead {
+    min-height: var(--touch);
+
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -325,6 +330,8 @@
     display: flex;
     gap: var(--space-2);
     overflow-x: auto;
+    /* 막대는 숨김 — 끝에서 잘려 보이는 항목이 더 있다는 표시 */
+    scrollbar-width: none;
 }
 
 /* [검색어 링크][✕ 버튼] 한 덩어리. 긴 검색어는 최대 폭에서 말줄임 */
@@ -404,6 +411,8 @@
     display: flex;
     gap: var(--space-3);
     overflow-x: auto;
+    /* 막대는 숨김 — 끝에서 잘려 보이는 항목이 더 있다는 표시 */
+    scrollbar-width: none;
 }
 
 .bookCard {
@@ -458,7 +467,7 @@
 
 /* 오류·결과 없음 */
 .popularMessage {
-    margin-top: var(--space-2);
+    margin-top: var(--space-1);
 
     display: flex;
     flex-direction: column;
@@ -648,7 +657,7 @@
 
     /* 가로 스크롤 → 그리드 */
     .bookRow {
-        margin: var(--space-3) 0 0;
+        margin: var(--space-1) 0 0;
         padding: 0;
 
         display: grid;

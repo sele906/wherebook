@@ -14,8 +14,8 @@
 
 /* 입력창 포커스는 바탕 전체에 외곽선으로 보여줌 */
 .field:focus-within {
-    outline: 2px solid var(--brand);
-    outline-offset: 2px;
+    outline: 2px solid var(--field-ring);
+    outline-offset: var(--field-ring-offset);
 }
 
 .input {

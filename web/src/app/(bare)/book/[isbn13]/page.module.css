@@ -30,6 +30,8 @@
 }
 
 .back {
+    --press-scale: var(--press-scale-icon);
+
     width: var(--touch);
     height: var(--touch);
     border-radius: var(--radius-md);
