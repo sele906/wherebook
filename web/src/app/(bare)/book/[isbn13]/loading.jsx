@@ -19,9 +19,10 @@ export default function BookLoading() {
                 <div className={styles.head}>
                     <div className={styles.cover} />
                     <div className={styles.headText}>
-                        <Skeleton width="12rem" height="var(--text-xl)" />
-                        <Skeleton width="6rem" />
-                        <Skeleton width="8rem" height="var(--text-sm)" />
+                        <Skeleton width="10rem" height="var(--text-xl)" />
+                        <Skeleton width="8rem" />
+                        <Skeleton width="6rem" height="var(--text-md)" />
+                        <Skeleton width="6rem" height="var(--text-sm)" />
                     </div>
                 </div>
             </LoadingArea>

@@ -84,13 +84,20 @@
     display: none;
 }
 
+/* 두 묶음: [제목·부제] [저자·판본]. 제목 20 → 부제 16 → 저자 14 → 판본 13 순으로 작아짐 */
 .headText {
     min-width: 0;
     padding-bottom: var(--space-1);
 
     display: flex;
     flex-direction: column;
-    gap: var(--space-1);
+    gap: var(--space-2);
+}
+
+.credits {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
 }
 
 .title {
@@ -107,16 +114,16 @@
     display: block;
     margin-top: var(--space-1);
 
-    font-size: var(--text-md);
-    font-weight: var(--weight-medium);
+    font-size: var(--text-base);
+    font-weight: var(--weight-semibold);
     letter-spacing: normal;
-    color: var(--text-3);
+    color: var(--text-muted);
 }
 
 .authors {
     margin: 0;
-    font-size: var(--text-base);
-    color: var(--text-2);
+    font-size: var(--text-md);
+    color: var(--text-muted);
 }
 
 .meta {
@@ -141,11 +148,31 @@
     color: var(--text);
 }
 
+/* 섹션 사이 구분 띠 (모바일·태블릿). 목록 행의 1px 선과 헷갈리지 않게 선이 아니라 면으로.
+   본문 여백 밖 화면 끝까지 닿게 늘리는 방식은 .actions와 같음 */
+.holdings,
+.about {
+    position: relative;
+    margin-top: var(--space-8);
+    padding-top: calc(var(--space-2) + var(--space-8));
+}
+
+.holdings::before,
+.about::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: calc((100% - 100cqw) / 2);
+    width: 100cqw;
+    height: var(--space-2);
+
+    background: var(--surface);
+}
+
 /* ---- 소장 도서관 ---- */
 
 .holdings {
     grid-area: holdings;
-    margin-top: var(--space-8);
     min-width: 0;
 }
 
@@ -155,21 +182,33 @@
     color: var(--text-muted);
 }
 
-/* 목록 위 안내 (대출 여부는 전날 기준). 헛걸음 방지라 굵게 + 아이콘.
-   --warning은 휴관·전부 대출중 전용이라 쓰지 않고 강조 본문 색으로. 영어로 길어지면 줄바꿈 */
+/* 대출 배지 설명 (전날 기준). 에러·경고가 아니라서 중립 면 + 보통 굵기.
+   --warning은 휴관·전부 대출중 전용이라 쓰지 않음 */
 .caveat {
-    margin: var(--space-2) 0 0;
+    margin: var(--space-3) 0 0;
+    padding: var(--space-2) var(--space-3);
+
+    border-radius: var(--radius-md);
+    background: var(--surface);
+
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: var(--space-2);
+
     font-size: var(--text-sm);
-    font-weight: var(--weight-semibold);
     line-height: var(--leading-normal);
     color: var(--text-2);
+    word-break: keep-all;
+    text-wrap: pretty;
+}
+
+.caveatSkeleton {
+    margin-top: var(--space-3);
 }
 
 .caveatIcon {
     flex-shrink: 0;
+    color: var(--text-3);
 }
 
 .libList {
@@ -226,17 +265,21 @@
 
 .about {
     grid-area: about;
-    margin-top: var(--space-8);
+    min-width: 0;
 }
 
+/* 길게 읽는 글이라 넓은 줄간격 */
 .description {
     max-width: var(--reading-max);
     margin: var(--space-3) 0 0;
 
     font-size: var(--text-base);
-    line-height: var(--leading-normal);
+    line-height: var(--leading-reading);
     color: var(--text-2);
     white-space: pre-line;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
 }
 
 /* ---- 빌릴 책에 추가 (모바일·태블릿: 화면 아래 고정) ---- */
@@ -369,8 +412,20 @@
         margin-top: var(--space-2);
     }
 
+    /* 띠 대신 오른쪽 칸 안에서만 1px 선. 소장 도서관은 칸의 맨 위라 선이 필요 없음 */
+    .holdings::before,
+    .about::before {
+        display: none;
+    }
+
     .holdings {
         margin-top: 0;
+        padding-top: 0;
+    }
+
+    .about {
+        padding-top: var(--space-8);
+        border-top: 1px solid var(--border);
     }
 
     .actions {

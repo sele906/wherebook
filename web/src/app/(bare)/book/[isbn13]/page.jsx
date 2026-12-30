@@ -6,10 +6,10 @@ import { userAgentFromString } from 'next/server';
 
 import { ApiError, getBook, getLoanStatuses, LOAN_BATCH_SIZE, searchLibrariesByBook } from '@/api';
 import BackLink from '@/components/BackLink';
-import { CircleAlertIcon } from '@/components/icons';
+import { ClockIcon } from '@/components/icons';
 import { LibraryRowSkeleton } from '@/components/LibraryRow';
 import LoanBadge, { LoanBadgeSkeleton } from '@/components/LoanBadge';
-import { LoadingArea } from '@/components/Skeleton';
+import { LoadingArea, Skeleton } from '@/components/Skeleton';
 import { getBase } from '@/lib/base';
 import { bookTitle } from '@/lib/bookTitle';
 import { getMyBorrowList } from '@/lib/borrowList';
@@ -126,8 +126,13 @@ export default async function BookPage({ params, searchParams }) {
                             {main}
                             {sub && <span className={styles.subtitle}>{sub}</span>}
                         </h1>
-                        {book.authors && <p className={styles.authors}>{book.authors}</p>}
-                        {meta && <p className={styles.meta}>{meta}</p>}
+                        {/* 목록에서 말줄임된 저자를 확인하는 곳이라 여기선 자르지 않음 */}
+                        {(book.authors || meta) && (
+                            <div className={styles.credits}>
+                                {book.authors && <p className={styles.authors}>{book.authors}</p>}
+                                {meta && <p className={styles.meta}>{meta}</p>}
+                            </div>
+                        )}
                     </div>
                     {/* 웹(1024px~) 전용 추가 버튼 — 왼쪽 책 정보와 함께 스크롤을 따라옴 */}
                     <div className={styles.headActions}>
@@ -141,14 +146,6 @@ export default async function BookPage({ params, searchParams }) {
                     </h2>
                     {/* 기준 위치는 항상 글자로 */}
                     <p className={styles.base}>{describeBase(base, radiusKm)}</p>
-                    {/* 정보나루 대출 데이터가 하루 단위라, 배지만 믿고 헛걸음하지 않게 목록보다 먼저 굵게 알림.
-                        대출 배지를 안 그리는 크롤러에겐 뺌 */}
-                    {!isBot && (
-                        <p className={styles.caveat}>
-                            <CircleAlertIcon size={18} className={styles.caveatIcon} />
-                            대출 가능 여부는 전날 기준이에요. 가기 전에 도서관에 한 번 확인해 보세요.
-                        </p>
-                    )}
 
                     <Suspense key={`${radiusKm}:${baseKey(base)}`} fallback={<HoldingsSkeleton />}>
                         <Holdings base={base} isbn13={isbn13} radiusKm={radiusKm} checkLoan={!isBot} />
@@ -226,6 +223,15 @@ async function Holdings({ base, isbn13, radiusKm, checkLoan }) {
 
     return (
         <>
+            {/* 정보나루 대출 데이터가 하루 단위라, 배지만 믿고 헛걸음하지 않게 목록 바로 위에서 설명.
+                배지가 있을 때만 — 도서관이 없거나 못 불러왔을 때, 배지를 안 그리는 크롤러에겐 뺌 */}
+            {checkLoan && (
+                <p className={styles.caveat}>
+                    <ClockIcon size={16} className={styles.caveatIcon} />
+                    대출 여부는 전날 기준이에요. 방문 전에 도서관에 확인해 보세요.
+                </p>
+            )}
+
             {/* 첫 묶음: 이름은 바로, 대출 배지는 6곳 결과가 다 오면 한 번에 */}
             <Suspense fallback={<LibraryList isbn13={isbn13} libraries={first} pending={checkLoan} />}>
                 <FirstBatch isbn13={isbn13} libraries={first} checkLoan={checkLoan} />
@@ -282,6 +288,8 @@ function Notice({ title, action }) {
 function HoldingsSkeleton() {
     return (
         <LoadingArea label="소장 도서관을 찾고 있어요">
+            {/* 안내 상자 자리 */}
+            <Skeleton height="2.25rem" radius="var(--radius-md)" className={styles.caveatSkeleton} />
             <ul className={styles.libList}>
                 {Array.from({ length: 4 }, (_, i) => (
                     <LibraryRowSkeleton key={i} />

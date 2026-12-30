@@ -28,6 +28,7 @@ import {
     LuTriangleAlert,
     LuCircleAlert,
     LuNavigation,
+    LuClock,
 } from 'react-icons/lu';
 
 function wrap(Icon) {
@@ -59,3 +60,4 @@ export const RouteIcon = wrap(LuRoute);
 export const WarningIcon = wrap(LuTriangleAlert);
 export const CircleAlertIcon = wrap(LuCircleAlert);
 export const NavigationIcon = wrap(LuNavigation);
+export const ClockIcon = wrap(LuClock);

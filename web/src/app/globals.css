@@ -34,6 +34,7 @@ body {
 
   --leading-tight: 1.3;
   --leading-normal: 1.5;
+  --leading-reading: 1.75;   /* 길게 읽는 글 (책 소개) */
   --tracking-title: -0.02em;
 
   /* ---- 브랜드 ---- */
