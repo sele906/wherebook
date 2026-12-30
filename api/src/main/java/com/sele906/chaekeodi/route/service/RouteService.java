@@ -1,5 +1,6 @@
 package com.sele906.chaekeodi.route.service;
 
+import com.sele906.chaekeodi.book.support.BookTextCleaner;
 import com.sele906.chaekeodi.common.exception.BadRequestException;
 import com.sele906.chaekeodi.common.exception.ServiceBusyException;
 import com.sele906.chaekeodi.holding.domain.LoanStatus;
@@ -394,15 +395,19 @@ public class RouteService {
 
                     if (book == null) {
                         return new RouteResponse.BookSummary(
-                                isbn, null, null, null, null
+                                isbn, null, null, null, null, null, null
                         );
                     }
 
+                    BookTextCleaner.TitleParts parts = BookTextCleaner.splitTitle(book.get("title"));
+
                     return new RouteResponse.BookSummary(
                             isbn,
-                            (String) book.get("title"),
-                            (String) book.get("authors"),
-                            (String) book.get("publisher"),
+                            parts.title(),
+                            parts.subtitle(),
+                            parts.parallelTitle(),
+                            BookTextCleaner.cleanAuthors(book.get("authors")),
+                            BookTextCleaner.cleanPublisher(book.get("publisher")),
                             (String) book.get("publication_year")
                     );
                 })

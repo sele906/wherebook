@@ -69,7 +69,9 @@ public class BookService {
         int from = Math.min(req.getOffset(), all.size());
         int to = Math.min(req.getOffset() + req.getPageSize(), all.size());
 
-        return new BookPopularResponse(all.subList(from, to), req.getPageNo(), req.getPageSize());
+        List<BookPopularItem> page = all.subList(from, to).stream().map(BookPopularItem::toDisplay).toList();
+
+        return new BookPopularResponse(page, req.getPageNo(), req.getPageSize());
     }
 
     public BookSearchResponse searchBooks(BookSearchRequest req) {
@@ -80,7 +82,9 @@ public class BookService {
         }
 
         var result = client.fetchBooks(title.trim(), req.getPageNo(), req.getPageSize());
-        return new BookSearchResponse(result.books(), req.getPageNo(), req.getPageSize(), result.numFound());
+        List<BookSearchItem> books = result.books().stream().map(BookSearchItem::toDisplay).toList();
+
+        return new BookSearchResponse(books, req.getPageNo(), req.getPageSize(), result.numFound());
 
     }
 
@@ -112,6 +116,7 @@ public class BookService {
             });
         }
 
-        return book;
+        // DB에는 원본을 두고 응답만 정리
+        return book.toDisplay();
     }
 }

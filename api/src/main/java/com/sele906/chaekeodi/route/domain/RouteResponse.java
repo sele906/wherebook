@@ -10,7 +10,7 @@ public record RouteResponse(
         List<BookSummary> uncoveredBooks
 ) {
 
-    public record BookSummary(String isbn13, String title, String authors, String publisher, String publicationYear) {}
+    public record BookSummary(String isbn13, String title, String subtitle, String parallelTitle, String authors, String publisher, String publicationYear) {}
 
     public record Stop(int order, String libCode, String libName, double latitude, double longitude, List<BookSummary> books) {}
 

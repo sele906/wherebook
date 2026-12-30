@@ -22,7 +22,9 @@ public class BorrowListService {
     private final BorrowListMapper borrowlistMapper;
 
     public List<BorrowListItem> getBorrowList(UUID userId) {
-        return borrowlistMapper.getBorrowListByUserId(userId);
+        return borrowlistMapper.getBorrowListByUserId(userId).stream()
+                .map(BorrowListItem::toDisplay)
+                .toList();
     }
 
     @Transactional
