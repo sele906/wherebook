@@ -93,9 +93,22 @@
     font-weight: var(--weight-semibold);
     white-space: nowrap;
 
+    display: grid;
+    align-items: center;
+}
+
+/* "추가"와 "추가됨"을 같은 칸에 겹침. 안 보이는 쪽도 자리는 차지해서 버튼 폭이 안 바뀜 */
+.addFace {
+    grid-area: 1 / 1;
+
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: var(--space-1);
+}
+
+.addFace[data-hidden] {
+    visibility: hidden;
 }
 
 .add:hover {

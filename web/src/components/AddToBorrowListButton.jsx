@@ -67,9 +67,16 @@ export default function AddToBorrowListButton({
                         <PlusIcon size={20} strokeWidth={2.2} />
                     )
                 ) : (
+                    // 두 모양을 겹쳐 두고 하나만 보임 — 버튼 폭이 늘 긴 쪽에 맞아서 눌러도 옆 제목이 밀리지 않음
                     <>
-                        {added ? <CheckIcon size={16} strokeWidth={2.6} /> : <PlusIcon size={16} strokeWidth={2.4} />}
-                        <span aria-hidden="true">{added ? '추가됨' : '추가'}</span>
+                        <span className={styles.addFace} data-hidden={added || undefined} aria-hidden="true">
+                            <PlusIcon size={16} strokeWidth={2.4} />
+                            추가
+                        </span>
+                        <span className={styles.addFace} data-hidden={!added || undefined} aria-hidden="true">
+                            <CheckIcon size={16} strokeWidth={2.6} />
+                            추가됨
+                        </span>
                     </>
                 )}
             </button>
