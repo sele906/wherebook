@@ -6,8 +6,8 @@
  * @property {string} title
  * @property {string|null} subtitle  부제
  * @property {string|null} parallelTitle  다른 언어 제목 (항상 영어는 아님)
- * @property {string} authors
- * @property {string} publisher
+ * @property {string|null} authors
+ * @property {string|null} publisher
  * @property {string} publicationYear
  * @property {string} imageUrl
  * @property {number} loanCount
@@ -28,8 +28,8 @@
  * @property {string} title
  * @property {string|null} subtitle  부제
  * @property {string|null} parallelTitle  다른 언어 제목 (항상 영어는 아님)
- * @property {string} authors
- * @property {string} publisher
+ * @property {string|null} authors
+ * @property {string|null} publisher
  * @property {string} publicationYear
  * @property {string} imageUrl
  * @property {string} startDt   집계 시작일 (ISO, 서울 00:00)
@@ -50,8 +50,8 @@
  * @property {string} title
  * @property {string|null} subtitle  부제
  * @property {string|null} parallelTitle  다른 언어 제목 (항상 영어는 아님)
- * @property {string} authors
- * @property {string} publisher
+ * @property {string|null} authors
+ * @property {string|null} publisher
  * @property {string} publicationYear
  * @property {string} classNo
  * @property {string} className
@@ -153,8 +153,8 @@
  * @property {string} title
  * @property {string|null} subtitle  부제
  * @property {string|null} parallelTitle  다른 언어 제목 (항상 영어는 아님)
- * @property {string} authors
- * @property {string} publisher
+ * @property {string|null} authors
+ * @property {string|null} publisher
  * @property {string} publicationYear
  * @property {string} addedAt  ISO 날짜 문자열
  */
