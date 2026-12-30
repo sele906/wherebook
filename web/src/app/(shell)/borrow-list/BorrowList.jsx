@@ -168,7 +168,8 @@ export default function BorrowList({ initialItems, baseBar }) {
                     <p role="status" className={ctaMessage ? styles.message : 'sr-only'}>
                         {ctaMessage?.text}
                     </p>
-                    <Link href={routeHref} className={styles.primary} onClick={planRoute}>
+                    {/* 미리 불러오기는 끔 — 버튼이 보이거나 체크를 바꿀 때마다 동선 API·정보나루를 부르지 않게 */}
+                    <Link href={routeHref} prefetch={false} className={styles.primary} onClick={planRoute}>
                         <RouteIcon size={20} strokeWidth={2.2} />
                         {`${countFormat.format(selectedItems.length)}권으로 동선 짜기`}
                     </Link>
