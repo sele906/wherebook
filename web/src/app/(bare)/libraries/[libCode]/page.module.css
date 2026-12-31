@@ -59,26 +59,69 @@
     color: var(--text);
 }
 
-.address {
+/* 이 화면에서 가장 궁금한 값이라 제목 바로 아래, 주소보다 크게. 제목과는 gap + 4px = 8px */
+.distance {
     margin: var(--space-1) 0 0;
+
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-1);
+
     font-size: var(--text-base);
-    color: var(--text-2);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-normal);
+    color: var(--text);
 }
 
-.distance {
+.distance strong {
+    font-weight: inherit;
+    color: var(--brand);
+}
+
+/* 첫 줄 글자 가운데에 맞춤 */
+.distanceIcon {
+    flex-shrink: 0;
+    margin-top: 0.25em;
+    color: var(--brand);
+}
+
+.address {
     margin: 0;
-    font-size: var(--text-sm);
+    font-size: var(--text-md);
     color: var(--text-muted);
 }
 
+/* 거리 줄이 없을 때도 제목과 8px */
+.title + .address {
+    margin-top: var(--space-1);
+}
+
 .directions {
-    margin-top: var(--space-3);
+    margin-top: var(--space-4);
 }
 
 /* ---- 섹션 ---- */
 
 .section {
-    margin-top: var(--space-8);
+    margin-top: var(--space-6);
+}
+
+/* 구분 띠: [이름·거리·주소·길찾기] / [운영 정보] / [도서관 정보]. 책 상세의 띠와 같은 모양.
+   본문 여백 밖 화면 끝까지 닿게 늘림. 웹도 한 단이라 모든 폭에서 띠를 씀 */
+.banded {
+    position: relative;
+    padding-top: calc(var(--space-2) + var(--space-6));
+}
+
+.banded::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: calc((100% - 100cqw) / 2);
+    width: 100cqw;
+    height: var(--space-2);
+
+    background: var(--surface);
 }
 
 .sectionTitle {
@@ -91,20 +134,28 @@
 
 /* 라벨 | 내용 두 칸. 라벨 폭은 영어로 바뀌어도 늘어나게 고정하지 않음 */
 .info {
-    margin: var(--space-3) 0 0;
+    margin: var(--space-4) 0 0;
 }
 
 .infoRow {
     padding: var(--space-3) 0;
-    border-top: 1px solid var(--border);
 
     display: grid;
     grid-template-columns: minmax(4.5rem, max-content) minmax(0, 1fr);
     column-gap: var(--space-4);
 }
 
+/* 선은 줄과 줄 사이에만. 바깥 테두리는 섹션 띠와 겹쳐 보여서 없음 */
+.infoRow + .infoRow {
+    border-top: 1px solid var(--border);
+}
+
+.infoRow:first-child {
+    padding-top: 0;
+}
+
 .infoRow:last-child {
-    border-bottom: 1px solid var(--border);
+    padding-bottom: 0;
 }
 
 .infoRow dt {
@@ -141,11 +192,32 @@
     overflow-wrap: anywhere;
 }
 
-.note {
-    max-width: var(--reading-max);
-    margin: var(--space-2) 0 0;
+/* 운영 정보 안내. 책 상세 .caveat와 같은 모양 (바꿀 땐 같이) */
+.caveat {
+    margin: var(--space-3) 0 0;
+    padding: var(--space-2) var(--space-3);
+
+    border-radius: var(--radius-md);
+    background: var(--surface);
+
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+
     font-size: var(--text-sm);
-    color: var(--text-muted);
+    line-height: var(--leading-normal);
+    color: var(--text-2);
+    word-break: keep-all;
+    text-wrap: pretty;
+}
+
+.caveatSkeleton {
+    margin-top: var(--space-3);
+}
+
+.caveatIcon {
+    flex-shrink: 0;
+    color: var(--text-3);
 }
 
 /* ==========================================================

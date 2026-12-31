@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { ApiError, getLibrary } from '@/api';
 import BackLink from '@/components/BackLink';
 import DirectionLinks from '@/components/DirectionLinks';
+import { ClockIcon, PinIcon } from '@/components/icons';
 import { getBase } from '@/lib/base';
 import { isValidLibCode } from '@/lib/ids';
 import { distanceFromBase, formatDistance } from '@/lib/location';
@@ -87,11 +88,16 @@ export default async function LibraryPage({ params }) {
 
             <header className={styles.head}>
                 <h1 className={styles.title}>{library.name}</h1>
-                <p className={styles.address}>{library.address}</p>
                 {distance != null && (
                     // 기준 위치는 항상 글자로 (DESIGN.md)
-                    <p className={styles.distance}>{`${base.label}에서 ${formatDistance(distance)}`}</p>
+                    <p className={styles.distance}>
+                        <PinIcon size={16} className={styles.distanceIcon} />
+                        <span>
+                            {base.label}에서 <strong>{formatDistance(distance)}</strong>
+                        </span>
+                    </p>
                 )}
+                <p className={styles.address}>{library.address}</p>
             </header>
 
             <section className={styles.section} aria-labelledby="directions-heading">
@@ -104,10 +110,14 @@ export default async function LibraryPage({ params }) {
             </section>
 
             {(hours.length > 0 || closed.length > 0) && (
-                <section className={styles.section} aria-labelledby="hours-heading">
+                <section className={`${styles.section} ${styles.banded}`} aria-labelledby="hours-heading">
                     <h2 id="hours-heading" className={styles.sectionTitle}>
                         운영 정보
                     </h2>
+                    <p className={styles.caveat}>
+                        <ClockIcon size={16} className={styles.caveatIcon} />
+                        도서관 사정에 따라 달라질 수 있어요. 방문 전에 도서관에 확인해 보세요.
+                    </p>
                     <dl className={styles.info}>
                         {hours.length > 0 && (
                             <div className={styles.infoRow}>
@@ -134,11 +144,10 @@ export default async function LibraryPage({ params }) {
                             </div>
                         )}
                     </dl>
-                    <p className={styles.note}>도서관 사정에 따라 달라질 수 있어요. 방문 전에 도서관에 확인해 보세요.</p>
                 </section>
             )}
 
-            <section className={styles.section} aria-labelledby="contact-heading">
+            <section className={`${styles.section} ${styles.banded}`} aria-labelledby="contact-heading">
                 <h2 id="contact-heading" className={styles.sectionTitle}>
                     도서관 정보
                 </h2>
