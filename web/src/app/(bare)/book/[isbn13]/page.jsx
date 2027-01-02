@@ -2,7 +2,6 @@ import { Suspense } from 'react';
 import Link from 'next/link';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
-import { userAgentFromString } from 'next/server';
 
 import { ApiError, getBook, getLoanStatuses, LOAN_BATCH_SIZE, searchLibrariesByBook } from '@/api';
 import BackLink from '@/components/BackLink';
@@ -12,6 +11,7 @@ import LoanBadge, { LoanBadgeSkeleton } from '@/components/LoanBadge';
 import { LoadingArea, Skeleton } from '@/components/Skeleton';
 import { getBase } from '@/lib/base';
 import { bookTitle } from '@/lib/bookTitle';
+import { isBotUserAgent } from '@/lib/bots';
 import { getMyBorrowList } from '@/lib/borrowList';
 import { BUSY_MESSAGE, isServiceBusy } from '@/lib/busyMessage';
 import { isValidIsbn13 } from '@/lib/ids';
@@ -31,6 +31,8 @@ import styles from './page.module.css';
  *   - 다음 묶음: "더 보기"(MoreLibraries)를 누르면 6곳씩 붙이고 그 6곳만 조회.
  * 도서관 행을 누르면 펼쳐지면서 그 도서관 하나의 청구기호를 조회해 보여준다 (HoldingRow).
  * 봇(검색엔진·AI 크롤러)에게는 대출 여부를 조회하지 않고(정보나루 호출량 보호), 소장 도서관을 한 번에 다 그린다.
+ *   Suspense를 거친 내용은 <div hidden>에 담겨 와서 JS를 실행하지 않는 봇이 못 읽을 수 있어, 봇에게는 Suspense 없이 그린다.
+ *   같은 이유로 봇은 loading.jsx가 없는 /crawler 경로로 이 페이지를 본다 (proxy.js).
  *
  * 쿼리: r = 반경 km (1·3·5·10)
  *
@@ -38,10 +40,6 @@ import styles from './page.module.css';
  * TODO: "지도에서 보기" 버튼·"지도" 링크 — 지도 화면이 생기면 추가.
  * TODO: canonical — 사이트 주소(metadataBase)가 정해지면 쿼리 없는 /book/{isbn13} 으로 지정.
  */
-
-// next/server의 isBot이 못 잡는 봇: 국내 검색엔진(네이버 Yeti, 다음 Daumoa 등)과
-// 이름에 bot이 없는 AI (사용자가 물어볼 때 페이지를 읽는 Claude-User, Perplexity-User 등)
-const EXTRA_BOTS = /yeti|daum|bot|crawl|spider|slurp|claude-user|perplexity-user|mistralai-user|meta-externalfetcher/i;
 
 async function loadBook(isbn13) {
     if (!isValidIsbn13(isbn13)) notFound();
@@ -99,8 +97,7 @@ export default async function BookPage({ params, searchParams }) {
     const radiusKm = readRadiusKm(query.r);
     const [base, inBorrowList] = await Promise.all([getBase(), loadInBorrowList(isbn13)]);
 
-    const ua = (await headers()).get('user-agent') ?? '';
-    const isBot = userAgentFromString(ua).isBot || EXTRA_BOTS.test(ua);
+    const isBot = isBotUserAgent((await headers()).get('user-agent'));
 
     const { main, sub, full } = bookTitle(book);
     const cover = toHttps(book.imageUrl);
@@ -148,9 +145,13 @@ export default async function BookPage({ params, searchParams }) {
                     {/* 기준 위치는 항상 글자로 */}
                     <p className={styles.base}>{describeBase(base, radiusKm)}</p>
 
-                    <Suspense key={`${radiusKm}:${baseKey(base)}`} fallback={<HoldingsSkeleton />}>
-                        <Holdings base={base} isbn13={isbn13} radiusKm={radiusKm} checkLoan={!isBot} />
-                    </Suspense>
+                    {isBot ? (
+                        <Holdings base={base} isbn13={isbn13} radiusKm={radiusKm} checkLoan={false} />
+                    ) : (
+                        <Suspense key={`${radiusKm}:${baseKey(base)}`} fallback={<HoldingsSkeleton />}>
+                            <Holdings base={base} isbn13={isbn13} radiusKm={radiusKm} checkLoan />
+                        </Suspense>
+                    )}
                 </section>
 
                 {book.description && (
@@ -236,9 +237,13 @@ async function Holdings({ base, isbn13, radiusKm, checkLoan }) {
             )}
 
             {/* 첫 묶음: 이름은 바로, 대출 배지는 6곳 결과가 다 오면 한 번에 */}
-            <Suspense fallback={<LibraryList isbn13={isbn13} libraries={first} pending={checkLoan} />}>
-                <FirstBatch isbn13={isbn13} libraries={first} checkLoan={checkLoan} />
-            </Suspense>
+            {checkLoan ? (
+                <Suspense fallback={<LibraryList isbn13={isbn13} libraries={first} pending />}>
+                    <FirstBatch isbn13={isbn13} libraries={first} />
+                </Suspense>
+            ) : (
+                <LibraryList isbn13={isbn13} libraries={first} />
+            )}
 
             <MoreLibraries
                 isbn13={isbn13}
@@ -250,13 +255,11 @@ async function Holdings({ base, isbn13, radiusKm, checkLoan }) {
     );
 }
 
-async function FirstBatch({ isbn13, libraries, checkLoan }) {
-    const statuses = checkLoan
-        ? await getLoanStatuses(
-              isbn13,
-              libraries.map((lib) => lib.libCode)
-          )
-        : null;
+async function FirstBatch({ isbn13, libraries }) {
+    const statuses = await getLoanStatuses(
+        isbn13,
+        libraries.map((lib) => lib.libCode)
+    );
 
     return <LibraryList isbn13={isbn13} libraries={libraries} statuses={statuses} />;
 }
