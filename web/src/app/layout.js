@@ -11,6 +11,7 @@
  */
 import { Noto_Sans_KR } from 'next/font/google';
 
+import { SITE_URL } from '@/lib/siteUrl';
 import { THEME_STORAGE_KEY } from '@/lib/theme';
 
 import './globals.css';
@@ -23,6 +24,9 @@ const notoSansKr = Noto_Sans_KR({
 });
 
 export const metadata = {
+    // 하위 페이지의 canonical 같은 상대 주소 앞에 붙는다.
+    // canonical은 여기 넣지 않는다 — 하위 페이지가 전부 물려받아 모두 홈 주소를 가리키게 된다
+    metadataBase: new URL(SITE_URL),
     // 하위 페이지는 페이지 이름만 적으면 "페이지 이름 - 책어디"로 붙는다
     title: {
         template: '%s - 책어디',

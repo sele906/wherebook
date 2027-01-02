@@ -24,6 +24,7 @@ const DESCRIPTION = '전국 도서관을 시도와 시군구별로 찾아보세�
 export const metadata = {
     title: TITLE,
     description: DESCRIPTION,
+    alternates: { canonical: '/regions' },
     openGraph: { title: TITLE, description: DESCRIPTION, type: 'website' },
 };
 

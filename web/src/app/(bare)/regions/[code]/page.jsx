@@ -59,7 +59,12 @@ export async function generateMetadata({ params }) {
             ? `${name} 도서관 ${count}곳을 시군구별로 찾아보세요. 도서관마다 주소와 운영시간, 휴관일을 확인할 수 있어요.`
             : `${name} 도서관 ${count}곳의 이름과 주소를 모았어요. 도서관마다 운영시간과 휴관일을 확인할 수 있어요.`;
 
-    return { title, description, openGraph: { title, description, type: 'website' } };
+    return {
+        title,
+        description,
+        alternates: { canonical: `/regions/${code}` },
+        openGraph: { title, description, type: 'website' },
+    };
 }
 
 export default async function RegionPage({ params }) {

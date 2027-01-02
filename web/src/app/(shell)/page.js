@@ -31,6 +31,10 @@ import styles from './page.module.css';
  * TODO: 인기 대출 "더보기" — 인기 대출 목록 화면이 생기면 섹션 제목 옆에 링크 추가
  */
 
+export const metadata = {
+    alternates: { canonical: '/' },
+};
+
 const NEARBY_COUNT = 3;
 const POPULAR_COUNT = 6;
 const numberFormat = new Intl.NumberFormat('ko-KR');

@@ -1,6 +1,7 @@
 export { ApiError } from "./client";
 export { searchBooks, getPopularBooks, getBook } from "./books";
 export { searchLibraries, searchLibraryPins, getLibraryRegions, getLibrary } from "./libraries";
+export { getSitemapIds } from "./sitemap";
 export { searchPlaces, getPlaceCoord } from "./places";
 export { GUEST_COOKIE, getBorrowList, addToBorrowList, removeFromBorrowList } from "./borrowList";
 export {

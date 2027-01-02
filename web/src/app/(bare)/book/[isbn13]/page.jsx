@@ -38,7 +38,6 @@ import styles from './page.module.css';
  *
  * 기준 위치는 쿠키(getBase). 쿠키가 없는 크롤러는 기본값(서울 시청) 기준으로 본다.
  * TODO: "지도에서 보기" 버튼·"지도" 링크 — 지도 화면이 생기면 추가.
- * TODO: canonical — 사이트 주소(metadataBase)가 정해지면 쿼리 없는 /book/{isbn13} 으로 지정.
  */
 
 async function loadBook(isbn13) {
@@ -80,6 +79,7 @@ export async function generateMetadata({ params }) {
         // 저자가 없는 책은 null로 옴
         title: book.authors ? `${main} (${book.authors})` : main,
         description,
+        alternates: { canonical: `/book/${isbn13}` },
         openGraph: {
             title: main,
             description,

@@ -65,6 +65,7 @@ export async function generateMetadata({ params }) {
     return {
         title: library.name,
         description,
+        alternates: { canonical: `/libraries/${libCode}` },
         openGraph: { title: library.name, description, type: 'website' },
     };
 }
