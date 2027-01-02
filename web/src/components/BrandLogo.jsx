@@ -3,7 +3,7 @@
  * 색은 CSS 변수로 칠해서 다크에서는 밝은 브랜드 바탕 + 먹색 도형으로 바뀐다.
  * 파비콘·앱 아이콘은 app/icon.svg, app/apple-icon.png 가 따로 맡는다 (색 고정).
  *
- * 글자("책어디")는 이 SVG에 넣지 않는다 — 쓰는 쪽에서 텍스트로 붙인다.
+ * 글자("빌릴책")는 이 SVG에 넣지 않는다 — 쓰는 쪽에서 텍스트로 붙인다.
  */
 export default function BrandLogo({ size = 28 }) {
     return (

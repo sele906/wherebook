@@ -1,12 +1,12 @@
-# 📚 책어디 (WhereBook)
+# 📚 빌릴책 (WhereBook)
 
 > 읽고 싶은 책, 어느 도서관에 있을까? 
 > 원하는 책을 담으면 **소장 도서관과 대출 가능 여부를 찾아 방문 동선까지** 짜주는 도서관 책 찾기 서비스
 
-🔗 **서비스** : [책어디](https://wherebook.vercel.app/)
+🔗 **서비스** : [빌릴책](https://wherebook.vercel.app/)
 📝 **소개** : [프로젝트 상세](https://sele906.notion.site/43d719d5ab6e81cea317e5e2e155e073)
 
-<!-- 스크린샷 2~3장 (검색 / 빌릴책 / 지도·동선) -->
+<!-- 스크린샷 2~3장 (검색 / 담은 책 / 지도·동선) -->
 <p align="center">
   <img src="web/assets/docs/main.png"/>
 </p>
@@ -16,7 +16,7 @@
 | 기능 | 설명 |
 |---|---|
 | 🔍 **책 검색** | 책을 검색하면 소장 도서관, 대출 가능 여부, 청구기호를 보여줌 |
-| 🎒 **빌릴책** | 빌리고 싶은 책을 담아두는 목록 |
+| 🎒 **담은 책** | 빌리고 싶은 책을 담아두는 목록 |
 | 🗺️ **동선 추천** | 담은 책 기준으로 방문 경로 제안 |
 | 📍 **내 주변** | 저장한 위치 기준 가까운 도서관을 목록·지도로 확인 |
 
@@ -58,7 +58,7 @@
 | `GET` | `/api/books/{isbn13}/libraries` | 소장 도서관 목록 |
 | `GET` | `/api/books/{isbn13}/libraries/{libCode}/call-number` | 청구기호 |
 | `GET` | `/api/books/{isbn13}/libraries/{libCode}/loan-status` | 대출 가능 여부 |
-| `GET` `POST` `DELETE` | `/api/borrow-list`, `/api/borrow-list/{isbn13}` | 빌릴책 조회·담기·삭제 |
+| `GET` `POST` `DELETE` | `/api/borrow-list`, `/api/borrow-list/{isbn13}` | 담은 책 조회·담기·삭제 |
 | `POST` | `/api/route` | 방문 동선 계산 |
 | `GET` | `/api/places`, `/api/places/coord` | 위치 검색, 좌표 조회 |
 | `POST` | `/api/guest` | 익명 게스트 로그인 |
@@ -119,7 +119,7 @@ wherebook
 │   ├── src/main/java/com/sele906/chaekeodi/
 │   │   ├── library/                            # 도서관 검색·상세
 │   │   ├── book/  holding/                     # 책 정보, 소장 도서관·대출 여부
-│   │   ├── borrowList/                         # 빌릴책 담기·목록
+│   │   ├── borrowList/                         # 담은 책 담기·목록
 │   │   ├── route/                              # 방문 동선 계산
 │   │   ├── place/                              # 위치 검색
 │   │   ├── user/                               # 익명 게스트 식별

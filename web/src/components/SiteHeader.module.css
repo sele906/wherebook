@@ -64,7 +64,7 @@
     min-width: var(--touch);
 }
 
-/* 빌릴 책 권수 (라벨 옆 알약) */
+/* 담은 책 권수 (라벨 옆 알약) */
 .badge {
     min-width: 1.25rem;
     height: 1.25rem;

@@ -500,7 +500,7 @@
     transform: scale(0.94);
 }
 
-/* 추가됨 = 연한 브랜드 바탕 + 체크 아이콘 (aria-pressed로 상태도 함께) */
+/* 담김 = 연한 브랜드 바탕 + 체크 아이콘 (aria-pressed로 상태도 함께) */
 .addButton[aria-pressed='true'] {
     background: var(--brand-subtle);
 }

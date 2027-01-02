@@ -14,7 +14,7 @@ import { toHttps } from '@/lib/url';
 import styles from './page.module.css';
 
 /*
- * 빌릴 책 목록 (클라이언트). 처음 목록은 서버가 넘겨준 API 응답(initialItems)이고, 프론트에 따로 원본을 두지 않는다.
+ * 담은 책 목록 (클라이언트). 처음 목록은 서버가 넘겨준 API 응답(initialItems)이고, 프론트에 따로 원본을 두지 않는다.
  * - 빼기(✕ / 선택한 책 빼기): 바로 목록에서 지우고(낙관적 업데이트) 실패한 책만 제자리로 되돌린 뒤 알려준다.
  * - 선택: 처음엔 전부 선택. 동선 짜기에 쓸 책을 고르는 용도.
  * - 동선 짜기: 고른 책의 ISBN으로 동선 화면(/borrow-list/route?isbn=)으로 이동.
@@ -77,7 +77,7 @@ export default function BorrowList({ initialItems, baseBar }) {
         });
 
         if (failed.size === 0) {
-            setListMessage({ kind: 'done', text: `빌릴 책에서 ${countFormat.format(targets.length)}권을 뺐어요` });
+            setListMessage({ kind: 'done', text: `담은 책에서 ${countFormat.format(targets.length)}권을 뺐어요` });
             return;
         }
         // 실패한 책만 원래 자리로 (그사이 따로 뺀 책은 그대로 둠)
@@ -110,7 +110,7 @@ export default function BorrowList({ initialItems, baseBar }) {
         <>
             <header className={styles.head}>
                 <h1 ref={headingRef} tabIndex={-1} className={styles.title}>
-                    빌릴 책
+                    담은 책
                     {total > 0 && (
                         <>
                             <span className={styles.count} aria-hidden="true">
@@ -142,8 +142,8 @@ export default function BorrowList({ initialItems, baseBar }) {
 
             {total === 0 ? (
                 <div className={styles.empty}>
-                    <p className={styles.emptyTitle}>빌릴 책이 비어 있어요</p>
-                    <p className={styles.emptyText}>읽고 싶은 책을 검색해서 빌릴 책에 추가해 보세요.</p>
+                    <p className={styles.emptyTitle}>담은 책이 없어요</p>
+                    <p className={styles.emptyText}>읽고 싶은 책을 검색해서 담아 보세요.</p>
                     <Link href="/" className={styles.primary}>
                         <SearchIcon size={20} strokeWidth={2.4} />
                         책 검색

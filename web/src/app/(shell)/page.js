@@ -47,7 +47,7 @@ export default async function Home() {
             {/* 모바일·태블릿 헤더. 1024px 이상에서는 SiteHeader가 대신함 */}
             <header className={styles.mobileHeader}>
                 <BrandLogo size={28} />
-                <span className={styles.wordmark}>책어디</span>
+                <span className={styles.wordmark}>빌릴책</span>
                 <Link href="/settings" className={styles.iconLink} aria-label="설정">
                     <GearIcon size={22} />
                 </Link>
@@ -149,7 +149,7 @@ function PopularSkeleton() {
 }
 
 async function PopularBooks() {
-    // 빌릴 책 목록도 같이 받아서 이미 담긴 책은 처음부터 "추가됨"으로 (실패하면 null → 전부 "추가" 모양)
+    // 담은 책 목록도 같이 받아서 이미 담긴 책은 처음부터 "담김"으로 (실패하면 null → 전부 "담기" 모양)
     const [data, borrowList] = await Promise.all([
         getPopularBooks({ pageSize: POPULAR_COUNT }).catch((e) => {
             if (e instanceof ApiError) return null;

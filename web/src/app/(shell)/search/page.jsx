@@ -83,7 +83,7 @@ export default async function SearchPage({ searchParams }) {
 }
 
 async function Results({ q, page }) {
-    // 빌릴 책 목록도 같이 받아서 이미 담긴 책은 처음부터 "추가됨"으로 (실패하면 null → 전부 "추가" 모양)
+    // 담은 책 목록도 같이 받아서 이미 담긴 책은 처음부터 "담김"으로 (실패하면 null → 전부 "담기" 모양)
     const [data, borrowList] = await Promise.all([
         searchBooks({ title: q, pageNo: page, pageSize: PAGE_SIZE }).catch((e) => {
             if (e instanceof ApiError) return null;

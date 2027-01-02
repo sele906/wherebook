@@ -27,12 +27,13 @@ export const metadata = {
     // 하위 페이지의 canonical 같은 상대 주소 앞에 붙는다.
     // canonical은 여기 넣지 않는다 — 하위 페이지가 전부 물려받아 모두 홈 주소를 가리키게 된다
     metadataBase: new URL(SITE_URL),
-    // 하위 페이지는 페이지 이름만 적으면 "페이지 이름 - 책어디"로 붙는다
+    // 하위 페이지는 페이지 이름만 적으면 "페이지 이름 - 빌릴책"로 붙는다
     title: {
-        template: '%s - 책어디',
-        default: '책어디 - 내 주변 도서관 책 찾기',
+        template: '%s - 빌릴책',
+        default: '빌릴책 - 도서관 책찾기',
     },
-    description: '도서관 검색 서비스',
+    description:
+        '빌리고 싶은 책이 가까운 어느 도서관에 있는지, 여러 권을 어떤 순서로 빌리면 좋을지 알려드려요.',
     // 로고 파일은 public/logo/ 에 모아둠 (원본 디자인 파일은 assets/logo/)
     icons: {
         icon: { url: '/logo/icon.svg', type: 'image/svg+xml' },

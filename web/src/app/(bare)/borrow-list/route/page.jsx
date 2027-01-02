@@ -25,7 +25,7 @@ import styles from './page.module.css';
 
 /*
  * 동선 추천 — /borrow-list/route?isbn=978...,978...&r=1
- * 빌릴 책에서 고른 책(isbn)을 어느 도서관에서, 어떤 순서로 빌릴지 보여주는 곳 (목업 "동선 추천").
+ * 담은 책에서 고른 책(isbn)을 어느 도서관에서, 어떤 순서로 빌릴지 보여주는 곳 (목업 "동선 추천").
  * 깊은 화면이라 (bare) 그룹: 탭 없이 뒤로가기.
  *
  * 동선 API(POST /api/route)는 도서관마다 대출 여부를 조회해서 몇 초 걸린다.
@@ -77,9 +77,9 @@ export default async function RoutePage({ searchParams }) {
                         </div>
                     </header>
                     <div className={styles.notice}>
-                        <p className={styles.noticeTitle}>빌릴 책에서 동선을 짤 책을 골라 주세요</p>
+                        <p className={styles.noticeTitle}>담은 책에서 동선을 짤 책을 골라 주세요</p>
                         <Link href="/borrow-list" className={styles.secondary}>
-                            빌릴 책으로 가기
+                            담은 책으로 가기
                         </Link>
                     </div>
                 </>

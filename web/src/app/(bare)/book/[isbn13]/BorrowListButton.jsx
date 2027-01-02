@@ -10,24 +10,24 @@ import { borrowListErrorMessage } from '@/lib/borrowListMessages';
 import styles from './page.module.css';
 
 /*
- * 책 상세의 "빌릴 책에 추가" ↔ "추가됨" 토글.
+ * 책 상세의 "책 담기" ↔ "담김" 토글.
  * 버튼이 모바일 하단 바와 웹 왼쪽에 하나씩 있어서(CSS로 한 곳만 보임) 상태는 Provider 하나가 들고,
- * 두 버튼은 같은 상태를 읽는다 (빌릴 책 목록 조회도 한 번).
+ * 두 버튼은 같은 상태를 읽는다 (담은 책 목록 조회도 한 번).
  *
- * - 처음 상태(initialAdded)는 서버가 확인해서 넘겨준다 → 이미 담긴 책은 처음부터 "추가됨".
- *   서버가 확인하지 못했으면(null) 브라우저에서 빌릴 책 목록을 불러와 정한다. 응답 전에는 "추가" 모양.
+ * - 처음 상태(initialAdded)는 서버가 확인해서 넘겨준다 → 이미 담긴 책은 처음부터 "담김".
+ *   서버가 확인하지 못했으면(null) 브라우저에서 담은 책 목록을 불러와 정한다. 응답 전에는 "담기" 모양.
  * - 누르면 바로 바꾸고(낙관적 업데이트) 요청이 실패하면 되돌린 뒤 버튼 아래에 알려준다.
  * - 추가·빼기 둘 다 여러 번 보내도 결과가 같아서, 목록 응답 전에 눌러도 안전하다.
  * 최대 권수를 넘으면(409) 되돌리고 그 이유를 안내한다 (borrowListErrorMessage).
- * 웹 헤더의 빌릴 책 배지 권수도 누르는 즉시 ±1, 실패하면 되돌린다 (changeCount).
- * TODO: 뒤로가기로 돌아오면 이전에 그린 화면을 다시 쓸 수 있다 (다른 화면에서 빼면 잠깐 "추가됨"으로 남음)
+ * 웹 헤더의 담은 책 배지 권수도 누르는 즉시 ±1, 실패하면 되돌린다 (changeCount).
+ * TODO: 뒤로가기로 돌아오면 이전에 그린 화면을 다시 쓸 수 있다 (다른 화면에서 빼면 잠깐 "담김"으로 남음)
  */
 
 const BorrowListContext = createContext(null);
 
 const DONE_MESSAGES = {
-    added: '빌릴 책에 추가했어요',
-    removed: '빌릴 책에서 뺐어요',
+    added: '책을 담았어요',
+    removed: '담은 책에서 뺐어요',
 };
 
 export function BorrowListProvider({ isbn13, initialAdded, children }) {
@@ -48,7 +48,7 @@ export function BorrowListProvider({ isbn13, initialAdded, children }) {
                 setAdded(items.some((item) => item.isbn13 === isbn13));
             })
             .catch(() => {
-                // 몰라도 누르면 동작하므로 "추가" 모양으로 둔다
+                // 몰라도 누르면 동작하므로 "담기" 모양으로 둔다
                 if (!ignore && !touchedRef.current) setAdded(false);
             });
         return () => {
@@ -100,7 +100,7 @@ export default function BorrowListButton() {
                 onClick={toggle}
             >
                 {added ? <CheckIcon size={20} strokeWidth={2.6} /> : <PlusIcon size={20} strokeWidth={2.4} />}
-                {added ? '추가됨' : '빌릴 책에 추가'}
+                {added ? '담김' : '책 담기'}
             </button>
 
             {/* 결과 안내. 성공은 스크린리더만, 실패는 화면에도 보여준다 */}

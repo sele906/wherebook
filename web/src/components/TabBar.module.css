@@ -33,7 +33,7 @@
     display: flex;
 }
 
-/* 빌릴 책 권수. 아이콘 오른쪽 위에 겹침, 숫자가 길어지면 옆으로 늘어남 */
+/* 담은 책 권수. 아이콘 오른쪽 위에 겹침, 숫자가 길어지면 옆으로 늘어남 */
 .badge {
     position: absolute;
     top: calc(-1 * var(--space-1));
