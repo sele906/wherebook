@@ -43,6 +43,6 @@ export function searchLibraryPins({ keyword, regionCode, dtlRegionCode, latitude
 
 // 도서관 상세 — GET /api/libraries/{libCode}
 /** @returns {Promise<import("./types").Library>} */
-export function getLibrary(libCode) {
-  return apiGet(`/api/libraries/${encodeURIComponent(libCode)}`);
+export function getLibrary(libCode, init) {
+  return apiGet(`/api/libraries/${encodeURIComponent(libCode)}`, undefined, init);
 }

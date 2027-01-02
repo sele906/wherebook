@@ -16,6 +16,6 @@ export function getPopularBooks({ pageNo, pageSize } = {}) {
 
 // 도서 상세 — GET /api/books/{isbn13}
 /** @returns {Promise<import("./types").Book>} */
-export function getBook(isbn13) {
-  return apiGet(`/api/books/${encodeURIComponent(isbn13)}`);
+export function getBook(isbn13, init) {
+  return apiGet(`/api/books/${encodeURIComponent(isbn13)}`, undefined, init);
 }
