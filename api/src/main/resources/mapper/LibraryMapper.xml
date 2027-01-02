@@ -193,6 +193,31 @@
         <include refid="searchWhere"/>
     </select>
 
+    <!-- 지역별 도서관 수: 시도(2자리)와 시군구(5자리)를 한 번에. JOIN이라 0곳인 지역은 빠짐 -->
+    <select id="findLibraryRegions" resultType="LibraryRegionItem">
+        SELECT
+            r.code,
+            r.name,
+            p.name AS parent_name,
+            c.library_count
+        FROM region r
+        JOIN (
+            SELECT region_code AS code, COUNT(*) AS library_count
+            FROM library
+            GROUP BY region_code
+
+            UNION ALL
+
+            SELECT dtl_region_code AS code, COUNT(*) AS library_count
+            FROM library
+            GROUP BY dtl_region_code
+        ) c ON c.code = r.code
+        <!-- 상위가 시도(2자리)면 붙이지 않음 -->
+        LEFT JOIN region p ON p.code = r.parent_code AND LENGTH(p.code) = 5
+        WHERE r.isactive IS TRUE
+        ORDER BY r.code
+    </select>
+
     <select id="getLibraryByLibCode" resultType="Library">
         SELECT
             lib_code,

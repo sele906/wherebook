@@ -20,6 +20,7 @@ public interface LibraryMapper {
     int countLibraries(
             LibrarySearchRequest request
     );
+    List<LibraryRegionItem> findLibraryRegions();
     Library getLibraryByLibCode(
             String libCode
     );

@@ -6,6 +6,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/libraries")
@@ -29,6 +31,12 @@ public class LibraryController {
     ) {
         LibraryMapSearchResponse response = libraryService.searchLibrariesInMap(request);
         return ResponseEntity.ok(response);
+    }
+
+    //도서관이 있는 지역 목록 (시도 + 시군구)
+    @GetMapping("/regions")
+    public ResponseEntity<List<LibraryRegionItem>> getLibraryRegions() {
+        return ResponseEntity.ok(libraryService.getLibraryRegions());
     }
 
     //도서관 상세정보

@@ -79,6 +79,10 @@ public class LibraryService {
         return new LibraryMapSearchResponse(list, total);
     }
 
+    public List<LibraryRegionItem> getLibraryRegions() {
+        return libraryMapper.findLibraryRegions();
+    }
+
     public Library getLibrary(String libCode) {
         Library library = libraryMapper.getLibraryByLibCode(libCode);
 
