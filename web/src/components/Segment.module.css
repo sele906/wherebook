@@ -1,0 +1,119 @@
+/*
+ * 세그먼트 — 회색 바탕 안에서 여러 개 중 하나를 고르는 버튼 묶음.
+ * 쓰는 곳: 설정 화면 모드, 내 주변 반경, 내 주변 [지도 | 목록].
+ * 고른 칸은 버튼이면 aria-pressed="true", 링크면 aria-current="true"로 표시한다.
+ * 바깥 여백·숨김처럼 화면마다 다른 것만 쓰는 쪽 CSS에서 (같은 속성을 덮어쓸 땐 CSS 순서에 기대지 않게 선택자를 더 구체적으로).
+ * 고른 칸의 색은 --segment-on-bg / --segment-on-shadow / --segment-on-text 로 바꾼다 (지도 위 반경 바).
+ */
+
+.segment {
+    --segment-on-bg: var(--bg);
+    --segment-on-shadow: var(--shadow-float);
+    --segment-on-text: var(--brand);
+
+    padding: var(--space-1);
+
+    background: var(--surface);
+    border-radius: var(--radius-md);
+
+    display: flex;
+    gap: var(--space-1);
+}
+
+/* 기본: 전체 폭을 똑같이 나눔 */
+.item {
+    flex: 1;
+    min-width: 0;
+    min-height: var(--touch);
+    padding: 0 var(--space-2);
+
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+
+    font-size: var(--text-md);
+    font-weight: var(--weight-medium);
+    /* 링크도 버튼처럼 글자가 세로 가운데로 오게 (flex로 가운데 맞추면 말줄임이 안 됨) */
+    line-height: var(--touch);
+    text-align: center;
+    color: var(--text-3);
+
+    /* 영어로 길어져도 칸 안에서 말줄임 */
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    /* 앞의 둘은 globals.css의 눌림 모션 그대로, 글자색은 배경이 옮겨 가는 시간에 맞춤 */
+    transition: scale 150ms ease-out, background-color 150ms ease-out, color 200ms ease-out;
+}
+
+/* 칸 너비를 글자 길이만큼 (제목 옆처럼 좁은 자리) */
+.fit {
+    flex-shrink: 0;
+}
+
+.fit .item {
+    flex: none;
+    padding: 0 var(--space-4);
+}
+
+.item:hover {
+    color: var(--text);
+}
+
+.item:active {
+    background: var(--border);
+}
+
+/* 선택 = 바탕 + 그림자 + 브랜드 색 + 굵기 (색만으로 구분하지 않음) */
+.item[aria-pressed='true'],
+.item[aria-pressed='true']:hover,
+.item[aria-current='true'],
+.item[aria-current='true']:hover {
+    background: var(--segment-on-bg);
+    box-shadow: var(--segment-on-shadow);
+    color: var(--segment-on-text);
+    font-weight: var(--weight-semibold);
+}
+
+/*
+ * 고른 칸의 배경이 새로 누른 칸으로 미끄러지는 모션.
+ * 배경을 칸마다 그리지 않고 ::before 하나로 그려서, 고른 칸(앵커)의 자리와 폭을 따라가게 한다 (JS 없음, 칸 너비가 달라도 됨).
+ * CSS 앵커를 모르는 브라우저는 위의 스타일 그대로 — 움직임 없이 바로 바뀐다.
+ * 모션 줄이기 설정은 globals.css가 처리.
+ */
+@supports (anchor-scope: --segment-on) and (left: anchor(left)) {
+    .segment {
+        position: relative;
+        /* ::before(z-index: -1)가 바탕 위, 글자 아래에 오게 */
+        isolation: isolate;
+        /* 한 화면에 세그먼트가 여럿이어도 자기 칸만 따라감 */
+        anchor-scope: --segment-on;
+    }
+
+    .segment:has([aria-pressed='true'], [aria-current='true'])::before {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        position-anchor: --segment-on;
+        top: anchor(top);
+        bottom: anchor(bottom);
+        left: anchor(left);
+        width: anchor-size(width);
+
+        background: var(--segment-on-bg);
+        border-radius: var(--radius-sm);
+        box-shadow: var(--segment-on-shadow);
+
+        transition: left 200ms ease-out, width 200ms ease-out;
+    }
+
+    .item[aria-pressed='true'],
+    .item[aria-pressed='true']:hover,
+    .item[aria-current='true'],
+    .item[aria-current='true']:hover {
+        anchor-name: --segment-on;
+        background: transparent;
+        box-shadow: none;
+    }
+}

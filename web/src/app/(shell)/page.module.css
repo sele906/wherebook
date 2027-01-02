@@ -578,11 +578,16 @@
     }
 
     .hero {
-        padding: var(--space-12) 0 var(--space-8);
+        padding: var(--space-12) 0 var(--space-10);
 
         display: flex;
         flex-direction: column;
         align-items: center;
+    }
+
+    /* 최근 검색어가 있으면 검색창과 가깝게. 위 여백은 1024px에서 따로 바뀌므로 아래만 지정 */
+    .main:has(.recent) .hero {
+        padding-bottom: var(--space-6);
     }
 
     .headline {
@@ -626,7 +631,7 @@
 
     /* 최근 검색어는 검색바 바로 아래 가운데로 */
     .recent {
-        margin: 0 0 var(--space-12);
+        margin: 0 0 var(--space-6);
 
         display: flex;
         flex-direction: column;

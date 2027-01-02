@@ -51,51 +51,10 @@
     display: flex;
 }
 
-/* ---- 반경 세그먼트 ---- */
+/* ---- 반경 세그먼트 (모양은 components/Segment.module.css, 여기는 자리만) ---- */
 
 .radius {
     margin-top: var(--space-3);
-    padding: var(--space-1);
-
-    background: var(--surface);
-    border-radius: var(--radius-md);
-
-    display: flex;
-    gap: var(--space-1);
-}
-
-.radiusItem {
-    flex: 1;
-    min-width: 0;
-    min-height: var(--touch);
-
-    border-radius: var(--radius-sm);
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: var(--text-md);
-    font-weight: var(--weight-medium);
-    color: var(--text-3);
-    white-space: nowrap;
-}
-
-.radiusItem:hover {
-    color: var(--text);
-}
-
-.radiusItem:active {
-    background: var(--border);
-}
-
-/* 선택 = 바탕 + 브랜드 색 + 굵기 (색만으로 구분하지 않음) */
-.radiusItem[aria-current='true'],
-.radiusItem[aria-current='true']:hover {
-    background: var(--bg);
-    box-shadow: var(--shadow-float);
-    color: var(--brand);
-    font-weight: var(--weight-semibold);
 }
 
 /* loading.jsx: 반경 세그먼트 자리 */
@@ -202,45 +161,6 @@
     justify-content: center;
 }
 
-/* ---- 보기 방식 토글 [지도 | 목록] (모바일·태블릿) ---- */
-
-.viewToggle {
-    padding: var(--space-1);
-    flex-shrink: 0;
-
-    background: var(--surface);
-    border-radius: var(--radius-md);
-
-    display: flex;
-    gap: var(--space-1);
-}
-
-.viewToggleItem {
-    min-height: var(--touch);
-    padding: 0 var(--space-4);
-
-    border: 0;
-    border-radius: var(--radius-sm);
-    background: transparent;
-    color: var(--text-3);
-
-    font-size: var(--text-md);
-    font-weight: var(--weight-medium);
-    white-space: nowrap;
-}
-
-.viewToggleItem:hover {
-    color: var(--text);
-}
-
-/* 선택 = 바탕 + 그림자 + 굵기 (반경 세그먼트와 같은 모양) */
-.viewToggleItem[aria-pressed='true'] {
-    background: var(--bg);
-    box-shadow: var(--shadow-float);
-    color: var(--text);
-    font-weight: var(--weight-semibold);
-}
-
 /* ---- 지도 칸 ----
    모바일: 목록 보기에선 숨기고, 지도 보기에선 목록 대신 남은 높이를 채움 */
 
@@ -290,17 +210,15 @@
     white-space: nowrap;
 }
 
+/* 지도 위 반경 바는 바탕이 선택 항목과 같은 색이라, 선택을 브랜드 채움으로 (목업과 같음) */
 .main[data-view='map'] .panel > .radius {
+    --segment-on-bg: var(--brand);
+    --segment-on-shadow: none;
+    --segment-on-text: var(--on-brand);
+
     margin-top: var(--space-2);
     background: var(--bg);
     box-shadow: var(--shadow-float);
-}
-
-/* 지도 위 반경 바는 바탕이 선택 항목과 같은 색이라, 선택을 브랜드 채움으로 (목업과 같음) */
-.main[data-view='map'] .panel > .radius .radiusItem[aria-current='true'] {
-    background: var(--brand);
-    box-shadow: none;
-    color: var(--on-brand);
 }
 
 .main[data-view='map'] .mapPane {
@@ -461,7 +379,8 @@
         border-right: 1px solid var(--border);
     }
 
-    .viewToggle {
+    /* .titleRow까지 적어서 Segment.module.css의 display보다 항상 우선하게 */
+    .titleRow .viewToggle {
         display: none;
     }
 
@@ -494,15 +413,13 @@
     }
 
     .main[data-view] .panel > .radius {
+        --segment-on-bg: var(--bg);
+        --segment-on-shadow: var(--shadow-float);
+        --segment-on-text: var(--brand);
+
         margin-top: var(--space-3);
         background: var(--surface);
         box-shadow: none;
-    }
-
-    .main[data-view] .panel > .radius .radiusItem[aria-current='true'] {
-        background: var(--bg);
-        box-shadow: var(--shadow-float);
-        color: var(--brand);
     }
 
     /* 지도는 오른쪽 칸을 꽉 채움 (화면이 스크롤되지 않으니 sticky가 필요 없음) */

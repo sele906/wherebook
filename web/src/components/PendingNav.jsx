@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, use, useTransition } from 'react';
+import { createContext, use, useOptimistic, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
@@ -16,19 +16,25 @@ import { useRouter } from 'next/navigation';
  * <PendingLink>         누르면 provider를 통해 이동 (새 탭 열기 등은 기본 동작, provider 밖이면 일반 Link)
  * <PendingForm>         GET 폼. 제출하면 provider를 통해 이동 (JS 없으면 일반 폼)
  * <PendingSwap>         이동 중이면 fallback, 아니면 children
+ * usePendingHref()      이동 중인 주소 (아니면 null). 고른 항목을 응답 전에 먼저 표시할 때
  */
 
-const PendingContext = createContext({ isPending: false, navigate: null });
+const PendingContext = createContext({ isPending: false, pendingHref: null, navigate: null });
 
 export function PendingNavProvider({ children }) {
     const router = useRouter();
     const [isPending, startTransition] = useTransition();
+    // 이동이 끝나면(실패해도) 저절로 null로 돌아간다
+    const [pendingHref, setPendingHref] = useOptimistic(null);
 
     function navigate(href) {
-        startTransition(() => router.push(href));
+        startTransition(() => {
+            setPendingHref(href);
+            router.push(href);
+        });
     }
 
-    return <PendingContext value={{ isPending, navigate }}>{children}</PendingContext>;
+    return <PendingContext value={{ isPending, pendingHref, navigate }}>{children}</PendingContext>;
 }
 
 export function PendingLink({ href, onClick, ...rest }) {
@@ -67,6 +73,10 @@ export function PendingForm({ action, onSubmit, children, ...rest }) {
             {children}
         </form>
     );
+}
+
+export function usePendingHref() {
+    return use(PendingContext).pendingHref;
 }
 
 export function PendingSwap({ fallback, children }) {

@@ -53,55 +53,6 @@
     color: var(--text-muted);
 }
 
-/* ---- 화면 모드 세그먼트 (내 주변 반경 세그먼트와 같은 모양) ---- */
-
-.segment {
-    padding: var(--space-1);
-
-    background: var(--surface);
-    border-radius: var(--radius-md);
-
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-1);
-}
-
-.segmentItem {
-    min-width: 0;
-    min-height: var(--touch);
-    padding: 0 var(--space-2);
-
-    border: 0;
-    border-radius: var(--radius-sm);
-    background: transparent;
-
-    font-size: var(--text-md);
-    font-weight: var(--weight-medium);
-    color: var(--text-3);
-
-    /* 영어(System / Light / Dark)로 길어져도 칸 안에서 말줄임 */
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-
-.segmentItem:hover {
-    color: var(--text);
-}
-
-.segmentItem:active {
-    background: var(--border);
-}
-
-/* 선택 = 바탕 + 브랜드 색 + 굵기 (색만으로 구분하지 않음) */
-.segmentItem[aria-pressed='true'],
-.segmentItem[aria-pressed='true']:hover {
-    background: var(--bg);
-    box-shadow: var(--shadow-float);
-    color: var(--brand);
-    font-weight: var(--weight-semibold);
-}
-
 /* ---- 기준 위치 행: 누르면 고르기 창 ---- */
 
 .row {

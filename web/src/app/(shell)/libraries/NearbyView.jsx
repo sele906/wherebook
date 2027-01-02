@@ -2,6 +2,7 @@
 
 import { createContext, use, useState, useSyncExternalStore } from 'react';
 
+import segment from '@/components/Segment.module.css';
 import LibraryMapLoader from '@/components/map/LibraryMapLoader';
 import { selectTemp } from '@/lib/locationStore';
 
@@ -49,12 +50,12 @@ export function ViewToggle() {
     const { view, setView } = use(NearbyViewContext);
 
     return (
-        <div className={styles.viewToggle} role="group" aria-label="보기 방식">
+        <div className={`${segment.segment} ${segment.fit} ${styles.viewToggle}`} role="group" aria-label="보기 방식">
             {VIEWS.map(({ value, label }) => (
                 <button
                     key={value}
                     type="button"
-                    className={styles.viewToggleItem}
+                    className={segment.item}
                     aria-pressed={view === value}
                     onClick={() => setView(value)}
                 >

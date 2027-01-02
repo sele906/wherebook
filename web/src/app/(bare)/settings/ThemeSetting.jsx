@@ -2,9 +2,8 @@
 
 import { useSyncExternalStore } from 'react';
 
+import segment from '@/components/Segment.module.css';
 import { getThemeServerSnapshot, getThemeSnapshot, setTheme, subscribeTheme } from '@/lib/theme';
-
-import styles from './page.module.css';
 
 const OPTIONS = [
     { value: 'system', label: '시스템' },
@@ -20,12 +19,12 @@ export default function ThemeSetting({ labelledBy }) {
     const theme = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getThemeServerSnapshot);
 
     return (
-        <div role="group" aria-labelledby={labelledBy} className={styles.segment}>
+        <div role="group" aria-labelledby={labelledBy} className={segment.segment}>
             {OPTIONS.map(({ value, label }) => (
                 <button
                     key={value}
                     type="button"
-                    className={styles.segmentItem}
+                    className={segment.item}
                     aria-pressed={theme === value}
                     onClick={() => setTheme(value)}
                 >

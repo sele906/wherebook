@@ -1,5 +1,4 @@
 import { cache, Suspense } from 'react';
-import Link from 'next/link';
 
 import { ApiError, searchLibraries, searchLibraryPins } from '@/api';
 import { readPage } from '@/components/Pager';
@@ -19,6 +18,7 @@ import {
 import LibraryList from './LibraryList';
 import MoreLink from './MoreLink';
 import NearbyView, { MapPane, MapSheet } from './NearbyView';
+import RadiusLinks from './RadiusLinks';
 import ResultsSkeleton from './ResultsSkeleton';
 import TitleRow from './TitleRow';
 import styles from './page.module.css';
@@ -146,7 +146,15 @@ export default async function LibrariesPage({ searchParams }) {
                         <input type="hidden" name="r" value={radiusKm} />
                     </PendingForm>
 
-                    <RadiusLinks q={q} radiusKm={radiusKm} className={styles.radius} />
+                    <RadiusLinks
+                        options={RADIUS_STEPS_KM.map((km) => ({
+                            km,
+                            href: librariesHref({ q, radiusKm: km }),
+                            label: formatKm(km),
+                        }))}
+                        radiusKm={radiusKm}
+                        className={styles.radius}
+                    />
 
                     {/* 모바일 지도 보기에서는 CSS로 숨김 */}
                     <div className={styles.results}>
@@ -169,25 +177,6 @@ export default async function LibrariesPage({ searchParams }) {
                 </section>
             </PendingNavProvider>
         </NearbyView>
-    );
-}
-
-// 반경 4단계. 링크라 JS 없이 동작하고, 고른 반경은 aria-current로도 알림. 패널과 모바일 지도 위에서 같이 씀
-function RadiusLinks({ q, radiusKm, className }) {
-    return (
-        <div className={className} role="group" aria-label="검색 반경">
-            {RADIUS_STEPS_KM.map((km) => (
-                <PendingLink
-                    key={km}
-                    href={librariesHref({ q, radiusKm: km })}
-                    aria-current={km === radiusKm ? 'true' : undefined}
-                    prefetch={false}
-                    className={styles.radiusItem}
-                >
-                    {formatKm(km)}
-                </PendingLink>
-            ))}
-        </div>
     );
 }
 
@@ -269,9 +258,9 @@ async function Results({ base, q, radiusKm, page }) {
     const totalCount = data.totalCount ?? 0;
     const widen =
         radiusKm < 10 ? (
-            <Link href={librariesHref({ q, radiusKm: 10 })} className={styles.secondary}>
+            <PendingLink href={librariesHref({ q, radiusKm: 10 })} className={styles.secondary}>
                 10km까지 넓혀 보기
-            </Link>
+            </PendingLink>
         ) : null;
 
     if (totalCount === 0) {
