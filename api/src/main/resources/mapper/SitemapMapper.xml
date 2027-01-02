@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.sele906.chaekeodi.sitemap.mapper.SitemapMapper">
+
+    <!-- 지역 코드가 없는 도서관도 포함 -->
+    <select id="findAllLibCodes" resultType="string">
+        SELECT lib_code
+        FROM library
+        ORDER BY lib_code
+    </select>
+
+    <!-- 상세를 본 책 + 인기 대출에 나온 책(지난 기간 포함). UNION이 중복을 없앰 -->
+    <select id="findAllIsbn13s" resultType="string">
+        SELECT isbn13 FROM book
+        UNION
+        SELECT isbn13 FROM popular_book
+        ORDER BY isbn13
+    </select>
+
+</mapper>
