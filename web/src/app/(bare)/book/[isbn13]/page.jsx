@@ -30,7 +30,7 @@ import styles from './page.module.css';
  *   - 첫 묶음: 서버에서 그림. 목록이 먼저 뜨고, 6곳의 대출 배지는 한 번에 조회해서 함께 채움.
  *   - 다음 묶음: "더 보기"(MoreLibraries)를 누르면 6곳씩 붙이고 그 6곳만 조회.
  * 도서관 행을 누르면 펼쳐지면서 그 도서관 하나의 청구기호를 조회해 보여준다 (HoldingRow).
- * 봇(검색엔진 크롤러)에게는 대출 여부를 조회하지 않는다 (정보나루 호출량 보호).
+ * 봇(검색엔진·AI 크롤러)에게는 대출 여부를 조회하지 않고(정보나루 호출량 보호), 소장 도서관을 한 번에 다 그린다.
  *
  * 쿼리: r = 반경 km (1·3·5·10)
  *
@@ -220,7 +220,9 @@ async function Holdings({ base, isbn13, radiusKm, checkLoan }) {
         );
     }
 
-    const first = libraries.slice(0, LOAN_BATCH_SIZE);
+    // 봇은 "더 보기"를 누르지 않고 대출 여부도 조회하지 않으므로, 나누지 않고 전부 HTML에 그린다
+    const firstCount = checkLoan ? LOAN_BATCH_SIZE : libraries.length;
+    const first = libraries.slice(0, firstCount);
 
     return (
         <>
@@ -240,7 +242,7 @@ async function Holdings({ base, isbn13, radiusKm, checkLoan }) {
 
             <MoreLibraries
                 isbn13={isbn13}
-                libraries={libraries.slice(LOAN_BATCH_SIZE)}
+                libraries={libraries.slice(firstCount)}
                 batchSize={LOAN_BATCH_SIZE}
                 checkLoan={checkLoan}
             />
@@ -300,6 +302,12 @@ function HoldingsSkeleton() {
     );
 }
 
+// "문학 > 한국문학 > 소설" 형식. 분류가 없는 책은 ">  >"처럼 구분 기호만 와서, 빈 단계를 빼고 남는 게 없으면 넣지 않음
+function cleanGenre(value) {
+    const steps = (value ?? '').split('>').map((step) => step.trim());
+    return steps.filter(Boolean).join(' > ') || undefined;
+}
+
 // 검색엔진·AI 크롤러용 구조화 데이터 (schema.org Book)
 function BookJsonLd({ book, cover }) {
     const data = {
@@ -310,7 +318,7 @@ function BookJsonLd({ book, cover }) {
         author: book.authors ? { '@type': 'Person', name: book.authors } : undefined,
         publisher: book.publisher ? { '@type': 'Organization', name: book.publisher } : undefined,
         datePublished: book.publicationYear || undefined,
-        genre: book.className || undefined,
+        genre: cleanGenre(book.className),
         image: cover || undefined,
         description: book.description || undefined,
     };
