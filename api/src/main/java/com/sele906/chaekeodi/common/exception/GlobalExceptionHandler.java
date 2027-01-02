@@ -39,7 +39,8 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ExternalApiException.class)
     public ResponseEntity<ErrorResponse> externalApiException(ExternalApiException e) {
 
-        log.debug("외부 API 오류", e.getMessage());
+        // 원인 예외(cause)는 찍지 않음: 메시지에 인증키가 든 호출 주소가 들어갈 수 있음
+        log.warn("외부 API 오류: {}", e.getMessage());
 
         return error(
                 HttpStatus.BAD_GATEWAY,
@@ -67,7 +68,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ResponseNotFoundException.class)
     public ResponseEntity<ErrorResponse> responseNotFound(ResponseNotFoundException e) {
 
-        log.debug("리소스 오류", e.getMessage());
+        log.debug("리소스 오류: {}", e.getMessage());
 
         return error(
                 HttpStatus.NOT_FOUND,
@@ -80,7 +81,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ConflictException.class)
     public ResponseEntity<ErrorResponse> conflict(ConflictException e) {
 
-        log.debug("상태 오류", e.getMessage());
+        log.debug("상태 오류: {}", e.getMessage());
 
         return error(
                 HttpStatus.CONFLICT,
@@ -93,7 +94,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(BadRequestException.class)
     public ResponseEntity<ErrorResponse> badRequest(BadRequestException e) {
 
-        log.debug("형식 오류", e.getMessage());
+        log.debug("형식 오류: {}", e.getMessage());
 
         return error(
                 HttpStatus.BAD_REQUEST,
@@ -106,7 +107,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(BindException.class)
     public ResponseEntity<ErrorResponse> handleBind(BindException e) {
 
-        log.debug("요청 파라미터 오류", e.getMessage());
+        log.debug("요청 파라미터 오류: {}", e.getMessage());
 
         return error(
                 HttpStatus.BAD_REQUEST,

@@ -131,12 +131,24 @@ public class Data4LibraryClient {
         return new BookPage(books, numFound);
     }
 
+    // 정보나루가 "그런 책은 없다"고 답하는 오류 코드 (도서 상세에서만 없는 책으로 처리)
+    // isbnMpngErr: ISBN에 해당하는 도서가 없음, isbnLengthErr: 올바른 ISBN이 아님 (체크섬이 틀린 값 등)
+    private static final Set<String> BOOK_NOT_FOUND_CODES = Set.of("isbnMpngErr", "isbnLengthErr");
+
     //도서 상세정보 호출
     public Optional<Book> fetchBookByIsbn13(String isbn13) {
 
-        JsonNode res = get("/srchDtlList", Map.of(
-                "isbn13", isbn13
-        ));
+        JsonNode res;
+        try {
+            res = get("/srchDtlList", Map.of(
+                    "isbn13", isbn13
+            ));
+        } catch (ApiErrorCodeException e) {
+            if (BOOK_NOT_FOUND_CODES.contains(e.errCode)) {
+                return Optional.empty();   // 없는 ISBN
+            }
+            throw e;
+        }
 
         JsonNode detail = res.path("detail");
 
@@ -345,6 +357,17 @@ public class Data4LibraryClient {
     }
 
 
+    // 정보나루가 오류 코드를 돌려줌. 따로 잡지 않으면 다른 외부 API 오류처럼 502
+    private static class ApiErrorCodeException extends ExternalApiException {
+
+        private final String errCode;
+
+        private ApiErrorCodeException(String errCode, String error) {
+            super("정보나루 API 오류: " + errCode + " " + error);
+            this.errCode = errCode;
+        }
+    }
+
     // 공통 호출
     private JsonNode get(String path, Map<String, Object> params) {
 
@@ -385,9 +408,7 @@ public class Data4LibraryClient {
 
             if (!errCode.isMissingNode() && !errCode.isNull()) {
                 error = ApiMeter.API_RESPONSE_ERROR;
-                throw new ExternalApiException(
-                        "정보나루 API 오류: " + errCode.asString() + " " + res.path("error").asString()
-                );
+                throw new ApiErrorCodeException(errCode.asString(), res.path("error").asString());
             }
 
             return res;
