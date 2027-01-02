@@ -39,8 +39,9 @@ import styles from './page.module.css';
  * TODO: canonical — 사이트 주소(metadataBase)가 정해지면 쿼리 없는 /book/{isbn13} 으로 지정.
  */
 
-// next/server의 isBot이 못 잡는 국내 검색엔진 크롤러 (네이버 Yeti, 다음 Daumoa 등)
-const EXTRA_BOTS = /yeti|daum|bot|crawl|spider|slurp/i;
+// next/server의 isBot이 못 잡는 봇: 국내 검색엔진(네이버 Yeti, 다음 Daumoa 등)과
+// 이름에 bot이 없는 AI (사용자가 물어볼 때 페이지를 읽는 Claude-User, Perplexity-User 등)
+const EXTRA_BOTS = /yeti|daum|bot|crawl|spider|slurp|claude-user|perplexity-user|mistralai-user|meta-externalfetcher/i;
 
 async function loadBook(isbn13) {
     if (!isValidIsbn13(isbn13)) notFound();
