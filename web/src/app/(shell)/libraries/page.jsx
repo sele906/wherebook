@@ -1,11 +1,9 @@
 import { cache, Suspense } from 'react';
-import Link from 'next/link';
 
 import { ApiError, searchLibraries, searchLibraryPins } from '@/api';
 import { readPage } from '@/components/Pager';
 import { PendingForm, PendingLink, PendingNavProvider, PendingSwap } from '@/components/PendingNav';
 import SearchField from '@/components/SearchField';
-import { MapIcon, NextIcon } from '@/components/icons';
 import LibraryMapSkeleton from '@/components/map/LibraryMapSkeleton';
 import { getBase } from '@/lib/base';
 import {
@@ -21,6 +19,7 @@ import LibraryList from './LibraryList';
 import MoreLink from './MoreLink';
 import NearbyView, { MapPane, MapSheet } from './NearbyView';
 import RadiusLinks from './RadiusLinks';
+import RegionsLink from './RegionsLink';
 import ResultsSkeleton from './ResultsSkeleton';
 import TitleRow from './TitleRow';
 import styles from './page.module.css';
@@ -313,24 +312,6 @@ function More({ shown, totalCount, href }) {
             </p>
             <MoreLink href={href} className={`${styles.secondary} ${styles.moreLink}`} />
         </div>
-    );
-}
-
-// 목록 끝: 지역별 도서관(/regions)으로
-function RegionsLink() {
-    return (
-        <Link href="/regions" prefetch={false} className={styles.regions}>
-            <span className={styles.regionsIcon}>
-                <MapIcon size={18} />
-            </span>
-            <span className={styles.regionsText}>
-                <span className={styles.regionsName}>다른 지역 도서관 보기</span>
-                <span className={styles.regionsSub}>전국 시·도별로 찾아요</span>
-            </span>
-            <span className={styles.chevron}>
-                <NextIcon size={20} />
-            </span>
-        </Link>
     );
 }
 

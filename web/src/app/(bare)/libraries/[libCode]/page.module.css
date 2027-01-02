@@ -107,7 +107,7 @@
 }
 
 /* 구분 띠: [이름·거리·주소·길찾기] / [운영 정보] / [도서관 정보]. 책 상세의 띠와 같은 모양.
-   본문 여백 밖 화면 끝까지 닿게 늘림. 웹도 한 단이라 모든 폭에서 띠를 씀 */
+   본문 여백 밖 화면 끝까지 닿게 늘림. 웹(1024px~)에서는 띠 없이 여백으로만 나눔 */
 .banded {
     position: relative;
     padding-top: calc(var(--space-2) + var(--space-6));
@@ -236,6 +236,16 @@
     }
 
     .topBar {
+        display: none;
+    }
+
+    /* 띠 대신 넓은 여백으로 구분 */
+    .banded {
+        margin-top: var(--space-10);
+        padding-top: 0;
+    }
+
+    .banded::before {
         display: none;
     }
 }
