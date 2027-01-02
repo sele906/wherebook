@@ -1,9 +1,11 @@
 import { cache, Suspense } from 'react';
+import Link from 'next/link';
 
 import { ApiError, searchLibraries, searchLibraryPins } from '@/api';
 import { readPage } from '@/components/Pager';
 import { PendingForm, PendingLink, PendingNavProvider, PendingSwap } from '@/components/PendingNav';
 import SearchField from '@/components/SearchField';
+import { MapIcon, NextIcon } from '@/components/icons';
 import LibraryMapSkeleton from '@/components/map/LibraryMapSkeleton';
 import { getBase } from '@/lib/base';
 import {
@@ -38,8 +40,7 @@ import styles from './page.module.css';
  * TODO: 지도 위 요소 — 반경 원, 대출 상태 핀, "이 지역에서 다시 검색" (DESIGN.md 지도)
  * TODO: 운영 상태("운영 중 · 22시까지" / "오늘 휴관") — 운영시간·휴관일 데이터 정제 필요.
  *       지금 operatingTime·closedDays는 자유 형식 글이라 계산할 수 없음 (백엔드 작업).
- * TODO: 지역별 도서관 목록 (색인용) — /libraries/region/[regionCode](/[dtlRegionCode]) 를 따로 만들어
- *       index 대상으로. 위치와 상관없이 주소마다 내용이 고정된 페이지가 검색엔진 입구가 됨.
+ * 위치와 상관없는 지역별 목록(색인 대상)은 /regions — 목록 끝의 "다른 지역 도서관 보기"로 간다.
  * TODO: 정렬 — 백엔드가 거리순만 지원. 다른 정렬이 생기면 결과 수 옆에 추가.
  */
 
@@ -163,6 +164,8 @@ export default async function LibrariesPage({ searchParams }) {
                                 <Results base={base} q={q} radiusKm={radiusKm} page={page} />
                             </Suspense>
                         </PendingSwap>
+                        {/* Suspense 밖: 결과가 없거나 못 불러와도 보이고, 링크가 처음 HTML에 들어 있게 */}
+                        <RegionsLink />
                     </div>
                 </div>
 
@@ -310,6 +313,24 @@ function More({ shown, totalCount, href }) {
             </p>
             <MoreLink href={href} className={`${styles.secondary} ${styles.moreLink}`} />
         </div>
+    );
+}
+
+// 목록 끝: 지역별 도서관(/regions)으로
+function RegionsLink() {
+    return (
+        <Link href="/regions" prefetch={false} className={styles.regions}>
+            <span className={styles.regionsIcon}>
+                <MapIcon size={18} />
+            </span>
+            <span className={styles.regionsText}>
+                <span className={styles.regionsName}>다른 지역 도서관 보기</span>
+                <span className={styles.regionsSub}>전국 시·도별로 찾아요</span>
+            </span>
+            <span className={styles.chevron}>
+                <NextIcon size={20} />
+            </span>
+        </Link>
     );
 }
 

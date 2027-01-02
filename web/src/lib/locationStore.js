@@ -8,7 +8,7 @@ import { BASE_COOKIE, BASE_LABEL_MAX, DEFAULT_BASE, encodeBaseCookie } from './l
  *   "wherebook:activeLocation" →
  *       { type: "default" }                              서울 시청 (DEFAULT_BASE)
  *     | { type: "saved", id }                            저장한 위치
- *     | { type: "temp", label, latitude, longitude }     이번만 쓰는 위치 (저장 목록에는 안 들어감)
+ *     | { type: "temp", label, address, latitude, longitude }  이번만 쓰는 위치 (저장 목록에는 안 들어감)
  *
  * 서버에서 그리는 화면을 위해 "지금 쓰는 기준" 하나를 쿠키에 복사한다 (syncBaseCookie).
  * 기본값일 때는 쿠키를 지운다.
@@ -123,7 +123,7 @@ function resolveBase(saved, active) {
         if (loc) return { kind: 'saved', ...loc };
     }
     if (active.type === 'temp') {
-        return { kind: 'temp', label: active.label, latitude: active.latitude, longitude: active.longitude };
+        return { kind: 'temp', label: active.label, address: active.address, latitude: active.latitude, longitude: active.longitude };
     }
     return { kind: 'default', ...DEFAULT_BASE };
 }
@@ -150,6 +150,7 @@ export function selectTemp(place) {
     writeJson(ACTIVE_KEY, {
         type: 'temp',
         label: cleanLabel(place.name, place.address),
+        address: place.address,
         latitude: place.latitude,
         longitude: place.longitude,
     });

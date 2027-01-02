@@ -102,6 +102,14 @@
  */
 
 /**
+ * @typedef {Object} LibraryRegion  도서관이 있는 지역 (0곳인 지역은 안 옴)
+ * @property {string} code  2자리 = 시도, 5자리 = 시군구
+ * @property {string} name  "서울", "강남구"
+ * @property {string|null} parentName  시 안에 있는 구일 때만 그 시 이름 (남구 → "포항시")
+ * @property {number} libraryCount
+ */
+
+/**
  * @typedef {Object} Library
  * @property {string} libCode
  * @property {string} name

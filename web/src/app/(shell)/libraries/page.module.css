@@ -161,6 +161,62 @@
     justify-content: center;
 }
 
+/* ---- 목록 끝: 다른 지역 도서관 보기 ---- */
+
+.regions {
+    min-height: var(--control-xl);
+    margin-top: var(--space-2);
+    padding: var(--space-2) 0;
+    border-top: 1px solid var(--border);
+
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+
+    color: var(--text);
+}
+
+.regions:hover {
+    color: var(--text);
+}
+
+.regions:hover .regionsName {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.regionsIcon {
+    width: var(--space-10);
+    height: var(--space-10);
+    flex-shrink: 0;
+
+    border-radius: var(--radius-full);
+    background: var(--surface);
+    color: var(--brand);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.regionsText {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.regionsName {
+    font-size: var(--text-base);
+    font-weight: var(--weight-semibold);
+}
+
+.regionsSub {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
 /* ---- 지도 칸 ----
    모바일: 목록 보기에선 숨기고, 지도 보기에선 목록 대신 남은 높이를 채움 */
 

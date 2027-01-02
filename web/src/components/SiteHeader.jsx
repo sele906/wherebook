@@ -24,7 +24,7 @@ export default function SiteHeader() {
 
             <nav className={styles.nav} aria-label="주 메뉴">
                 {/* href에 반경이 붙어서, 활성 판단은 경로(match)로 */}
-                <NavLink href={`/libraries?r=${DEFAULT_RADIUS_KM}`} match={['/libraries']} className={styles.navLink}>
+                <NavLink href={`/libraries?r=${DEFAULT_RADIUS_KM}`} match={['/libraries', '/regions']} className={styles.navLink}>
                     <PinIcon size={20} />
                     <span className={styles.navLabel}>내 주변</span>
                 </NavLink>

@@ -41,6 +41,12 @@ export function searchLibraryPins({ keyword, regionCode, dtlRegionCode, latitude
   });
 }
 
+// 도서관이 있는 지역 전부(시도 + 시군구) — GET /api/libraries/regions
+/** @returns {Promise<import("./types").LibraryRegion[]>} */
+export function getLibraryRegions() {
+  return apiGet("/api/libraries/regions");
+}
+
 // 도서관 상세 — GET /api/libraries/{libCode}
 /** @returns {Promise<import("./types").Library>} */
 export function getLibrary(libCode, init) {

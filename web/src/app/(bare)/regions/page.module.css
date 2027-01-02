@@ -1,0 +1,294 @@
+/*
+ * 지역별 도서관 (시도 / 시군구 / 도서관 목록).
+ *   ~1023px: 뒤로 + 경로 한 줄, 지역 칸 2열, 도서관 1열
+ *   1024px~: 뒤로 버튼 없이 경로만, 지역 칸 4열, 도서관 2열
+ */
+
+.main {
+    width: min(100%, var(--list-max));
+    margin: 0 auto;
+    padding: 0 var(--gutter) var(--space-12);
+}
+
+.topBar {
+    min-height: var(--header-h);
+    margin-left: calc(-1 * var(--space-3));
+
+    display: flex;
+    align-items: center;
+}
+
+.back {
+    --press-scale: var(--press-scale-icon);
+
+    width: var(--touch);
+    height: var(--touch);
+    border-radius: var(--radius-md);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--text-2);
+}
+
+.back:hover {
+    color: var(--text);
+}
+
+.back:active {
+    background: var(--surface);
+}
+
+/* ---- 경로: 전국 / 서울 / 종로구 ---- */
+
+.crumbNav {
+    min-width: 0;
+}
+
+.crumbs {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    display: flex;
+    align-items: center;
+
+    font-size: var(--text-sm);
+}
+
+.crumb {
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+}
+
+.crumbLink {
+    min-width: var(--touch);
+    min-height: var(--touch);
+    padding: 0 var(--space-2);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: var(--weight-medium);
+}
+
+.crumbSep {
+    color: var(--icon-muted);
+}
+
+/* 이름이 길면 마지막 칸만 말줄임 */
+.crumbCurrent {
+    min-width: 0;
+    padding: 0 var(--space-2);
+
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    color: var(--text-3);
+}
+
+/* ---- 머리 ---- */
+
+.title {
+    margin: var(--space-1) 0 0;
+
+    font-size: var(--text-xl);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-title);
+    color: var(--text);
+}
+
+.summary {
+    margin: var(--space-1) 0 0;
+    font-size: var(--text-md);
+    color: var(--text-muted);
+}
+
+/* ---- 내 기준 위치 바로가기 (링크 또는 버튼, 채워지기 전에는 빈 칸) ---- */
+
+.mine {
+    width: 100%;
+    min-height: var(--control-xl);
+    margin-top: var(--space-5);
+    padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
+
+    border: 1.5px solid var(--brand);
+    border-radius: var(--radius-lg);
+    background: var(--brand-subtle);
+    color: var(--text);
+    text-align: left;
+
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.mine:hover {
+    border-color: var(--brand-hover);
+    color: var(--text);
+}
+
+.mineIcon {
+    flex-shrink: 0;
+    color: var(--brand);
+}
+
+.mineText {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.mineLabel {
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    color: var(--brand);
+}
+
+.mineName {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    font-size: var(--text-base);
+    font-weight: var(--weight-semibold);
+}
+
+/* ---- 지역 칸 ---- */
+
+.label {
+    margin: var(--space-6) 0 0;
+
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--text-muted);
+}
+
+.tiles {
+    margin: var(--space-5) 0 0;
+    padding: 0;
+    list-style: none;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+}
+
+/* "전체 지역" 바로 아래라 가깝게 */
+.tiles.allTiles {
+    margin-top: var(--space-2);
+}
+
+/* 이름이 길면(창원시 마산합포구) 줄바꿈되고 칸이 늘어남 */
+.tile {
+    height: 100%;
+    min-height: var(--control-lg);
+    padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
+
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    color: var(--text);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+}
+
+.tile:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+.tile:active {
+    background: var(--border-strong);
+}
+
+.tileName {
+    min-width: 0;
+    font-size: var(--text-base);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-tight);
+}
+
+.tileCount {
+    flex-shrink: 0;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+/* ---- 도서관 목록 (행은 LibraryRow) ---- */
+
+.libraries {
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.chevron {
+    flex-shrink: 0;
+    display: flex;
+    color: var(--icon-muted);
+}
+
+@media (min-width: 1024px) {
+    .main {
+        width: min(100%, var(--content-max));
+        padding: var(--space-8) var(--space-10) var(--space-12);
+    }
+
+    .back {
+        display: none;
+    }
+
+    /* 경로의 첫 글자를 제목과 같은 선에. 경로가 없는 첫 화면은 줄째 사라짐 */
+    .topBar {
+        min-height: 0;
+        margin-left: calc(-1 * var(--space-2));
+    }
+
+    .title {
+        font-size: var(--text-2xl);
+    }
+
+    .mine {
+        width: 20rem;
+        margin-top: var(--space-6);
+    }
+
+    .label {
+        margin-top: var(--space-8);
+    }
+
+    .tiles {
+        margin-top: var(--space-6);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--space-3);
+    }
+
+    .tile {
+        min-height: var(--control-xl);
+        padding: var(--space-2) var(--space-5);
+    }
+
+    .libraries {
+        margin-top: var(--space-5);
+
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: var(--space-12);
+    }
+
+    /* 2열이라 첫 줄의 오른쪽 행도 위 구분선을 뺌 */
+    .libraries > li:nth-child(2) {
+        border-top: 0;
+    }
+}

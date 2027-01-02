@@ -9,3 +9,8 @@ export function isValidIsbn13(value) {
 export function isValidLibCode(value) {
     return /^\d{1,12}$/.test(value);
 }
+
+// 지역 코드: 시도 2자리 또는 시군구 5자리 (예: 11, 11230)
+export function isValidRegionCode(value) {
+    return /^\d{2}(\d{3})?$/.test(value);
+}
